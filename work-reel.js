@@ -8,7 +8,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = motion.matches;
   let visible = false;
-  let hovered = false;
+  const heldPointers = new Set();
   let timer;
   let direction = 1;
   const current = () => Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
@@ -20,13 +20,13 @@
   function schedule() {
     clearTimeout(timer);
     play.textContent = paused ? 'Автопоказ' : 'Пауза';
-    if (paused || hovered || !visible || document.hidden || shell.contains(document.activeElement) || shell.querySelector('details[open]')) return;
+    if (paused || heldPointers.size || !visible || document.hidden || shell.querySelector('details[open]')) return;
     timer = setTimeout(() => {
       const index = current();
       if (index === slides.length - 1) direction = -1;
       if (index === 0) direction = 1;
       go(index + direction);
-    }, 5800);
+    }, 4000);
   }
   nav.hidden = false;
   nav.addEventListener('click', event => {
@@ -82,10 +82,19 @@
     if (destination !== null && Math.abs(track.scrollLeft - destination * track.clientWidth) < 2) destination = null;
     schedule();
   }, {passive:true});
-  shell.addEventListener('pointerenter', e => { hovered = e.pointerType === 'mouse'; schedule(); });
-  shell.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+  shell.addEventListener('pointerdown', event => {
+    heldPointers.add(event.pointerId);
+    schedule();
+  });
+  function releasePointer(event) {
+    if (heldPointers.delete(event.pointerId)) schedule();
+  }
+  window.addEventListener('pointerup', releasePointer);
+  window.addEventListener('pointercancel', releasePointer);
+  window.addEventListener('blur', () => { heldPointers.clear(); schedule(); });
+  shell.addEventListener('pointermove', schedule, {passive:true});
+  shell.addEventListener('keydown', schedule);
   shell.addEventListener('focusin', schedule);
-  shell.addEventListener('focusout', () => queueMicrotask(schedule));
   shell.addEventListener('toggle', schedule, true);
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => { paused = motion.matches; schedule(); });
