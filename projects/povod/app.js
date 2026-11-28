@@ -61,5 +61,13 @@
     const doc=['ПОВОД. Бриф события',summary,'Дата: '+when,'Задача: '+($('note').value.trim()||'Уточняется'),'','Предварительная смета','Площадка: '+money(v.rent),'Постановка: '+money(f.production),'Обслуживание: '+money(f.rate)+' × '+state.guests+' = '+money(state.guests*f.rate),'','Программа',...f.program.map(([t,h])=>t+' — '+h),'','Демонстрационный бриф для концепта Verloen.'].join('\n');
     file=URL.createObjectURL(new Blob(['\uFEFF',doc],{type:'text/plain;charset=utf-8'}));$('download').href=file;write('summary',summary+' · '+when);$('result').hidden=false;$('result').querySelector('h3').focus();
   };
+  document.querySelectorAll('[data-event-format]').forEach(link => {
+    link.addEventListener('click', () => {
+      selectFormat(link.dataset.eventFormat);
+      selectVenue(link.dataset.eventVenue);
+      state.guests = Number(link.dataset.eventGuests);
+      budget();
+    });
+  });
   selectFormat('brand');selectVenue('hall');
 })();

@@ -24,22 +24,22 @@ function renderShelf(){
   for(const key of saved){
     const item=collection[key], row=document.createElement('div');row.className='shelf-row';
     const img=new Image();img.src='../../assets/'+item.image+'.webp';img.alt='';
-    const name=document.createElement('b');name.textContent=item.name;
+    const name=document.createElement('b');name.textContent=item.finish ? item.name+' · '+item.finish : item.name;
     const remove=document.createElement('button');remove.textContent='Убрать';remove.setAttribute('aria-label','Убрать '+item.name);
     remove.addEventListener('click',()=>{saved.delete(key);update();renderShelf();el('shelf').querySelector('.close').focus();});
     const detail=document.createElement('small');detail.textContent=item.material;name.append(detail);row.append(img,name,remove);root.append(row);
   }
 }
 el('shelf-open').addEventListener('click',()=>{renderShelf();el('shelf').showModal();});
-const groups={seat:'furniture',light:'lighting',vase:'accessory',table:'furniture',throw:'accessory',stool:'furniture'};
+
 let filter='all';
 function render(){
  const grid=el('product-grid');if(!grid)return;grid.replaceChildren();
  const query = (el('object-search')?.value || '').trim().toLocaleLowerCase('ru');
- const keys = Object.keys(groups).filter(key => {
+ const keys = Object.keys(collection).filter(key => {
    const item = collection[key];
    return (filter === 'all' || groups[key] === filter) &&
-     [item.name,item.type,item.material].join(' ').toLocaleLowerCase('ru').includes(query);
+     [item.name,item.type,item.material,item.finish].join(' ').toLocaleLowerCase('ru').includes(query);
  });
  const order = el('order').value;
  if (order === 'name') keys.sort((a,b) => collection[a].name.localeCompare(collection[b].name));
@@ -48,7 +48,7 @@ function render(){
    keys.sort((a,b) => direction * (collection[a].price - collection[b].price));
  }
  for(const k of keys){const item=collection[k],tile=document.createElement('article'),open=document.createElement('a'),save=document.createElement('button');tile.className='tile';open.className='product';save.className='save';save.dataset.save=k;
- const img=new Image();img.src='../../assets/'+item.image+'.webp';img.alt=item.type+' '+item.name;img.loading='lazy';
+ const img=new Image();img.src='../../assets/'+item.image+'.webp';img.alt='Форма модели '+item.name;img.loading='lazy';
  const name=document.createElement('b'),sub=document.createElement('small');name.textContent=item.name;sub.textContent=item.type+' · '+item.material.toLowerCase();open.append(img,name,sub);
  const productSize = document.createElement('small');
  productSize.className = 'stock-size';
@@ -56,7 +56,13 @@ function render(){
  const productPrice = document.createElement('strong');
  productPrice.className = 'stock-price';
  productPrice.textContent = item.price ? item.price.toLocaleString('ru-RU') + ' ₽' : '';
- open.append(productSize, productPrice);
+ const finish = document.createElement('span');
+ finish.className = 'object-finish';
+ const sample = document.createElement('i');
+ sample.style.backgroundColor = item.swatch;
+ sample.setAttribute('aria-hidden','true');
+ finish.append(sample, item.finish);
+ open.append(productSize, finish, productPrice);
  open.href='piece.html?item='+k;
  const quick=document.createElement('button');quick.className='quick-look';quick.textContent='Быстрый просмотр';quick.setAttribute('aria-label','Быстрый просмотр · '+item.name);quick.onclick=()=>openItem(k);
  save.onclick=()=>{if(saved.has(k))saved.delete(k);else saved.add(k);update();};tile.append(open,quick,save);grid.append(tile);}

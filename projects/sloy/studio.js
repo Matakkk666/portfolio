@@ -36,6 +36,12 @@
   const planHouse = document.querySelector('#plan-house');
   const quoteHouse = document.querySelector('#quote-house');
   const quotePack = document.querySelector('#quote-pack');
+  const upgrades = {
+    none: ['Без дополнительных работ', 0],
+    porch: ['Крыльцо и ступени', 115000],
+    terrace: ['Открытая терраса 16 м²', 290000],
+  };
+  const quoteExtra = document.querySelector('#estimate-extra');
   const floorControls = document.querySelector('#floor-controls');
   const fileStatus = document.querySelector('#file-status');
   let selectedHouse = 'edge';
@@ -96,6 +102,8 @@
       const quantity = house.quantities[index];
       return [{name,unit,rate,quantity,subtotal:quantity*rate}];
     });
+    const [upgrade, fee] = upgrades[quoteExtra?.value || 'none'];
+    if (fee) rows.push({name:upgrade, unit:'компл.', rate:fee, quantity:1, subtotal:fee});
     return {house, rows, total:rows.reduce((result,row)=>result+row.subtotal,0)};
   }
 
@@ -175,6 +183,14 @@
   }));
   [planHouse,quoteHouse].forEach(select=>select.addEventListener('change',()=>chooseHouse(select.value)));
   quotePack.addEventListener('change',drawEstimate);
+  quoteExtra?.addEventListener('change',drawEstimate);
+  document.querySelectorAll('[data-kit-house]').forEach(link => {
+    link.addEventListener('click', () => {
+      quotePack.value = link.dataset.kitPackage;
+      quoteExtra.value = link.dataset.kitExtra;
+      chooseHouse(link.dataset.kitHouse);
+    });
+  });
   document.querySelector('#download').addEventListener('click',downloadQuote);
   showHouses();
   chooseHouse('edge');

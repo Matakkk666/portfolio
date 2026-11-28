@@ -88,10 +88,10 @@
     setTimeout(()=>URL.revokeObjectURL(url),10000);
     get('download-status').textContent='Расчёт готов к сохранению.';
   }); update();
-  document.querySelectorAll('#repair-scope [data-preset]').forEach(link => {
+  document.querySelectorAll('#repair-scope [data-preset], [data-work-preset]').forEach(link => {
     link.addEventListener('click', () => {
       const field = document.getElementById('scope');
-      field.value = link.dataset.preset;
+      field.value = link.dataset.preset || link.dataset.workPreset;
       field.dispatchEvent(new Event('input', {bubbles:true}));
     });
   });

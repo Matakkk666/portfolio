@@ -117,7 +117,12 @@
   function setSeries(key){el('series').value=key;finish=series[key].finish;counter=series[key].counter;render();}
   document.querySelectorAll('button[data-collection]').forEach(b=>b.onclick=()=>setSeries(b.dataset.collection));
   document.querySelectorAll('[data-configure]').forEach(link => {
-    link.addEventListener('click', () => setSeries(link.dataset.configure));
+    link.addEventListener('click', () => {
+      el('layout').value = link.dataset.layout;
+      el('length').value = link.dataset.length;
+      el('side').value = link.dataset.side;
+      setSeries(link.dataset.configure);
+    });
   });
   document.querySelectorAll('button[data-material]').forEach(b=>b.onclick=()=>{finish=b.dataset.material;render();});
   document.querySelectorAll('button[data-counter]').forEach(b=>b.onclick=()=>{counter=b.dataset.counter;render();});

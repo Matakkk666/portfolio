@@ -1,24 +1,57 @@
 for (const catalog of document.querySelectorAll('[data-catalog]')) {
-  const tools = catalog.querySelector('[data-catalog-tools]');
-  const category = tools.querySelector('[data-catalog-category]');
-  const search = tools.querySelector('[data-catalog-search]');
-  const count = tools.querySelector('[data-catalog-count]');
+  const toolbar = catalog.querySelector('[data-catalog-tools]');
+  const category = toolbar.querySelector('[data-catalog-category]');
+  const availability = toolbar.querySelector('[data-catalog-state-filter]');
+  const search = toolbar.querySelector('[data-catalog-search]');
+  const count = toolbar.querySelector('[data-catalog-count]');
   const items = Array.from(catalog.querySelectorAll('[data-catalog-item]'));
   const normalize = text => text.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
-  const names = items.map(item => normalize(item.querySelector('h3').textContent));
+  const descriptions = items.map(item => normalize(item.textContent));
+  const pageSize = 9;
+  let limit = pageSize;
+
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'catalog-more';
+  more.textContent = 'Показать ещё';
+  catalog.append(more);
 
   function showMatches() {
-    const query = normalize(search?.value ?? '');
-    let visible = 0;
+    const words = normalize(search?.value ?? '').split(/\s+/);
+    let matches = 0;
+    let shown = 0;
     items.forEach((item,index) => {
-      item.hidden = Boolean(category?.value && category.value !== item.dataset.catalogItem) || !names[index].includes(query);
-      if (!item.hidden) visible++;
+      const match = (!category?.value || category.value === item.dataset.catalogItem) &&
+        (!availability?.value || availability.value === item.dataset.catalogState) &&
+        words.every(word => descriptions[index].includes(word));
+      if (match) matches++;
+      item.hidden = !match || matches > limit;
+      if (!item.hidden) shown++;
     });
-    count.textContent = visible ? 'Показано ' + visible + ' из ' + items.length : 'По этим условиям ничего не найдено.';
+    count.textContent = matches ? 'Показано ' + shown + ' из ' + matches :
+      'По этим условиям ничего не найдено.';
+    more.hidden = matches <= limit;
   }
 
-  tools.hidden = false;
-  category?.addEventListener('change', showMatches);
-  search?.addEventListener('input', showMatches);
+  function resetResults() {
+    limit = pageSize;
+    showMatches();
+  }
+
+  toolbar.hidden = false;
+  for (const control of [category,availability,search]) {
+    control?.addEventListener(control === search ? 'input' : 'change', resetResults);
+  }
+  more.addEventListener('click', () => {
+    const before = items.filter(item => !item.hidden);
+    limit += pageSize;
+    showMatches();
+    const next = items.filter(item => !item.hidden)[before.length];
+    if (next) {
+      next.tabIndex = -1;
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest'});
+    }
+  });
   showMatches();
 }

@@ -79,4 +79,15 @@ $('#select-house').addEventListener('click',()=>{
  for(const [name,value] of [['Заезд',format(checkin.value)],['Выезд',format(checkout.value)],['Гостей',guest.value],['Ночей',nights],['Тариф за ночь',money(house.price)]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;dl.append(dt,dd);}
  $('#total').textContent='Итого '+money(nights*house.price);showDialog($('#receipt'));
 });
+document.querySelectorAll('[data-stay-house]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!checkin.value) return;
+    event.preventDefault();
+    selectedHouse = link.dataset.stayHouse;
+    guest.value = link.dataset.people;
+    checkout.value = nextDate(checkin.value, Number(link.dataset.nights));
+    checkout.dispatchEvent(new Event('input', {bubbles:true}));
+    $('#select-house').click();
+  });
+});
 $('#revise').addEventListener('click',()=>{$('#receipt').close();$('#planner').scrollIntoView();checkin.focus();});
