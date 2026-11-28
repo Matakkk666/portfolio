@@ -1,0 +1,89 @@
+/* Project-specific navigation and service details, using each site's own palette. */
+.business-path {width:min(90%,1440px);margin:clamp(24px,4vw,65px) auto}
+.business-path ul {display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;border-block:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.business-path li {flex:1 1 14rem}
+.business-path li+li {border-inline-start:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.business-path a {display:block;padding:clamp(16px,2.3vw,35px);color:inherit;text-decoration:none}
+.business-path a:hover,.business-path a:focus-visible {background:color-mix(in srgb,currentColor 10%,transparent);text-decoration:none}
+.business-path strong,.business-path span {display:block}
+.business-path strong {font-size:1.15rem;line-height:1.25;margin-bottom:.42rem}
+.business-path span {max-width:40ch;line-height:1.45}
+#repair-scope {color:#263fc0}
+#house-shortlist {margin-top:0;background:#d5ddcf;color:#253b30}
+#event-plan {background:#dcfb79;color:#1d2215}
+#stay-planning {border-radius:12px;background:#183b30;color:#fff1d9}
+#bureau-services {width:100%;color:#e8efff;background:#122c59}
+#objet-help {color:#60273f;background:#f6dec8}
+#cinema-visit {color:#3f2921}
+.service-actions,.kitchen-actions,.repair-actions,.event-actions,.house-actions,.atlas-actions,.objet-actions,.hero-visit {display:flex;align-items:center;gap:.85rem 1.4rem;flex-wrap:wrap}
+.service-actions>a:last-child,.event-actions>a:last-child,.house-actions>a:last-child,.atlas-actions>a,.objet-actions>a,.hero-visit>a {text-decoration:underline;text-underline-offset:.25em}
+[data-choice-theme=lak] .hero h1 {font-size:clamp(3rem,8vw,9rem);line-height:.93}
+[data-choice-theme=lak] .hero h1 span {display:block;color:#f9977e}
+.service-lead {max-width:43ch;margin:0 0 1.2rem;color:#dcd4d1}
+.service-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#565052;border:1px solid #565052}
+.service-cards article {display:flex;flex-direction:column;align-items:start;padding:clamp(18px,3vw,44px);background:#221f21}
+.service-cards h3 {font-size:clamp(1.45rem,2.4vw,2.6rem);line-height:1.08}
+.service-cards p {margin:.8em 0 1.4em;color:#d2c6c3}
+.service-cards strong,.service-total strong {margin-top:auto;color:#ffab94;font-size:1.45rem}
+.service-cards small {margin-bottom:.9rem}
+.service-cards a {text-decoration:underline;text-underline-offset:.25em;min-height:44px;display:flex;align-items:center}
+.estimate-note {margin-top:1rem;color:#d2c6c3;font-size:.93rem}
+.service-total {display:flex;align-items:baseline;gap:1rem;margin-top:1rem}
+#body-size {margin-bottom:1rem}
+#care-download {font:inherit;border:0;cursor:pointer;margin-top:1rem}
+#care-download[hidden] {display:none}
+.visit-button {display:inline-flex;align-items:center;min-height:42px;padding:.45rem .95rem;border-radius:5px;background:#762637;color:#fff5df}
+.booking-note {display:block;margin-top:.7rem;font-size:.85rem}
+.cafe-service {display:grid;grid-template-columns:.9fr 1.15fr .95fr;align-items:center;gap:clamp(18px,5vw,66px);background:#752037;color:#fff0d6;padding:clamp(20px,4vw,70px)}
+.cafe-service h2 {line-height:.98}
+.cafe-service dl {margin:0}
+.cafe-service dl div {border-bottom:1px solid #ac7280;display:flex;justify-content:space-between;gap:1rem;padding:.66em 0}
+.cafe-service a {display:inline-block;margin-top:.7rem;text-decoration:underline}
+[data-choice-theme=mora] .catalogue-lead h1 {font-size:clamp(3.5rem,7.5vw,9rem)}
+[data-choice-theme=ploshchad] .opening h1 {font-size:clamp(3.1rem,7.4vw,9rem)}
+[data-choice-theme=povod] .hero h1 {font-size:clamp(3.2rem,9.6vw,11rem);line-height:.89}
+[data-choice-theme=sloy] .hero h1 {font-size:clamp(3.2rem,7.8vw,9rem);line-height:.92}
+[data-choice-theme=tish] .arrival h1 {font-size:clamp(3.2rem,7vw,7.75rem)}
+[data-choice-theme=tish] .arrival>div>p:nth-of-type(2) {max-width:44ch;color:#fff5e6}
+.stay-action {display:inline-flex;min-height:44px;align-items:center;border-radius:40px;padding:0 1.2rem;background:#f7c67c;color:#253127;margin-top:.9rem;font-weight:600;text-decoration:none}
+[data-choice-theme=forma] .atlas-title h1 {font-size:clamp(2.8rem,6.4vw,8.7rem)}
+.atlas-actions,.objet-actions {margin-top:1rem}
+[data-choice-theme=objet] .shop-heading h1 {font-size:clamp(3.35rem,6.6vw,8.2rem)}
+[data-choice-theme=objet] .tile .stock-price {display:block;font-size:1.04rem;color:#6b2641;font-weight:650;margin-top:.36rem}
+[data-choice-theme=objet] .tile .stock-size {display:block;margin-top:.2rem}
+#smena-view {display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1.1rem}
+#smena-view button {font:inherit;border:1px solid #7f766d;border-radius:40px;color:#362a24;background:transparent;padding:.5rem .95rem;min-height:44px;cursor:pointer}
+#smena-view button[aria-pressed=true] {color:#f8efeb;background:#272320}
+.by-hall {border-top:1px solid var(--rule);padding:1rem 0}
+.by-hall h2 {font-size:clamp(1.3rem,3vw,2.2rem);margin:.4em 0}
+.by-hall ul {list-style:none;padding:0;margin:0}
+.by-hall li {display:grid;grid-template-columns:1fr auto;gap:1em;align-items:center;padding:.55em 0;border-bottom:1px solid var(--rule)}
+.by-hall li .slot {min-width:7.4rem;text-align:center}
+@media(max-width:780px) {
+  .business-path ul {display:block}
+  .business-path li+li {border-inline-start:0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+  .service-cards,.cafe-service {grid-template-columns:1fr}
+}
+@media(max-width:520px) {
+  .hero-visit {gap:.42rem}
+  [data-choice-theme=kroshka] .mast .visit-button {padding-inline:.4rem}
+  [data-choice-theme=forma] .atlas-title h1 {overflow-wrap:anywhere}
+  [data-choice-theme=tish] .arrival>div {padding-top:46px}
+  [data-choice-theme=objet] .shop-heading h1 {font-size:clamp(2.55rem,11vw,3.75rem)}
+}
+
+.piece-specs{display:flex;gap:clamp(15px,5vw,70px);padding:1rem 0;margin:1rem 0;border-block:1px solid #ab7f73}
+.piece-specs dt{font-size:.88rem;color:#6c3547}
+.piece-specs dd{margin:.2rem 0 0;font-weight:650}
+
+[data-choice-theme=povod] .hero-bottom p {max-width:27ch}
+[data-choice-theme=lak] #select label {display:block;margin-bottom:.22rem}
+[data-choice-theme=lak] #select select {margin-bottom:1rem}
+#house-shortlist a strong {color:#253b30}
+@media(max-width:660px){
+  [data-choice-theme=objet] .shop-heading {grid-template-columns:1fr}
+  [data-choice-theme=objet] .shop-heading .edition-intro {padding:24px 20px}
+  [data-choice-theme=objet] .shop-heading .edition-still {min-height:0;aspect-ratio:1.58}
+  [data-choice-theme=povod] .hero-bottom {display:block}
+  [data-choice-theme=povod] .event-actions {margin-top:.5rem}
+}

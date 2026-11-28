@@ -11,7 +11,12 @@ const key=Object.hasOwn(collection,requested)?requested:'seat', piece=collection
 const next=ids[(ids.indexOf(key)+1)%ids.length];
 document.title=piece.name+' · Objet';
 el('piece-name').textContent=piece.name;el('piece-kind').textContent=piece.type+' · '+piece.material;
-el('piece-story').textContent=piece.story;el('piece-place').textContent=piece.place+'.';
+el('piece-story').textContent=piece.story;
+if (el('piece-size') && el('piece-price') && piece.price) {
+  el('piece-size').textContent = piece.size;
+  el('piece-price').textContent = piece.price.toLocaleString('ru-RU') + ' ₽';
+}
+el('piece-place').textContent=piece.place+'.';
 el('piece-care').textContent=careNotes[key][1];el('care-link').href='care.html#'+careNotes[key][0];
 const image = el('piece-image');
 image.src = '../../assets/' + (key === 'vase' ? 'objet-ambre-hand' : piece.image) + '.webp';

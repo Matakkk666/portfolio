@@ -40,6 +40,13 @@ function render(){
  for(const k of keys){const item=collection[k],tile=document.createElement('article'),open=document.createElement('a'),save=document.createElement('button');tile.className='tile';open.className='product';save.className='save';save.dataset.save=k;
  const img=new Image();img.src='../../assets/'+item.image+'.webp';img.alt=item.type+' '+item.name;img.loading='lazy';
  const name=document.createElement('b'),sub=document.createElement('small');name.textContent=item.name;sub.textContent=item.type+' · '+item.material.toLowerCase();open.append(img,name,sub);
+ const productSize = document.createElement('small');
+ productSize.className = 'stock-size';
+ productSize.textContent = item.size;
+ const productPrice = document.createElement('strong');
+ productPrice.className = 'stock-price';
+ productPrice.textContent = item.price ? item.price.toLocaleString('ru-RU') + ' ₽' : '';
+ open.append(productSize, productPrice);
  open.href='piece.html?item='+k;
  const quick=document.createElement('button');quick.className='quick-look';quick.textContent='Быстрый просмотр';quick.setAttribute('aria-label','Быстрый просмотр · '+item.name);quick.onclick=()=>openItem(k);
  save.onclick=()=>{if(saved.has(k))saved.delete(k);else saved.add(k);update();};tile.append(open,quick,save);grid.append(tile);}
