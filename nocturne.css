@@ -47,7 +47,7 @@
  .folio-foot{display:block}.finish-study{grid-template-columns:1fr;gap:16px}
 }
 
-.reel-shell {border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--surface)}
+.reel-shell {border:2px solid transparent;border-radius:clamp(16px,2vw,24px);overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#dfcdb4 0%,#685e55 14%,#37383a 37%,#938a7e 61%,#424143 80%,#b6aa99 100%) border-box;box-shadow:0 16px 46px -25px #000c}
 .reel-track {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;align-items:flex-start}
 .reel-slide {flex:0 0 100%;min-width:0;scroll-snap-align:start}
 .reel-photo {position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(340px,43vw,630px);background:#202123}
@@ -57,8 +57,9 @@
 .reel-caption h3 {font:400 clamp(3.6rem,8vw,8.5rem)/1 Georgia,serif;letter-spacing:-.055em;margin:.12em 0 .2em}
 .reel-caption a {color:inherit}.reel-caption h3 a{text-decoration:none}.reel-link{text-underline-offset:.3em}
 .reel-slide .archive-demo {margin:0;padding:0 16px}
-.reel-nav:not([hidden]) {display:flex;align-items:center;gap:6px;border-top:1px solid var(--rule);padding:8px 16px}
-.reel-nav output{margin-right:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.reel-nav:not([hidden]) {position:absolute;inset:0;pointer-events:none}
+.reel-nav button {pointer-events:auto}
+.reel-nav button[data-reel=play] {position:absolute;top:12px;right:var(--arrow-gap);border-radius:999px;color:white;background:#191a1dd9;border-color:#ffffff4a}
 .reel-nav button{background:transparent;color:var(--paper);border:1px solid var(--rule);border-radius:8px;min-width:44px;min-height:44px;padding:0 12px;font:inherit;cursor:pointer}
 .reel-nav button:hover,.reel-nav button:focus-visible{border-color:var(--accent)}
 .reel-shell:has(.reel-nav:not([hidden])) .reel-track{scrollbar-width:none}

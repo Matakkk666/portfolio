@@ -5,7 +5,6 @@
   const slides = [...track.children];
   const nav = shell.querySelector('.reel-nav');
   const play = nav.querySelector('[data-reel="play"]');
-  const counter = nav.querySelector('output');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = motion.matches;
   let visible = false;
@@ -81,7 +80,6 @@
   }, true);
   track.addEventListener('scroll', () => {
     if (destination !== null && Math.abs(track.scrollLeft - destination * track.clientWidth) < 2) destination = null;
-    counter.textContent = String(current()+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
     schedule();
   }, {passive:true});
   shell.addEventListener('pointerenter', e => { hovered = e.pointerType === 'mouse'; schedule(); });
