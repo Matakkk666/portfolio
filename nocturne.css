@@ -121,3 +121,14 @@
 .copy-result:not(:empty){display:block;color:var(--accent);margin-bottom:.75rem}
 
 @media(max-width:700px){.series-tile .tile-text{align-items:start;flex-direction:column;gap:0}.series-tile .tile-action{min-height:44px;display:inline-flex;align-items:center}}
+
+.rate-sheet {margin-top:1.5rem;border-block:1px solid var(--rule)}
+.rate-sheet summary {cursor:pointer;padding:1rem 0;color:var(--paper);font-weight:600}
+.rate-sheet summary::marker {color:var(--accent)}
+.rate-sheet>div {padding:0 0 1.5rem}
+.rate-sheet h3 {margin:1.7rem 0 .5rem;font-size:1.25rem}
+.rate-sheet p {color:var(--muted);margin:.5rem 0;line-height:1.5}
+.rate-sheet ul {list-style:none;padding:0;margin:0}
+.rate-sheet li {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.rate-sheet li span {color:var(--accent);flex-shrink:0;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.rate-sheet li{display:grid;gap:.15rem}}
