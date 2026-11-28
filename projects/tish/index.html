@@ -15,7 +15,7 @@
   <link rel="preload" as="image" href="assets/arrival-portrait.webp" media="(max-width:650px)" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script><link rel="stylesheet" href="trails.css"><script src="trails.js" defer></script>
-<link rel="stylesheet" href="stay.css"><link rel="stylesheet" href="../../pointer.css"><link rel="stylesheet" href="forest.css"><script src="../motion.js" defer></script><link rel="stylesheet" href="../../mobile-motion.css"><script defer src="../../mobile-motion.js"></script><link rel="stylesheet" href="../../choices.css"><script defer src="../../choices.js"></script><link rel="stylesheet" href="../business.css?v=1"></head>
+<link rel="stylesheet" href="stay.css"><link rel="stylesheet" href="../../pointer.css"><link rel="stylesheet" href="forest.css"><script src="../motion.js" defer></script><link rel="stylesheet" href="../../mobile-motion.css"><script defer src="../../mobile-motion.js"></script><link rel="stylesheet" href="../../choices.css"><script defer src="../../choices.js"></script><link rel="stylesheet" href="../business.css?v=1"><link rel="stylesheet" href="../catalogues.css?v=1"></head>
 <body>
   <a class="skip" href="#planner">К подбору дома</a>
   <header class="header">
@@ -28,12 +28,12 @@
   <main>
     <section class="arrival" id="top"><picture><source media="(max-width:650px)" srcset="assets/arrival-portrait.webp"><img src="assets/arrival.webp" alt="Тёплый свет панорамных окон за деревянной террасой" fetchpriority="high" width="1800" height="766"></picture><div><p>Лесной отель · два частных дома</p><h1>Лесной отель<br><em>«Тишь»</em></h1><p>Два отдельных дома с кухней и террасой. От 8 900 ₽ за ночь. Выберите даты, чтобы узнать полную стоимость поездки.</p><a class="stay-action" href="#planner">Проверить стоимость</a></div></section>
 <section id="planner" aria-label="Подбор дома"><form id="stay-search"><label>Заезд<input id="checkin" type="date" required></label><label>Выезд<input id="checkout" type="date" required></label><label>Гости<select id="guests"><option value="1">1 гость</option><option selected value="2">2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option></select></label><button>Подобрать дом</button></form><p id="trip-note" role="status">Выберите даты, чтобы сравнить стоимость проживания.</p></section><section class="houses section" id="houses">
-      <div class="section-heading"><div><p class="section-kicker">ВАШЕ МЕСТО В ЛЕСУ</p><h2>Выберите дом.</h2></div><p class="section-aside">Для выходных вдвоём<br>или маленькой компании.</p></div>
+      <div class="section-heading"><div><p class="section-kicker">ВАШЕ МЕСТО В ЛЕСУ</p><h2>Каталог домов</h2></div><p class="section-aside">Для выходных вдвоём<br>или маленькой компании.</p></div>
       <div class="house-grid">
         <article class="house-card"><button class="house-image" data-house="pine" aria-label="Подробнее о доме Сосна"><img src="assets/hero.webp" alt="Одноэтажный чёрный дом с панорамными окнами в сосновом лесу" loading="lazy" width="2200" height="1238"><span class="image-tag">ДЛЯ ДВОИХ</span><span class="image-action">Смотреть дом</span></button><div class="house-title"><h3>Сосна</h3><p>от 8 900 <span>₽ / ночь</span></p></div><div class="house-specs"><span>32 м²</span><span>2 гостя</span><span>Терраса с видом на лес</span></div></article>
         <article class="house-card house-offset"><button class="house-image" data-house="cedar" aria-label="Подробнее о доме Кедр"><img src="assets/cabin.webp" alt="Двухэтажный лесной дом с большой стеклянной стеной и деревянной террасой" loading="lazy" width="2200" height="1238"><span class="image-tag">ДЛЯ БЛИЗКИХ</span><span class="image-action">Смотреть дом</span></button><div class="house-title"><h3>Кедр</h3><p>от 12 900 <span>₽ / ночь</span></p></div><div class="house-specs"><span>54 м²</span><span>До 4 гостей</span><span>Гостиная для долгих вечеров</span></div></article>
       </div>
-      <p class="houses-note">В каждом доме — своя кухня, душ, удобная кровать и всё для первого утреннего кофе.</p>
+      <div class="catalog-stay-links"><a href="inside.html">Сравнить удобства и спальные места</a><a href="#planner">Подобрать дом по датам</a></div><p class="houses-note">В каждом доме — своя кухня, душ, удобная кровать и всё для первого утреннего кофе.</p>
     </section>
 
     <section class="moments" id="moments">

@@ -1,0 +1,39 @@
+[data-catalog] [data-catalog-item][hidden] {display:none!important}
+.catalog-tools:not([hidden]) {
+  display:flex;flex-wrap:wrap;align-items:end;gap:.85rem 1rem;margin:1.4rem 0;
+  padding:.85rem 0;border-block:1px solid color-mix(in srgb,currentColor 28%,transparent);
+}
+.catalog-tools label,#catalogue .shop-tools label {display:grid;gap:.3rem;font-size:.9rem}
+.catalog-tools input,#catalogue .shop-tools input {
+  width:min(19rem,100%);min-height:44px;padding:.55rem .8rem;border:1px solid currentColor;border-radius:8px;
+  color:inherit;background:transparent;font:inherit;
+}
+.catalog-tools input::placeholder,#catalogue .shop-tools input::placeholder {color:inherit;opacity:.7}
+.catalog-tools [data-catalog-count] {margin:.55rem 0 .55rem auto;font-size:.91rem}
+.catalog-spec {font-size:.86rem;line-height:1.4}
+.catalog-price {font-weight:650;font-variant-numeric:tabular-nums}
+.catalog-price small {display:block;font-weight:400}
+.catalog-action,.catalog-stay-links a,.project-catalog-grid a {
+  display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;
+}
+.catalog-action {margin-inline-start:.65rem}
+.project-catalog {margin-block:clamp(36px,6vw,82px)}
+.project-catalog h2 {font-size:clamp(2rem,4.1vw,4.9rem);line-height:1.05;margin:0 0 .4em}
+.project-catalog>p {max-width:52ch}
+.project-catalog-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:clamp(16px,2.5vw,36px);margin-top:1.2rem}
+.project-catalog-grid article {border:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+.project-catalog-grid article>div {padding:clamp(16px,2vw,30px)}
+.project-catalog-grid h3 {font-size:clamp(1.35rem,2.5vw,2.4rem);line-height:1.05;margin:.4em 0}
+.project-catalog-grid img {display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+[data-choice-theme=forma] .project-catalog-grid article {background:#122c59}
+[data-choice-theme=forma] .project-catalog-grid a {color:#ffca7e}
+.venue-catalog button {display:grid;gap:.35em}
+.venue-catalog span {display:block;font-size:.9rem;font-weight:400;line-height:1.4}
+.catalog-stay-links {display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:1rem}
+#catalogue .shop-tools {display:flex;align-items:end;gap:.7rem 1rem;flex-wrap:wrap}
+#catalogue #found {order:1;flex-basis:100%}
+@media(max-width:620px){
+ .catalog-tools [data-catalog-count] {flex-basis:100%;margin:.2rem 0}
+ .catalog-tools label {width:100%}
+ .catalog-tools input {width:100%}
+}

@@ -35,6 +35,9 @@
     get('room-total').textContent = rub(room.rows.reduce((sum,[,a,b])=>sum+a+b,0));
   }
   buttons.forEach(b=>b.addEventListener('click',()=>showRoom(b.dataset.room)));
+  document.querySelectorAll('[data-room-link]').forEach(link => {
+    link.addEventListener('click', () => showRoom(link.dataset.roomLink));
+  });
   showRoom('living');
   const wipe = get('wipe');
   function move() {

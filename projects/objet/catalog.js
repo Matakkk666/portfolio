@@ -35,8 +35,18 @@ const groups={seat:'furniture',light:'lighting',vase:'accessory',table:'furnitur
 let filter='all';
 function render(){
  const grid=el('product-grid');if(!grid)return;grid.replaceChildren();
- const keys=Object.keys(groups).filter(k=>filter==='all'||groups[k]===filter);
- if(el('order').value==='name')keys.sort((a,b)=>collection[a].name.localeCompare(collection[b].name));
+ const query = (el('object-search')?.value || '').trim().toLocaleLowerCase('ru');
+ const keys = Object.keys(groups).filter(key => {
+   const item = collection[key];
+   return (filter === 'all' || groups[key] === filter) &&
+     [item.name,item.type,item.material].join(' ').toLocaleLowerCase('ru').includes(query);
+ });
+ const order = el('order').value;
+ if (order === 'name') keys.sort((a,b) => collection[a].name.localeCompare(collection[b].name));
+ if (order === 'price' || order === 'price-desc') {
+   const direction = order === 'price' ? 1 : -1;
+   keys.sort((a,b) => direction * (collection[a].price - collection[b].price));
+ }
  for(const k of keys){const item=collection[k],tile=document.createElement('article'),open=document.createElement('a'),save=document.createElement('button');tile.className='tile';open.className='product';save.className='save';save.dataset.save=k;
  const img=new Image();img.src='../../assets/'+item.image+'.webp';img.alt=item.type+' '+item.name;img.loading='lazy';
  const name=document.createElement('b'),sub=document.createElement('small');name.textContent=item.name;sub.textContent=item.type+' · '+item.material.toLowerCase();open.append(img,name,sub);
@@ -50,10 +60,11 @@ function render(){
  open.href='piece.html?item='+k;
  const quick=document.createElement('button');quick.className='quick-look';quick.textContent='Быстрый просмотр';quick.setAttribute('aria-label','Быстрый просмотр · '+item.name);quick.onclick=()=>openItem(k);
  save.onclick=()=>{if(saved.has(k))saved.delete(k);else saved.add(k);update();};tile.append(open,quick,save);grid.append(tile);}
- el('found').textContent='Предметов · '+keys.length;update();
+ el('found').textContent=keys.length ? 'Предметов · '+keys.length : 'Ничего не найдено. Измените запрос или категорию.';update();
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(other=>other.setAttribute('aria-pressed',String(b===other)));render();});
 el('order')?.addEventListener('change',render);
+el('object-search')?.addEventListener('input',render);
 el('export-board').addEventListener('click',async()=>{
  const keys=[...saved],button=el('export-board');button.disabled=true;
  try{const photos=await Promise.all(keys.map(async k=>{const im=new Image();im.src='../../assets/'+collection[k].image+'.webp';await im.decode();return im;}));

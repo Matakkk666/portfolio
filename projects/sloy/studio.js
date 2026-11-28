@@ -43,7 +43,12 @@
   const rub = value => money.format(value);
 
   function showHouses() {
-    const {beds,floors} = filters.elements;
+    const {beds,floors,area} = filters.elements;
+    const list = document.querySelector('.house-list');
+    const cards = [...list.querySelectorAll('[data-house]')];
+    const direction = area?.value === 'desc' ? -1 : 1;
+    const sorted = cards.slice().sort((a,b) => direction * (houses[a.dataset.house].area - houses[b.dataset.house].area));
+    if (area && sorted.some((card,index) => card !== cards[index])) list.append(...sorted);
     let count = 0;
     document.querySelectorAll('[data-house]').forEach(card => {
       const house = houses[card.dataset.house];
