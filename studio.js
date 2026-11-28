@@ -220,3 +220,13 @@ if (copyMail) {
     }
   });
 }
+
+const processSteps = document.querySelectorAll('.process-steps details');
+if (processSteps.length) {
+  const wideProcess = matchMedia('(min-width: 701px)');
+  function setProcessLayout(event) {
+    processSteps.forEach(step => { step.open = event.matches; });
+  }
+  setProcessLayout(wideProcess);
+  wideProcess.addEventListener('change', setProcessLayout);
+}

@@ -33,7 +33,6 @@
 .studio-specimen {display:grid;grid-template-columns:minmax(0,220px) minmax(0,15ch);align-items:end;gap:16px;margin:24px 0 0}
 .studio-specimen img {width:100%;height:auto;aspect-ratio:880/670}
 .studio-specimen figcaption {font-size:.85rem;color:var(--muted);line-height:1.35}
-.process-detail {width:100%;height:clamp(95px,11vw,170px);object-fit:cover;margin-bottom:1rem}
 .project-start .brief-paper {display:grid;position:relative;gap:3px;background:#28282a;color:var(--paper);width:145px;padding:13px 15px;margin:1.3rem 0 0;border:1px solid var(--rule);transform:rotate(-3deg);text-decoration:none}
 .brief-paper span {font-weight:600;letter-spacing:-.05em}
 .brief-paper b {font-size:.75rem;font-weight:400;color:var(--accent)}
@@ -41,8 +40,6 @@
 @media(max-width:700px){
  .casebook {padding-top:30px}
  .casebook .sample {gap:16px}
- .reading dt:has(.process-detail){display:flex;align-items:center;gap:14px}
- .process-detail {width:84px;height:58px;margin:0;flex:none}
  .studio-specimen {grid-template-columns:120px 12ch}
  .brief-title {display:grid;grid-template-columns:1fr 88px;gap:4px 14px;align-items:center}
  .brief-title .eyeline {grid-column:1/-1}

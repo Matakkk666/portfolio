@@ -133,10 +133,6 @@
 .rate-sheet li span {color:var(--accent);flex-shrink:0;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.rate-sheet li{display:grid;gap:.15rem}}
 
-.opening-price {display:inline-flex;align-items:center;gap:.7em;margin-top:clamp(18px,3vh,36px);padding:.5em .95em;min-height:44px;border:1px solid #b9a387;border-radius:99px;background:#211f1ceb;color:#eee3d2;text-decoration:none}
-.opening-price strong {font-weight:550;font-size:1.16em;color:#f4cea5;white-space:nowrap}
-.opening-price i {font-style:normal}.opening-price:hover,.opening-price:focus-visible {background:#44382f}
-@media(prefers-reduced-motion:no-preference){.opening-price{animation:credit-in .65s 1.4s both}}
 .landing-price {margin:1.6rem 0;padding:clamp(20px,3vw,42px);border:1px solid #796653;border-radius:16px;background:linear-gradient(125deg,#342d27,#242322 82%);scroll-margin-top:6rem}
 .landing-price h3 {font:500 clamp(1.1rem,1.7vw,1.55rem)/1.25 Golos,sans-serif;margin:0}
 .landing-price .price-amount {font:500 clamp(2.8rem,6.4vw,6.7rem)/1.07 Golos,sans-serif;letter-spacing:-.067em;margin:.14em 0;color:#f1c99f;white-space:nowrap}
