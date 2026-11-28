@@ -1,0 +1,48 @@
+/* Grazing light on graphite, shared by the cover and the project folios. */
+.opening {
+  position:relative;isolation:isolate;overflow:hidden;min-height:84svh;
+  background:radial-gradient(ellipse at 78% 22%,#302c29 0,transparent 48%),#141517;
+}
+.opening::before,.opening::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-75% -28%;
+  transform:rotate(-24deg);transform-origin:60% 50%;
+}
+.opening::before {
+  background:linear-gradient(90deg,transparent 24%,#242528 40%,#363638 45.5%,#57524d 46%,#191a1c 46.3%,#111214 53%,#29282a 65%,#55504b 68%,#242426 68.3%,transparent 78%);
+  opacity:.67;
+}
+.opening::after {background:linear-gradient(90deg,transparent 42%,#a88c7040 46%,transparent 51%);opacity:.55}
+.opening .signature {width:min(86%,1490px)}
+.signature-line {border-color:#bab3a64d;color:#e1dad0;align-items:center}
+.signature-line span:last-child {font:italic clamp(1rem,1.7vw,1.65rem)/1.3 Georgia,serif}
+@media(prefers-reduced-motion:no-preference){
+ .opening::after {animation:light-pass 2.3s cubic-bezier(.2,.7,.3,1) both}
+ @keyframes light-pass {from{translate:-16% 0;opacity:0}to{translate:0 0;opacity:.55}}
+}
+.casebook {padding-top:clamp(36px,5vw,75px)}
+.casebook>h2 {margin:.15em 0 .42em}
+.sample {display:block;margin:0 0 clamp(30px,4vw,70px);padding:0;border:0}
+.sample-cover {position:relative;overflow:hidden;isolation:isolate;background:#202122;min-height:clamp(360px,43vw,690px);display:grid;align-items:end}
+.sample-cover>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.sample-cover::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090bdb,transparent 72%)}
+.cover-name {padding:clamp(20px,3.4vw,64px);color:#fff}
+.cover-name .eyeline {color:#f4eadd}
+.cover-name h3 {margin:.04em 0 0;font:italic 400 clamp(5.3rem,13vw,16rem)/.95 Georgia,serif;letter-spacing:-.085em}
+.lacquer .cover-name h3 {font-family:Golos,sans-serif;font-style:normal;font-size:clamp(3.6rem,9vw,11rem);font-weight:500}
+.folio-foot {padding:1.15rem 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule)}
+.folio-foot p {color:var(--muted);max-width:48ch}
+.folio-foot a {color:var(--paper);text-decoration:underline;text-underline-offset:.35em;padding:.65rem 0}
+.sample .controlbar {position:absolute;right:clamp(12px,2vw,32px);top:clamp(12px,2vw,32px);padding:4px;gap:2px;border:1px solid #ffffff45;border-radius:36px;background:#131516ed}
+.sample .controlbar button {color:#ede8df;border:0;min-height:42px;padding:.6rem .9rem}
+.sample .controlbar button[aria-pressed=true] {background:#e2dbcd;color:#222}
+.finish-study {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,6vw,85px);padding:clamp(18px,3vw,48px);background:var(--surface)}
+.finish-study h4 {margin:0;font:italic 400 clamp(1.8rem,3vw,3.6rem)/1.1 Georgia,serif}
+.finish-study p {color:var(--muted);margin-top:.8rem;max-width:36ch}
+.finish-study .paint img {aspect-ratio:2.7}
+.finish-study .sliderbar {padding:7px 0 0;min-height:44px}
+@media(max-width:700px){
+ .opening{min-height:77svh}.opening .signature{width:89%}
+ .sample-cover{min-height:0;aspect-ratio:4/4.4}
+ .sample .controlbar button{font-size:.88rem}
+ .folio-foot{display:block}.finish-study{grid-template-columns:1fr;gap:16px}
+}
