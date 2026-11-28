@@ -122,3 +122,20 @@ for (const panel of demonstrations) {
     panel.append(frame);
   });
 }
+
+const materialViews = {
+  wool: ['assets/objet-throw.webp', 'Кремовый шерстяной плед с крупными петлями и бахромой', 'Trame · шерстяной плед'],
+  glass: ['assets/objet-ambre-hand.webp', 'Предмет из янтарного стекла в руке', 'Ambre · янтарное стекло']
+};
+document.querySelectorAll('[data-surface]').forEach(button => {
+  button.addEventListener('click', () => {
+    const [src, alt, caption] = materialViews[button.dataset.surface];
+    const photo = document.querySelector('#atelier-object');
+    photo.alt = alt;
+    photo.src = src;
+    document.querySelector('#atelier-caption').textContent = caption;
+    button.parentElement.querySelectorAll('button').forEach(option => {
+      option.setAttribute('aria-pressed', String(option === button));
+    });
+  });
+});
