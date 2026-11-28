@@ -103,7 +103,7 @@
 [data-device=mobile] .tish-bezel {border-radius:clamp(18px,2vw,33px)}
 .tish-window {position:relative;overflow:hidden;aspect-ratio:1280/800;border-radius:6px;background:#253a2b}
 [data-device=mobile] .tish-window {aspect-ratio:1/2;border-radius:clamp(13px,1.5vw,25px)}
-.tish-window iframe {position:absolute;inset:0;border:0;max-width:none;max-height:none;transform-origin:0 0;pointer-events:none}
+.tish-window iframe {position:absolute;inset:0;border:0;max-width:none;max-height:none;transform-origin:0 0;pointer-events:auto}
 .tish-screens figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:12px;color:#e4e4d9}
 .tish-screens figcaption span {font-size:.79rem;color:#b5b8aa}
 @media(max-width:720px){

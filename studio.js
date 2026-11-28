@@ -124,6 +124,66 @@ if (tishScreens) {
     }
   });
   tishScreens.querySelectorAll('.tish-window').forEach(screen => resizeScreen.observe(screen));
+  const frames = [...tishScreens.querySelectorAll('iframe')];
+  let driver = frames[0];
+  let selectedPage = 'index';
+  let position = 0;
+  let pending = 0;
+  const observations = new Map();
+  function stops(frame) {
+    const doc = frame.contentDocument;
+    if (!doc?.body || !doc.URL.endsWith('/' + selectedPage + '.html')) return null;
+    const win = frame.contentWindow;
+    const end = Math.max(0, doc.scrollingElement.scrollHeight - win.innerHeight);
+    const selector = selectedPage === 'index' ? 'main > section[id]:not(#top)' : '.house-comparison, .house-table tbody tr';
+    return [0, ...Array.from(doc.querySelectorAll(selector), el =>
+      Math.min(end, Math.max(0, el.getBoundingClientRect().top + win.scrollY))
+    ), end];
+  }
+  function repaint() {
+    for (const frame of frames) {
+      if (frame === driver) continue;
+      const points = stops(frame);
+      if (!points) continue;
+      const at = Math.min(points.length - 2, Math.floor(position));
+      const y = points[at] + (points[at+1] - points[at]) * (position-at);
+      frame.contentWindow.scrollTo({top:y,behavior:'instant'});
+    }
+  }
+  function readPosition() {
+    const points = stops(driver);
+    if (!points || !points.at(-1)) return;
+    const y = Math.max(0, driver.contentWindow.scrollY);
+    let i = 0;
+    while (i < points.length-2 && y >= points[i+1]) i++;
+    position = y >= points.at(-1)-1 ? points.length-1 :
+      i + (y-points[i]) / Math.max(1, points[i+1]-points[i]);
+    repaint();
+  }
+  const attached = new WeakSet();
+  function attach(frame) {
+    const win = frame.contentWindow, doc = frame.contentDocument;
+    if (!doc?.body || doc.URL === 'about:blank' || attached.has(doc)) return;
+    attached.add(doc);
+    for (const event of ['pointerdown','touchstart','wheel','keydown']) {
+      win.addEventListener(event, () => { driver = frame; }, {capture:true,passive:true});
+    }
+    // Keep both previews on the selected page while scrolling through it.
+    doc.addEventListener('click', e => { if (e.target.closest('a,button,input,select')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    win.addEventListener('scroll', () => {
+      if (frame !== driver || pending) return;
+      pending = requestAnimationFrame(() => { pending = 0; readPosition(); });
+    }, {passive:true});
+    observations.get(frame)?.disconnect();
+    const resize = new ResizeObserver(() => repaint());
+    resize.observe(doc.body);
+    observations.set(frame,resize);
+    repaint();
+  }
+  for (const frame of frames) {
+    frame.addEventListener('load', () => attach(frame));
+    attach(frame);
+  }
   const board = tishScreens.closest('.tish-board');
   board.addEventListener('click', event => {
     const button = event.target.closest('button');
@@ -132,7 +192,11 @@ if (tishScreens) {
     if (button.dataset.format) {
       tishScreens.dataset.selected = button.dataset.format;
     } else {
-      for (const frame of tishScreens.querySelectorAll('iframe')) frame.src = 'projects/tish/' + button.dataset.sheet + '.html';
+      selectedPage = button.dataset.sheet;
+      position = 0;
+      cancelAnimationFrame(pending);
+      pending = 0;
+      for (const frame of frames) frame.src = 'projects/tish/' + button.dataset.sheet + '.html';
     }
   });
 }
