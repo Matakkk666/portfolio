@@ -1,0 +1,28 @@
+const careNotes = {
+ seat:['textile','Приглушённое букле приятно рядом с гладким деревом. Мягкая щётка сохраняет рельеф ткани.'],
+ light:['glass','Поставьте лампу ниже уровня глаз. Светлый керамический купол рассеивает свет по столешнице.'],
+ vase:['glass','Оставьте вокруг вазы свободное пространство. На светлой стене будет видна тёплая тень янтарного стекла.'],
+ throw:['textile','Сложите плед вдвое, оставив край видимым. Шерстяной рельеф раскрывается при боковом свете.'],
+ table:['wood','Сочетайте дуб с мягкой обивкой или матовой керамикой. Под горячие чашки положите подставки.'],
+ stool:['metal','Гладкая эмаль оттеняет мягкие ткани. Регулярно проверяйте накладки на опорах.']
+};
+const requested=new URLSearchParams(location.search).get('item');
+const key=Object.hasOwn(collection,requested)?requested:'seat', piece=collection[key], ids=Object.keys(collection);
+const next=ids[(ids.indexOf(key)+1)%ids.length];
+document.title=piece.name+' · Objet';
+el('piece-name').textContent=piece.name;el('piece-kind').textContent=piece.type+' · '+piece.material;
+el('piece-story').textContent=piece.story;el('piece-place').textContent=piece.place+'.';
+el('piece-care').textContent=careNotes[key][1];el('care-link').href='care.html#'+careNotes[key][0];
+const image = el('piece-image');
+image.src = '../../assets/' + (key === 'vase' ? 'objet-ambre-hand' : piece.image) + '.webp';
+image.alt = key === 'vase' ? 'Рука придерживает вазу Ambre за горлышко и показывает масштаб предмета' : piece.type + ' ' + piece.name;
+el('next-piece').textContent='Дальше в коллекции · '+collection[next].name;el('next-piece').href='piece.html?item='+next;
+function syncPiece(){el('piece-save').textContent=saved.has(key)?'Убрать с полки':'На мою полку';el('piece-save').setAttribute('aria-pressed',saved.has(key));}
+el('piece-save').onclick=()=>{if(saved.has(key))saved.delete(key);else saved.add(key);update();syncPiece();};
+el('shelf').addEventListener('close',syncPiece);syncPiece();
+
+if(new URLSearchParams(location.search).get('from')==='room' && ['seat','light','table'].includes(key)){
+  const back=document.querySelector('.piece-page > a');
+  back.href='room.html#pin-'+key;
+  back.textContent='В комнату · '+piece.name;
+}

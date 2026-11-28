@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1071 248" fill="#faf9f6">
+  <defs>
+    <path id="e" fill-rule="evenodd" d="M351 167H224c5 22 21 36 45 36 16 0 29-6 37-18h43c-12 33-41 54-80 54-48 0-85-36-85-85s36-85 85-85c47 0 82 35 82 84v14Zm-125-29h86c-5-21-21-33-43-33-21 0-37 12-43 33Z" />
+  </defs>
+  <style>@media(prefers-reduced-motion:no-preference){.glyph{animation:type-in .18s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:var(--delay)}@keyframes type-in{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}}</style><g class="glyph" style="--delay:100ms"><path d="M12 74h47l45 89 10-19h46l-46 91H94Z" />
+  <path class="cut" fill="#5e5c57" d="M151 74h46l-31 61h-46Z" />
+  </g><g class="glyph" style="--delay:199ms"><use href="#e" />
+  </g><g class="glyph" style="--delay:298ms"><path d="M358 235v-96c0-43 24-69 64-69h27v40h-26c-16 0-25 10-25 29v96Z" />
+  </g><g class="glyph" style="--delay:397ms"><path d="M459 8h39v227h-39Z" />
+  </g><g class="glyph" style="--delay:496ms"><path fill-rule="evenodd" d="M592 68c49 0 86 37 86 86s-37 85-86 85-86-36-86-85 37-86 86-86Zm0 38c-27 0-47 20-47 48s20 47 47 47 47-20 47-47-20-48-47-48Z" />
+  </g><g class="glyph" style="--delay:595ms"><use href="#e" x="499" />
+  </g><g class="glyph" style="--delay:694ms"><path d="M857 235v-91c0-46 28-75 73-75s72 29 72 75v91h-39v-90c0-25-12-39-33-39s-34 14-34 39v90Z" />
+  </g><g class="glyph" style="--delay:793ms"><path d="M1015 193h41v42h-41Z" />
+</g></svg>

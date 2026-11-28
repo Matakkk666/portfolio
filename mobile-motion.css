@@ -1,0 +1,27 @@
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .folio-cover img{translate:var(--cover-shift,0) 0;scale:var(--cover-scale,1.055)}
+  .folio-cover h2{translate:var(--name-shift,0) 0}
+  .cover-forma img{clip-path:inset(2.7% 3%)}
+  .seat[aria-pressed=true]{animation:seat-mark .28s cubic-bezier(.2,.8,.3,1)}
+  @keyframes seat-mark{0%{scale:.78}65%{scale:1.1}100%{scale:1}}
+  details[open] > :not(summary){animation:open-note .34s cubic-bezier(.2,.8,.3,1)}
+  @keyframes open-note{from{translate:0 -7px;opacity:.55}to{translate:0 0;opacity:1}}
+  @supports (animation-timeline:view()){
+    .notes-grid .note-art img,.house-image img,.moment-visual img,.case-hero img,.piece-lead img,.poster-image img{
+      animation:mobile-framing linear both;animation-timeline:view();animation-range:entry 0% exit 100%
+    }
+    @keyframes mobile-framing{from{scale:1.1;object-position:50% 35%}to{scale:1.015;object-position:50% 65%}}
+  }
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  #nav.open{transform-origin:top;animation:menu-unfold .34s cubic-bezier(.2,.8,.25,1)}
+  #nav.open a{animation:menu-line .38s backwards}
+  #nav.open a:nth-child(2){animation-delay:35ms}#nav.open a:nth-child(3){animation-delay:70ms}
+  #nav.open a:nth-child(4){animation-delay:105ms}#nav.open a:nth-child(5){animation-delay:140ms}
+  @keyframes menu-unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  @keyframes menu-line{from{translate:-12px 0;opacity:.4}to{translate:0 0;opacity:1}}
+  @supports (animation-timeline:view()){
+    .ticket-paper,.workbench .device{animation:paper-settle linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
+    @keyframes paper-settle{from{rotate:-3deg;scale:.91}to{rotate:0deg;scale:1}}
+  }
+}

@@ -1,0 +1,1 @@
+@media(hover:hover) and (pointer:fine){html,body{cursor:url('assets/pointer-base.png') 2 1,default}:is(a[href],button,summary,select,input[type=range],input[type=checkbox],label[for]){cursor:url('assets/pointer-link.png') 2 1,pointer}:is(input[type=text],textarea){cursor:text}:disabled{cursor:not-allowed}}

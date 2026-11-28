@@ -1,0 +1,30 @@
+/* The opening starts at the break in the original v. */
+.studio-cover{overflow:hidden}
+.cover-field{position:relative;isolation:isolate;padding:clamp(3rem,6.5vw,7.5rem) 0 0;border-bottom:1px solid var(--rule)}
+.cover-word h1{position:relative;line-height:0;transform-origin:12.8% 56.8%}
+.cover-word h1 img{display:block;width:100%;height:auto}
+.cover-colophon{margin-top:clamp(1.7rem,3.5vw,4rem);padding:1.4rem 1% 1.65rem;display:grid;grid-template-columns:1.5fr 1fr auto;align-items:center;gap:1rem;border-top:1px solid var(--rule)}
+.cover-statement{font-size:clamp(1.3rem,2.2vw,2.7rem);letter-spacing:-.05em;line-height:1.1}
+.cover-service{color:#c0bab1;font-size:1rem;line-height:1.3;border-left:2px solid #bf8970;padding-left:1rem}
+.brand-light,.cut-light{position:absolute;pointer-events:none;opacity:0}
+.brand-light{inset:0;mask:url(assets/verloen-wordmark.svg) center/100% 100% no-repeat;background:linear-gradient(106deg,transparent 39%,#ffaf78 49%,#ffdfbc 50%,transparent 60%) 0% 50%/260% 100%}
+.cut-light{left:10.65%;top:56.7%;width:5.1%;height:1px;background:#ffe1bd;box-shadow:0 0 1px 1px #e3996f80}
+.cover-index{justify-self:end;display:inline-flex;align-items:center;gap:.85rem;padding:.6rem 0}
+.cover-index::before{content:"";width:1.8rem;height:1px;background:#dc9a74;transition:width .3s}
+.cover-index:hover::before,.cover-index:focus-visible::before{width:3rem}
+@media(prefers-reduced-motion:no-preference){
+.cover-word h1{animation:word-reveal .8s cubic-bezier(.58,.02,.22,1) both}
+.brand-light{animation:brand-sweep .75s .49s linear both}
+.cut-light{animation:cut-glow .8s ease-out both}
+.cover-colophon{animation:cover-caption .35s .52s ease-out both}
+}
+@keyframes word-reveal{0%,12%{transform:translateX(35%) scale(13);filter:brightness(.19)}45%{filter:brightness(.39)}100%{transform:none;filter:none}}
+@keyframes cut-glow{0%{opacity:.6}20%{opacity:1}75%,100%{opacity:0}}
+@keyframes brand-sweep{0%{opacity:0;background-position:94% 50%}15%{opacity:.94}72%,85%{opacity:.9;background-position:20% 50%}100%{opacity:0;background-position:20% 50%}}
+@keyframes cover-caption{from{opacity:0;transform:translateY(.45rem)}to{opacity:1;transform:none}}
+@media(max-width:700px){.cover-field{padding-top:clamp(3.8rem,14vw,6rem)}.cover-colophon{grid-template-columns:1fr auto;gap:1.2rem .8rem;padding:1.15rem 1%;margin-top:2rem}.cover-statement{grid-column:1/-1;font-size:1.55rem}.cover-service{font-size:.9rem}.cover-index{font-size:.91rem;gap:.45rem}}
+.field-notes .cinema-note-link{margin-top:2rem;padding:1.3rem 0 0;border-top:1px solid currentColor;display:grid;grid-template-columns:8rem 1fr;align-items:end;gap:.2rem 1.5rem}
+.cinema-note-link img{width:100%;height:6rem;object-fit:cover;grid-row:span 2}.cinema-note-link span{font-size:.85rem}.field-notes .cinema-note-link a{align-self:start;font:400 clamp(1.5rem,2.8vw,3rem)/1.12 Georgia,serif;text-decoration:none}
+.field-notes .cinema-note-link a:hover{text-decoration:underline}
+@media(max-width:700px){.field-notes .cinema-note-link{grid-template-columns:5rem 1fr;gap:.25rem .85rem}}
+.mora .cover,.lak .cover{background:#302c28}.mora .cover b,.lak .cover b{position:absolute;bottom:7%;left:6%;color:white;text-shadow:0 2px 18px #16110bbb;line-height:1;letter-spacing:-.075em}.mora .cover b{font:italic bold clamp(3.5rem,7vw,8rem)/.9 Georgia,serif}.lak .cover b{font:italic bold clamp(2.4rem,5vw,6rem)/.95 Golos,sans-serif;color:#ff9675}
