@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#121313"><title>LAK LAB — детейлинг-студия</title><link rel="stylesheet" href="style.css"><script defer src="care.js"></script></head><body>
+<header id="top"><a class="mark" href="#top">LAK<i>/</i>LAB</a><nav><a href="#finish">Покрытие</a><a href="#services">Услуги</a></nav><a class="head-action" href="#select">Подобрать уход</a></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Студия детейлинга</p>
+    <h1 id="hero-title">Полировка кузова</h1>
+    <a class="cta" href="#finish">Сравнить финиши</a>
+  </div>
+  <figure class="hero-panel">
+    <img src="coupe.webp" alt="Полосы студийного света огибают бордовое крыло купе" fetchpriority="high" width="1672" height="941">
+    <figcaption><span>Бордовый металлик</span><span>Осмотр под линейной лампой</span></figcaption>
+  </figure>
+</section>
+<section class="finish" id="finish" aria-labelledby="finish-heading">
+  <div>
+    <p class="eyebrow">Поверхность под светом</p>
+    <h2 id="finish-heading">Один блик</h2>
+    <p>Посмотрите на белую полосу над фарой. На потёртом лаке вокруг неё видна сетка мелких рисок. После полировки граница отражения читается чётче.</p>
+  </div>
+  <figure>
+    <div class="compare" id="panel-comparison">
+      <div class="surface"><img src="panel-polished.webp" width="760" height="456" alt="Чёткий край отражения лампы на покрытии после полировки" loading="lazy"></div>
+      <div class="surface untreated"><img src="panel-worn.webp" width="760" height="456" alt="Блик на той же панели с мелкими рисками до полировки" loading="lazy"></div>
+      <span class="divider" aria-hidden="true"></span><div class="legend" aria-hidden="true"><span>До</span><span>После</span></div>
+    </div>
+    <label for="split">Граница сравнения <input type="range" id="split" min="0" max="100" value="48" aria-describedby="simulation-note"></label>
+    <button type="button" id="zoom" aria-controls="panel-comparison" aria-pressed="false">Увеличить блик ×2</button>
+    <figcaption id="simulation-note">Визуализация двух состояний лака.</figcaption>
+  </figure>
+</section>
+<section id="services" class="services"><p class="eyebrow">Услуги мастерской</p><h2>Меню ухода</h2><details open><summary>Восстановительная полировка</summary><p>Осматриваем лак под направленным светом. На тестовом участке подбираем пасту и круг, затем выравниваем финиш по всей панели.</p></details><details><summary>Защита кузова</summary><p>Очищаем поверхность от дорожного налёта и готовим её к нанесению защитного состава. Условия ухода зависят от выбранного покрытия.</p></details><details><summary>Детейлинг салона</summary><p>Для кожи, текстиля и пластика подбираем отдельные составы. Особое внимание уделяем швам, стыкам и участкам постоянного контакта.</p></details></section>
+<section id="select" class="selector"><div><p class="eyebrow">Подбор программы</p><h2>Что нужно<br>вашему авто?</h2></div><div><label for="goal">Главная задача</label><select id="goal"><option value="shine">Вернуть глубину цвета</option><option value="protect">Облегчить уход за кузовом</option><option value="cabin">Освежить салон</option></select><div class="result" aria-live="polite"><h3 id="recommend">Восстановительная полировка</h3><p id="why">Начните с осмотра лака и тестовой полировки. Так мастер увидит, какие следы можно убрать.</p></div></div></section></main><footer><b>LAK / LAB</b><span>Концепт детейлинг-студии · Verloen</span><a href="#top">Наверх</a></footer></body></html>

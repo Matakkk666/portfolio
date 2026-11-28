@@ -1,0 +1,34 @@
+:root {
+  --ink:#161719; --surface:#222326; --paper:#ece9e3;
+  --muted:#bebbb6; --accent:#dbb493; --rule:#47474a;
+  color-scheme:dark; background:var(--ink); color:var(--paper);
+}
+body,.opening,.pitch,.flagship,.studies,.journey,.composition,.plan-section,.material-section {
+  background:var(--ink); color:var(--paper); color-scheme:dark;
+}
+.pitch,.flagship,.studies,.journey,.composition,.plan-section,.material-section {border-top:1px solid var(--rule)}
+.demo,.press-exhibit,.box-study,.box-office,.study-sheet,.ticket-paper,#inline-hall {
+  background:var(--surface); color:var(--paper); color-scheme:dark;
+}
+.study-plan {color:#262a23}
+.cash-study select,.cash-study select option,.box-stamp select,.box-stamp select option,#live-shows a {
+  background:var(--ink); color:var(--paper);
+}
+.cash-hint,.show-strip small,.journey .kicker,.composition .kicker,.composition .notes-head>p,
+.plan-section .kicker,.plan-section .notes-head>p,.material-section .kicker,.material-section .notes-head>p,
+.flagship>.bound>.section-label>span:last-child,.tools button {color:var(--muted)}
+.feature-head h2 span,.case-cover h1 span,.eyeline {color:var(--accent)}
+.tools button[aria-pressed=true]{color:var(--paper);border-color:var(--accent)}
+.composition .layout-choices button,.controlbar button {color:var(--paper);border-color:var(--rule)}
+.controlbar button[aria-pressed=true],.composition .layout-choices button[aria-pressed=true] {
+  color:var(--paper);background:#38312d;border-color:var(--accent)
+}
+.sliderbar input,.compare-tool input {accent-color:var(--accent)}
+.terms article,.signature-line,.box-study,.flagship>.bound>.section-label,.ticket-facts,.sample {border-color:var(--rule)}
+.archive-demo iframe,#site-frame {background:var(--surface)}
+.reading {margin-block:clamp(40px,7vw,100px);padding-block:clamp(24px,4vw,55px);border-block:1px solid var(--rule)}
+.reading h2 {font:500 clamp(1.9rem,4vw,4rem)/1.06 Golos,Arial,sans-serif;letter-spacing:-.055em;margin:0 0 1.25rem}
+.reading dl {margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3.5vw,60px)}
+.reading dt {color:var(--accent);font-weight:500;margin-bottom:.5rem}
+.reading dd {color:var(--muted);margin:0;max-width:39ch;line-height:1.5}
+@media(max-width:700px){.reading dl{grid-template-columns:1fr}.reading dd{max-width:55ch}}

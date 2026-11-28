@@ -1,0 +1,31 @@
+.commission,.press-finale {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  gap:clamp(28px,7vw,130px);align-items:start;
+}
+.commission {padding-block:clamp(56px,9vw,150px) clamp(32px,5vw,90px)}
+.commission-title>p,.finale-credit {font-size:.95rem;color:var(--accent);margin:0 0 1.5rem}
+.commission h2,.press-finale h2 {font-weight:500;line-height:.92;letter-spacing:-.075em;font-size:clamp(3.7rem,7.6vw,9rem)}
+.commission h2 em,.press-finale h2 em {font-family:Georgia,serif;font-weight:400}
+.commission-lead {font-size:clamp(1.25rem,2vw,2rem);letter-spacing:-.025em;max-width:34ch;line-height:1.32}
+.commission dl {margin:1.8rem 0 1rem}
+.commission dl>div {display:grid;grid-template-columns:minmax(5rem,.38fr) 1fr;gap:12px;border-top:1px solid var(--rule);padding:1rem 0}
+.commission dt {font-weight:500}
+.commission dd {margin:0;color:var(--muted)}
+.press-finale {align-items:center;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);border-block:1px solid var(--rule);padding-block:clamp(32px,5vw,90px);margin-top:clamp(38px,6vw,92px)}
+.finale-photo img {width:100%;height:auto;aspect-ratio:1.13;object-fit:cover}
+.finale-story>p:not(.finale-credit) {max-width:36ch;margin:1.6rem 0;color:var(--muted);font-size:1.1rem}
+.finale-story a {display:inline-block;padding:12px 20px;border:1px solid var(--accent);border-radius:2rem}
+.finale-story a:hover,.finale-story a:focus-visible {background:var(--accent);color:var(--ink)}
+@media(max-width:720px){
+ .commission,.press-finale{grid-template-columns:1fr;gap:26px}
+ .finale-photo img{aspect-ratio:1.7}
+ .commission-title>p,.finale-credit{margin-bottom:1rem}
+}
+
+.project-start {display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,7vw,130px);padding-block:clamp(52px,7vw,110px)}
+.project-start h2 {font-size:clamp(3.15rem,6vw,7rem);letter-spacing:-.065em;line-height:1.05;margin-top:.25em}
+.project-start em {font-family:Georgia,serif;font-weight:400}
+.project-start p:not(.eyeline) {color:var(--muted);max-width:42ch;font-size:1.1rem}
+.project-start a {display:inline-flex;align-items:center;gap:1.2rem;border-bottom:1px solid var(--accent);padding:12px 0;margin-top:.6rem}
+.project-start small {color:var(--accent)}
+@media(max-width:720px){.project-start{grid-template-columns:1fr}}
