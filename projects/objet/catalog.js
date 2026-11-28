@@ -67,3 +67,5 @@ const initial=new URLSearchParams(location.search).get('item');if(!document.quer
 
 const returningPin=document.getElementById(location.hash.slice(1));
 if(returningPin?.matches('.room .pin')) returningPin.focus();
+
+document.querySelector('#open-selection')?.addEventListener('click', () => { renderShelf(); el('shelf').showModal(); });
