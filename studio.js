@@ -75,13 +75,6 @@ if (ctx) {
   }));
   scrollReveal();
 }
-document.querySelectorAll('[data-crop]').forEach(button => button.onclick = () => {
-  const portrait = button.dataset.crop === 'portrait';
-  const photo = document.querySelector('#crop-image');
-  photo.src = 'projects/tish/assets/arrival'+(portrait ? '-portrait' : '')+'.webp';
-  photo.classList.toggle('portrait',portrait);
-  document.querySelectorAll('[data-crop]').forEach(b => b.setAttribute('aria-pressed',String(b===button)));
-});
 document.querySelector('#case-film').addEventListener('change', e => {
   document.querySelector('#film-caption').textContent = e.target.selectedOptions[0].textContent;
 });
@@ -123,19 +116,23 @@ for (const panel of demonstrations) {
   });
 }
 
-const materialViews = {
-  wool: ['assets/objet-throw.webp', 'Кремовый шерстяной плед с крупными петлями и бахромой', 'Trame · шерстяной плед'],
-  glass: ['assets/objet-ambre-hand.webp', 'Предмет из янтарного стекла в руке', 'Ambre · янтарное стекло']
-};
-document.querySelectorAll('[data-surface]').forEach(button => {
-  button.addEventListener('click', () => {
-    const [src, alt, caption] = materialViews[button.dataset.surface];
-    const photo = document.querySelector('#atelier-object');
-    photo.alt = alt;
-    photo.src = src;
-    document.querySelector('#atelier-caption').textContent = caption;
-    button.parentElement.querySelectorAll('button').forEach(option => {
-      option.setAttribute('aria-pressed', String(option === button));
-    });
+const tishScreens = document.querySelector('.tish-screens');
+if (tishScreens) {
+  const resizeScreen = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (contentRect.width) target.firstElementChild.style.transform = 'scale(' + contentRect.width / Number(target.dataset.width) + ')';
+    }
   });
-});
+  tishScreens.querySelectorAll('.tish-window').forEach(screen => resizeScreen.observe(screen));
+  const board = tishScreens.closest('.tish-board');
+  board.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    button.parentElement.querySelectorAll('button').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    if (button.dataset.format) {
+      tishScreens.dataset.selected = button.dataset.format;
+    } else {
+      for (const frame of tishScreens.querySelectorAll('iframe')) frame.src = 'projects/tish/' + button.dataset.sheet + '.html';
+    }
+  });
+}
