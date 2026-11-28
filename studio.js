@@ -200,3 +200,23 @@ if (tishScreens) {
     }
   });
 }
+
+const copyMail = document.querySelector('#copy-mail');
+if (copyMail) {
+  const address = document.querySelector('.contact-mail');
+  const result = document.querySelector('.copy-result');
+  copyMail.hidden = false;
+  copyMail.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      result.textContent = 'Адрес скопирован';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      result.textContent = 'Адрес выделен. Скопируйте его через меню устройства.';
+    }
+  });
+}
