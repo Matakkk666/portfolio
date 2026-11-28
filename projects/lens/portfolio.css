@@ -1,0 +1,16 @@
+.lens-exhibit.press-exhibit {
+  margin-top:clamp(12px,1.5vw,25px);
+  color:#f3eaff;
+  background:#1a172a;
+  border:1px solid #4e4369;
+  border-radius:12px;
+}
+.lens-exhibit .series-type {color:#ccbbff}
+.lens-exhibit.press-exhibit h3 {font:700 clamp(3.3rem,7.5vw,8.5rem)/.92 Golos,system-ui,sans-serif;letter-spacing:-.105em}
+.lens-exhibit.press-exhibit img {mix-blend-mode:normal;object-fit:cover}
+.lens-exhibit .press-link {color:#e4d6ff}
+.lens-exhibit:hover .press-link {text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:700px){
+ .lens-exhibit.press-exhibit img {height:auto;aspect-ratio:1.72}
+ .lens-exhibit.press-exhibit>div {padding:20px}
+}
