@@ -97,3 +97,83 @@ h2{font-size:clamp(2.8rem,6.6vw,7.25rem)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hero,.story-stage,.lab-stage{background-image:url(cover.webp);background-size:cover;background-position:center}
 .story-step.active h3{color:#d8c8ff}
+
+/* The canvas draws refraction. The rings add a separate layer of depth. */
+.hero-content,.hero-down {z-index:1}
+.hero h1 {display:flex;perspective:850px}
+.hero h1 .launch-letter {display:inline-block;color:var(--paper);transform-origin:50% 82%}
+.hero h1 .launch-dot {color:#d7c7ff}
+.orbital {
+  position:absolute;z-index:0;pointer-events:none;left:50%;top:47%;
+  width:min(76%,510px);aspect-ratio:1;perspective:550px;
+  transform:translate(-50%,calc(-50% + var(--lift,0%)));
+}
+.hero .orbital {left:65%;width:min(75vh,58%);top:45%}
+.orbital i {
+  position:absolute;inset:4%;border-radius:50%;
+  border:1px solid #9b87ff55;border-top-color:#e9deff;border-right-color:#d8a9ff;
+  box-shadow:0 0 13px #a389fc55,inset 0 0 7px #c6a7ff44;
+  transform:rotate(var(--orbit-angle,0deg)) rotateX(var(--orbit-tilt,58deg));
+}
+.orbital i:nth-child(2) {
+  inset:12%;border-color:#bcadff35;border-bottom-color:#95ebff;
+  transform:rotate(calc(var(--orbit-angle,0deg) + 54deg)) rotateX(71deg);
+}
+.orbital i:nth-child(3) {
+  inset:9%;border-color:#a58eff33;border-left-color:#e6a1ff;
+  transform:rotate(calc(var(--orbit-angle,0deg) - 64deg)) rotateX(77deg);
+}
+.story-stage .orbital {width:min(91%,545px)}
+.story-mark {z-index:1}
+.story-line {position:relative;background:#d7cafe55}
+.story-line::before {
+  content:"";position:absolute;inset:0;background:#f5d9ff;transform-origin:0 50%;
+  transform:scaleX(var(--story-progress,0));box-shadow:0 0 8px #c298ff;
+}
+.scene-nav {display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 1.15rem}
+.scene-nav a {
+  color:var(--muted);min-height:44px;display:inline-flex;align-items:center;
+  text-decoration:none;border-bottom:1px solid transparent;font-size:.94rem;
+}
+.scene-nav a[aria-current="step"] {color:#ead9ff;border-color:#d6b5fa}
+.story-step {scroll-margin-top:18vh;transition:color .3s}
+.story-step h3 {transition:color .42s}
+.lab-flare {
+  position:absolute;inset:auto 5% 18%;height:1px;
+  background:linear-gradient(90deg,transparent,#c29ef4,transparent);box-shadow:0 0 9px #ac8feb;
+  opacity:.65;pointer-events:none;
+}
+.preset-card {background:radial-gradient(circle at var(--card-x,50%) var(--card-y,0%),#392a58,transparent 62%),#15131f}
+.preset-card i {transition:filter .35s,transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:50% 55%}
+.preset-card:hover i,.preset-card:focus-visible i {filter:brightness(1.25);transform:perspective(500px) rotateY(-11deg) translateY(-5px)}
+@media(max-width:740px){
+ .hero .orbital {left:50%;width:min(100%,470px);top:42%}
+ .story .scene-nav {margin:13px 0}
+ .story-step {scroll-margin-top:44vh}
+ .story-stage {background-color:#232039}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-content {animation:none}
+ .hero .label,.hero-caption,.hero .pill,.hero-down {animation:launch-copy .9s .56s cubic-bezier(.16,.8,.2,1) backwards}
+ .hero h1 .launch-letter {animation:launch-letter 1.04s both cubic-bezier(.12,.77,.2,1)}
+ .hero h1 .launch-letter:nth-child(2){animation-delay:60ms}
+ .hero h1 .launch-letter:nth-child(3){animation-delay:120ms}
+ .hero h1 .launch-letter:nth-child(4){animation-delay:180ms}
+ .hero h1 .launch-letter:nth-child(5){animation-delay:240ms}
+ .hero h1 .launch-letter:nth-child(6){animation-delay:310ms}
+ .hero .orbital {animation:orbit-in 2s cubic-bezier(.08,.68,.19,1) backwards}
+ .lab-flare {animation:scan 3.6s ease-in-out infinite alternate}
+ @keyframes launch-letter {
+   0% {opacity:0;transform:translate3d(0,1.2em,-180px) rotateX(77deg) rotateZ(-13deg) scale(.68);filter:blur(10px)}
+   59% {opacity:1;filter:blur(0)}
+   77% {transform:translate3d(0,-.062em,0) rotateX(-8deg) rotateZ(1deg) scale(1.025)}
+   100% {opacity:1;transform:none}
+ }
+ @keyframes launch-copy{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+ @keyframes orbit-in{from{opacity:0;scale:.52}to{opacity:1;scale:1}}
+ @keyframes scan {from{translate:0 52px;opacity:.22}to{translate:0 -38px;opacity:.77}}
+}
+@media(prefers-reduced-motion:reduce) {
+ .preset-card i,.story-step h3 {transition:none}
+ .preset-card:hover i,.preset-card:focus-visible i {transform:none}
+}

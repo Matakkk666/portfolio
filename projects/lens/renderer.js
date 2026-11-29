@@ -8,6 +8,7 @@ precision mediump float;
 uniform vec2 resolution;
 uniform vec2 lightPosition;
 uniform float time, stage, scale, tilt, refraction, material, sequence;
+uniform float yaw, roll, lift, energy;
 
 mat2 rotate(float angle) {
   float c = cos(angle), s = sin(angle);
@@ -22,8 +23,9 @@ vec3 field(vec2 point, vec3 tint) {
               + stripe(grid.y * 10.0, .020) * .34;
   float horizon = exp(-abs(point.y + .13 + .19 * point.x)*7.0);
   float haze = exp(-dot(point-vec2(.18,.02),point-vec2(.18,.02))*2.8);
-  float beam = exp(-abs(grid.y - .22*lightPosition.y)*38.0);
-  return vec3(.047,.043,.087) + tint * (bands*.20 + haze*.22 + horizon*.14 + beam*.28);
+  float beam = exp(-abs(grid.y - .22*lightPosition.y - .14*sin(time*.9))*38.0);
+  float returnBeam = exp(-abs(grid.y - .18 + .09*sin(time*1.35))*82.0);
+  return vec3(.047,.043,.087) + tint * (bands*.20 + haze*.22 + horizon*.14 + beam*.28 + energy*returnBeam*.28);
 }
 void main() {
   vec2 uv = (gl_FragCoord.xy - resolution*.5) / min(resolution.x,resolution.y);
@@ -33,10 +35,10 @@ void main() {
   vec3 tone = mix(cold,warm,smoothstep(.0,1.0,material));
   tone = mix(tone,prism,smoothstep(1.0,2.0,material));
 
-  vec2 center = vec2(stage * .31, stage * .06);
+  vec2 center = vec2(stage * .31, stage * .06 + lift);
   vec3 outside = field(uv, tone);
-  vec2 local = rotate(tilt + .10*sin(time*.32)) * (uv-center);
-  float width = scale * (.77 + .18*cos(tilt * 1.55 + sequence*.8));
+  vec2 local = rotate(tilt+roll) * (uv-center);
+  float width = scale * (.20 + .80*abs(cos(yaw)));
   vec2 circle = local / vec2(width,scale);
   float roundness = pow(pow(abs(circle.x),2.0)+pow(abs(circle.y),2.0),.5);
   float bevel = max(abs(circle.x)*.78 + abs(circle.y)*.51, abs(circle.y)*.94);
@@ -50,7 +52,7 @@ void main() {
                       field(uv-deflect,tone).g,
                       field(uv-deflect*(1.0-split),tone).b);
   vec3 normal = normalize(vec3(circle*.83,max(.08,thickness)));
-  vec3 light = normalize(vec3(lightPosition*.86 + vec2(-.45,.58),.85));
+  vec3 light = normalize(vec3(lightPosition*.86 + vec2(-.45 + .28*sin(yaw),.58),.85));
   float specular = pow(max(dot(normal,light),.0),32.0);
   float broad = pow(max(dot(normal,light),.0),6.0);
   float ring = exp(-abs(edge-.966)*58.0);
@@ -66,7 +68,12 @@ void main() {
 
   float aura = exp(-abs(edge-1.02)*10.0)*.14;
   float contact = exp(-pow(abs(uv.y-center.y+scale*.88)*13.0,2.0)-pow(abs(uv.x-center.x)*2.7,2.0));
-  vec3 result = mix(outside*.95 + tone*(aura+contact*.22),glass,body);
+  vec2 polar = uv-center;
+  float orbit = abs(length(polar*vec2(1.0,1.9))-scale*(1.37+.10*sin(roll)));
+  float phase = atan(polar.y,polar.x);
+  float stream = pow(max(.0,cos(phase-time*2.4)),8.0);
+  vec3 trail = mix(tone,vec3(.76,.78,1.0),stream) * exp(-orbit*170.0) * (.19 + .72*stream) * energy;
+  vec3 result = mix(outside*.95 + tone*(aura+contact*.22)+trail,glass+trail*.36,body);
   result *= 1.0 - min(.37,dot(uv,uv)*.13);
   float noise=fract(sin(dot(mod(gl_FragCoord.xy,251.0),vec2(12.9898,78.233)))*437.5854);
   result += (noise-.5)*.024;
@@ -100,7 +107,7 @@ function webgl(canvas) {
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
   const uniforms = Object.fromEntries(
-    ['resolution','lightPosition','time','stage','scale','tilt','refraction','material','sequence']
+    ['resolution','lightPosition','time','stage','scale','tilt','refraction','material','sequence','yaw','roll','lift','energy']
       .map(name => [name,gl.getUniformLocation(program,name)])
   );
   canvas.dataset.renderer = 'webgl';
@@ -108,7 +115,7 @@ function webgl(canvas) {
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);
     gl.uniform2f(uniforms.lightPosition,state.x,state.y);
-    for (const name of ['time','stage','scale','tilt','refraction','material','sequence']) {
+    for (const name of ['time','stage','scale','tilt','refraction','material','sequence','yaw','roll','lift','energy']) {
       gl.uniform1f(uniforms[name],state[name]);
     }
     gl.drawArrays(gl.TRIANGLES,0,3);
@@ -122,8 +129,10 @@ function drawing(canvas) {
   return state => {
     const {width,height} = canvas;
     const r = Math.min(width,height) * state.scale;
-    const x = width*.5+state.stage*height*.31;
-    const y = height*.5-state.stage*height*.06;
+    const x = width*.5+state.stage*Math.min(width,height)*.31;
+    const y = height*.5-(state.stage*.06+state.lift)*Math.min(width,height);
+    const widthFactor = .20 + .8*Math.abs(Math.cos(state.yaw));
+    const angle = -state.tilt-state.roll;
     const tint = tones[Math.round(state.material)];
     const background = ctx.createRadialGradient(x,y,0,x,y,Math.max(width,height)*.66);
     background.addColorStop(0,'#342f52');
@@ -161,20 +170,20 @@ function drawing(canvas) {
     }
     ctx.save();
     ctx.translate(x,y);
-    ctx.rotate(-.28);
+    ctx.rotate(-.28+state.roll*.12);
     grid(0);
     ctx.restore();
     ctx.save();
     ctx.translate(x,y);
-    ctx.rotate(-state.tilt);
-    ctx.scale(.83+.12*Math.cos(state.tilt),1);
+    ctx.rotate(angle);
+    ctx.scale(widthFactor,1);
     edge();
     ctx.fillStyle = '#131326';
     ctx.fill();
     ctx.save();
     ctx.clip();
     grid(.8+state.refraction);
-    const spot = ctx.createRadialGradient(r*state.x*.65,-r*state.y*.65,0,0,0,r*1.25);
+    const spot = ctx.createRadialGradient(r*(state.x*.65+.32*Math.sin(state.yaw)),r*(-state.y*.65-.25),0,0,0,r*1.25);
     spot.addColorStop(0,'#ffffff99');
     spot.addColorStop(.3,tint+'77');
     spot.addColorStop(.72,'#2b285747');
@@ -199,6 +208,31 @@ function drawing(canvas) {
     ctx.strokeStyle = tint+'72';
     ctx.lineWidth = Math.max(1,r*.0055);
     ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(state.roll*.38);
+    const ray = ctx.createLinearGradient(-r*1.6,0,r*1.6,0);
+    ray.addColorStop(0,'#b9aeff00');
+    ray.addColorStop(.37,tint+'70');
+    ray.addColorStop(.55,'#fff0ffc0');
+    ray.addColorStop(1,'#b9aeff00');
+    ctx.strokeStyle = ray;
+    ctx.globalAlpha = state.energy;
+    ctx.lineWidth = Math.max(1,r*.009);
+    ctx.beginPath();
+    ctx.ellipse(0,0,r*1.49,r*.43,0,state.time*.82,state.time*.82+Math.PI*1.44);
+    ctx.stroke();
+    ctx.globalCompositeOperation = 'screen';
+    for (let point=0;point<11;point++) {
+      const orbit = state.time*(.38+point*.025)+point*2.399;
+      const distance = r*(1.17+(point%4)*.13);
+      ctx.fillStyle = point%3===0 ? '#e9dcff' : tint;
+      ctx.globalAlpha = (.30+.35*Math.sin(orbit)**2)*state.energy;
+      ctx.beginPath();
+      ctx.arc(Math.cos(orbit)*distance,Math.sin(orbit)*distance*.57,1.3+point%3*.44,0,Math.PI*2);
+      ctx.fill();
+    }
     ctx.restore();
   };
 }

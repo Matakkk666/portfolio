@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b0c12">
   <meta name="description" content="Линза — интерактивный эксперимент Verloen со светом, стеклом и движением.">
   <title>Линза — свет в движении · Verloen</title>
-  <link rel="stylesheet" href="lens.css">
-  <script src="lens.js" type="module"></script>
+  <link rel="stylesheet" href="lens.css?v=motion2">
+  <script src="lens.js?v=motion2" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -18,9 +18,10 @@
 <main id="main">
   <section class="hero" aria-labelledby="title">
     <canvas class="optical-surface" id="hero-glass" aria-hidden="true"></canvas>
+    <div class="orbital" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero-content">
       <p class="label">Эксперимент Verloen</p>
-      <h1 id="title">ЛИНЗА<span>.</span></h1>
+      <h1 id="title" aria-label="Линза"><span class="launch-letter" aria-hidden="true">Л</span><span class="launch-letter" aria-hidden="true">И</span><span class="launch-letter" aria-hidden="true">Н</span><span class="launch-letter" aria-hidden="true">З</span><span class="launch-letter" aria-hidden="true">А</span><span class="launch-letter launch-dot" aria-hidden="true">.</span></h1>
       <p class="hero-caption">Свет меняет форму.</p>
       <a class="pill" href="#lab">Управлять светом <span aria-hidden="true">↘</span></a>
     </div>
@@ -35,18 +36,20 @@
     <div class="story frame">
       <div class="story-stage" aria-hidden="true">
         <canvas class="optical-surface" id="story-glass"></canvas>
+        <div class="orbital" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="story-mark"><span id="story-name">Луч</span><span class="story-line"></span></div>
       </div>
       <div class="story-steps">
-        <article data-scene="0" class="story-step">
+        <nav class="scene-nav" aria-label="Главы о свете"><a href="#ray" aria-current="step">Луч</a><a href="#surface">Поверхность</a><a href="#spectrum">Спектр</a></nav>
+        <article id="ray" data-scene="0" class="story-step">
           <h3>Луч</h3>
           <p>Двигаем источник, и блик скользит по стеклу. В интерактивной сцене положением источника управляет курсор или палец.</p>
         </article>
-        <article data-scene="1" class="story-step">
+        <article id="surface" data-scene="1" class="story-step">
           <h3>Поверхность</h3>
           <p>Линии сетки за линзой изгибаются сильнее у края. По ним видно, как меняется изображение при повороте линзы.</p>
         </article>
-        <article data-scene="2" class="story-step">
+        <article id="spectrum" data-scene="2" class="story-step">
           <h3>Спектр</h3>
           <p>На границе стекла один блик расходится на несколько цветов. Усильте преломление в лаборатории, чтобы увидеть их по отдельности.</p>
         </article>
@@ -62,7 +65,7 @@
     <div class="frame lab-grid">
       <div class="lab-stage" tabindex="0" role="group" aria-label="Положение источника света. Клавиши со стрелками двигают свет">
         <canvas class="optical-surface" id="lab-glass" aria-hidden="true"></canvas>
-        <div class="lab-reticle" aria-hidden="true"></div>
+        <div class="lab-flare" aria-hidden="true"></div><div class="lab-reticle" aria-hidden="true"></div>
       </div>
       <form class="control-panel">
         <fieldset>
