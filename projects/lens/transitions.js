@@ -1,85 +1,114 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const pinned = () => document.documentElement.classList.contains('lens-pinned');
 const clamp = t => Math.min(1, Math.max(0, t));
 const smooth = t => { const u = clamp(t); return u*u*(3-2*u); };
 const mix = (a,b,t) => a+(b-a)*t;
 const spectrum = ['#81c9ff','#8a93ff','#c4a1ff','#ffb1da','#ffbd91','#e9e7a7'];
 
-// Surface meshes are made from rings so their profile can change continuously.
+// Each ring shares angular coordinates across the lens and prism profiles.
 const sides = 24;
-const rings = Array.from({length:sides},(_,i)=>i*2*Math.PI/sides);
+const rings = Array.from({length:sides},(_,i)=>{
+  const angle=i*2*Math.PI/sides;
+  const sector=((angle+Math.PI/3)%(2*Math.PI/3))-Math.PI/3;
+  return {x:Math.cos(angle),y:Math.sin(angle),triangle:.57/Math.cos(sector)};
+});
 const profile = [0.06,.28,.54,.79,1,1,.79,.54,.28,.06];
 const depth = [-.29,-.27,-.23,-.15,-.04,.04,.15,.23,.27,.29];
-function mesh(morph,separation) {
-  const vertices = [];
-  for (let slice=0;slice<profile.length;slice++) {
-    for (const angle of rings) {
-      const sector = ((angle+Math.PI/3)%(2*Math.PI/3))-Math.PI/3;
-      const triangle = .57/Math.cos(sector);
-      const radius = mix(profile[slice],triangle,morph);
-      const gap = (slice<5?-1:1)*separation;
-      vertices.push([Math.cos(angle)*radius,Math.sin(angle)*radius,mix(depth[slice],(slice<5?-.43:.43),morph)+gap]);
-    }
-  }
-  return vertices;
-}
 
-function rotate([x,y,z], pitch,yaw,roll) {
-  const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch), cr=Math.cos(roll), sr=Math.sin(roll);
-  const turnedX=x*cy+z*sy, turnedZ=z*cy-x*sy;
-  const turnedY=y*cp-turnedZ*sp;
-  return [turnedX*cr-turnedY*sr,turnedX*sr+turnedY*cr,y*sp+turnedZ*cp];
+function mesh(morph,spread,pitch,yaw,roll) {
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
+  return profile.flatMap((radius,slice)=>{
+    const half=slice<5?-1:1;
+    const z=mix(depth[slice],half*.43,morph)+half*spread;
+    return rings.map(ring=>{
+      const r=mix(radius,ring.triangle,morph);
+      const x=ring.x*r,y=ring.y*r;
+      const turnedX=x*cy+z*sy,turnedZ=z*cy-x*sy;
+      const turnedY=y*cp-turnedZ*sp;
+      return [turnedX*cr-turnedY*sr,turnedX*sr+turnedY*cr,y*sp+turnedZ*cp];
+    });
+  });
 }
 
 function edges(ctx,points,closed=false) {
   ctx.beginPath();
   ctx.moveTo(points[0][0],points[0][1]);
-  for (const [x,y] of points.slice(1)) ctx.lineTo(x,y);
+  for (let i=1;i<points.length;i++) ctx.lineTo(points[i][0],points[i][1]);
   if (closed) ctx.closePath();
 }
 
 function glass(ctx,config) {
   const {morph,spread,pitch,yaw,roll,size,x,y,opacity,tint} = config;
-  const cameraVertices=mesh(morph,spread).map(point=>rotate(point,pitch,yaw,roll));
+  const cameraVertices=mesh(morph,spread,pitch,yaw,roll);
   const vertices=cameraVertices.map(([a,b,z])=>{
     const k=size*3.7/(3.7-z);
     return [x+a*k,y+b*k,z];
   });
-  const faces=[];
+  const opening=smooth((spread-.025)/.13);
+  const caps=opening>0?[0,4,5,9]:[0,9];
+  ctx.save();
+  ctx.fillStyle=tint;
+
+  // All shaded faces share one tint, so their translucency is independent of draw order.
   for (let level=0;level<profile.length-1;level++) {
-    if (level===4 && spread>.06) continue;
+    const alpha=level===4?1-opening:1;
+    if (alpha<=0) continue;
+    const frontIndex=level*sides;
+    const backIndex=frontIndex+sides;
     for (let i=0;i<sides;i++) {
       const j=(i+1)%sides;
-      const face=[vertices[level*sides+i],vertices[level*sides+j],vertices[(level+1)*sides+j],vertices[(level+1)*sides+i]];
-      const a=cameraVertices[level*sides+i],b=cameraVertices[level*sides+j],c=cameraVertices[(level+1)*sides+i];
+      const a=cameraVertices[frontIndex+i],b=cameraVertices[frontIndex+j],c=cameraVertices[backIndex+i];
       const x1=b[0]-a[0],y1=b[1]-a[1],z1=b[2]-a[2],x2=c[0]-a[0],y2=c[1]-a[1],z2=c[2]-a[2];
       const nx=y1*z2-z1*y2,ny=z1*x2-x1*z2,nz=x1*y2-y1*x2;
       const light=Math.abs(-nx*.43-ny*.55+nz*.72)/(Math.hypot(nx,ny,nz)||1);
-      faces.push({face,light,z:face.reduce((sum,p)=>sum+p[2],0)/4});
+      const z=(a[2]+b[2]+c[2]+cameraVertices[backIndex+j][2])*.25;
+      const front=smooth((z+.12)/.60);
+      ctx.globalAlpha=opacity*alpha*(.07+.18*light*light+.09*front);
+      edges(ctx,[vertices[frontIndex+i],vertices[frontIndex+j],vertices[backIndex+j],vertices[backIndex+i]],true);
+      ctx.fill();
     }
   }
-  const caps = spread>.06 ? [0,4,5,9] : [0,9];
+
   for (const level of caps) {
-    const face = vertices.slice(level*sides,(level+1)*sides);
-    faces.push({face,light:.45,z:face.reduce((sum,point)=>sum+point[2],0)/sides});
-  }
-  faces.sort((a,b)=>a.z-b.z);
-  ctx.save();
-  ctx.globalAlpha=opacity;
-  for (const {face,z,light} of faces) {
-    edges(ctx,face,true);
-    const alpha=Math.round(16+light**2*49).toString(16).padStart(2,'0');
-    ctx.fillStyle=(z>.14?'#e4d2ff':tint)+alpha;
+    ctx.globalAlpha=opacity*.15*(level===4||level===5?opening:1);
+    edges(ctx,vertices.slice(level*sides,(level+1)*sides),true);
     ctx.fill();
-    ctx.strokeStyle=z>.14?'#efe3ff50':tint+'32';
-    ctx.lineWidth=.72;
+  }
+
+  ctx.strokeStyle=tint;
+  ctx.lineWidth=.78;
+  ctx.globalAlpha=opacity*.29;
+  ctx.beginPath();
+  for (let side=0;side<sides;side++) {
+    for (let row=0;row<profile.length;row++) {
+      const [x,y]=vertices[row*sides+side];
+      if (row===0 || row===5) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+  }
+  ctx.stroke();
+  if (opening<1) {
+    ctx.globalAlpha=opacity*.29*(1-opening);
+    ctx.beginPath();
+    for (let side=0;side<sides;side++) {
+      const [x,y]=vertices[4*sides+side];
+      const [endX,endY]=vertices[5*sides+side];
+      ctx.moveTo(x,y);
+      ctx.lineTo(endX,endY);
+    }
     ctx.stroke();
   }
+
   [0,3,4,5,6,9].forEach((level,index)=>{
+    const rim=index===2||index===3;
     edges(ctx,vertices.slice(level*sides,(level+1)*sides),true);
-    ctx.strokeStyle=index===2||index===3?'#efe5ffbc':tint+'a5';
-    ctx.lineWidth=index===2||index===3?2.2:1;
-    ctx.shadowColor=tint;
-    ctx.shadowBlur=9;
+    ctx.strokeStyle=tint;
+    ctx.globalAlpha=opacity*(rim?.20:.09);
+    ctx.lineWidth=rim?5:3;
+    ctx.stroke();
+    ctx.strokeStyle=rim?'#efe5ff':tint;
+    ctx.globalAlpha=opacity*(rim?.78:.57);
+    ctx.lineWidth=rim?2.2:1;
     ctx.stroke();
   });
   ctx.restore();
@@ -118,12 +147,28 @@ const tracks = {
   ]
 };
 const duration = 3400;
+// Continuous slopes keep intermediate keyframes from slowing to a stop.
+function tangent(track,index,column) {
+  if (index===0 || index===track.length-1) return 0;
+  const previous=track[index-1],current=track[index],next=track[index+1];
+  const incoming=(current[column]-previous[column])/(current[0]-previous[0]);
+  const outgoing=(next[column]-current[column])/(next[0]-current[0]);
+  return incoming*outgoing>0?2*incoming*outgoing/(incoming+outgoing):0;
+}
+
 function sample(track,t) {
-  const after = track.findIndex(row=>row[0]>=t);
+  const after=track.findIndex(row=>row[0]>=t);
   if (after<=0) return track[after===0?0:track.length-1].slice(1);
   const before=track[after-1],next=track[after];
-  const weight=smooth((t-before[0])/(next[0]-before[0]));
-  return before.slice(1).map((value,i)=>mix(value,next[i+1],weight));
+  const duration=next[0]-before[0];
+  const u=(t-before[0])/duration;
+  const squared=u*u,cubed=u*squared;
+  return before.slice(1).map((value,index)=>{
+    const column=index+1;
+    const from=tangent(track,after-1,column)*duration;
+    const to=tangent(track,after,column)*duration;
+    return mix(value,next[column],3*squared-2*cubed)+(cubed-2*squared+u)*from+(cubed-squared)*to;
+  });
 }
 
 function field(ctx,x,y,extent,k,kind,width) {
@@ -140,10 +185,13 @@ function field(ctx,x,y,extent,k,kind,width) {
     beam.addColorStop(.65,color+'90');
     beam.addColorStop(1,color+'03');
     ctx.strokeStyle=beam;
-    ctx.lineWidth=kind==='spectrum'?3.3:1.4;
-    ctx.shadowColor=color;
-    ctx.shadowBlur=16;
     edges(ctx,[[x,y],[endX,endY]]);
+    const line=kind==='spectrum'?3.3:1.4;
+    ctx.globalAlpha=.16;
+    ctx.lineWidth=line*3;
+    ctx.stroke();
+    ctx.globalAlpha=1;
+    ctx.lineWidth=line;
     ctx.stroke();
   }
   if (kind==='spectrum') {
@@ -168,7 +216,7 @@ function makePanel(element) {
   function resize() {
     width=Math.max(1,canvas.clientWidth);
     height=Math.max(1,canvas.clientHeight);
-    ratio=Math.min(devicePixelRatio||1,1.4,1400/Math.max(width,height));
+    ratio=Math.min(devicePixelRatio||1,1.15,1280/Math.max(width,height),Math.sqrt(900000/(width*height)));
     canvas.width=Math.max(1,Math.round(width*ratio));
     canvas.height=Math.max(1,Math.round(height*ratio));
     last=-1;
@@ -188,12 +236,13 @@ function makePanel(element) {
     ctx.setTransform(ratio,0,0,ratio,0,0);
     ctx.clearRect(0,0,width,height);
 
-    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,size*2.4);
+    const spreadGlow=size*2.4;
+    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,spreadGlow);
     glow.addColorStop(0,kind==='layers'?'#668ed172':'#9c69ee74');
     glow.addColorStop(.64,'#7055af25');
     glow.addColorStop(1,'#8356c000');
     ctx.fillStyle=glow;
-    ctx.fillRect(0,0,width,height);
+    ctx.fillRect(cx-spreadGlow,cy-spreadGlow,spreadGlow*2,spreadGlow*2);
 
     ctx.save();
     ctx.translate(cx,cy);
@@ -261,7 +310,7 @@ function render(now) {
   if(running) queue();
 }
 const observer=new IntersectionObserver(entries=>{
-  if (document.documentElement.classList.contains('lens-pinned')) return;
+  if (pinned()) return;
   for (const {target,isIntersecting,intersectionRatio} of entries) {
     const panel=panels.get(target);
     if(!isIntersecting) {
@@ -280,13 +329,11 @@ const resize=new ResizeObserver(entries=>{
   for (const {target} of entries) {
     const panel=panels.get(target);
     panel.resize();
-    panel.draw(performance.now());
+    if (!pinned() || target.dataset.position!=='hidden') panel.draw(performance.now());
   }
   queue();
 });
 for (const panel of panels.values()) {
-  panel.resize();
-  panel.draw(performance.now());
   observer.observe(panel.element);
   resize.observe(panel.element);
 }

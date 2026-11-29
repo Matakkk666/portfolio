@@ -26,6 +26,7 @@ let active=-1;
 let storyStart=0;
 let labStart=0;
 let started;
+let lastDraw;
 let webFrame=0;
 let needsLayout=true;
 let heroProgress=0;
@@ -74,8 +75,11 @@ function switchPanel(panel,studyIndex) {
 }
 
 function drawHero(now,clock) {
-  light.x+=(light.targetX-light.x)*.16;
-  light.y+=(light.targetY-light.y)*.16;
+  const elapsed=clamp(now-(lastDraw??now-16.7),0,40);
+  const blend=1-Math.exp(-elapsed/95);
+  light.x+=(light.targetX-light.x)*blend;
+  light.y+=(light.targetY-light.y)*blend;
+  lastDraw=now;
   const launch=1-(1-clamp((now-started)/1300,0,1))**4;
   const lift=reduce.matches ? 0 : (1-launch)*-.29+Math.sin(clock*1.3)*.035+heroProgress*.2;
   const yaw=reduce.matches ? .2 : clock*.53+heroProgress*2.25;
@@ -109,7 +113,7 @@ const resize = new ResizeObserver(entries=>{
   for (const {target,contentRect} of entries) {
     if (target===hero) {
       const {width,height}=contentRect;
-      const density=Math.min(devicePixelRatio||1,1.35,1280/Math.max(width,height));
+      const density=Math.min(devicePixelRatio||1,1.25,1152/Math.max(width,height));
       heroLens.canvas.width=Math.max(1,Math.round(width*density));
       heroLens.canvas.height=Math.max(1,Math.round(height*density));
     } else if (target===storyCanvas) story.resize();
@@ -145,8 +149,12 @@ if (pinned) {
   switchPanel(document.querySelector('[data-panel]:not([inert])'),Math.max(0,steps.findIndex(step=>!step.hidden)));
   document.addEventListener('lenschapter',event=>switchPanel(event.detail.panel,event.detail.study));
   document.addEventListener('lensprogress',event=>{
-    if (!visible.has(hero)) return;
-    heroProgress=clamp((event.detail-.5)*2,0,.55);
+    if (event.detail===null) {
+      visible.delete(hero);
+      return;
+    }
+    heroProgress=event.detail;
+    visible.add(hero);
     schedule();
   });
 } else {

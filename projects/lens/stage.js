@@ -1,95 +1,125 @@
 const strip = document.querySelector('.lens-scroll');
 const screen = strip.querySelector('.lens-screen');
+const main = strip.querySelector('main');
 const panels = [...strip.querySelectorAll('[data-panel]')];
-const controls = strip.querySelector('.scene-controls');
-const indicator = controls.querySelector('#scene-progress');
-const name = controls.querySelector('#scene-label');
-const previous = controls.querySelector('[data-change="-1"]');
-const next = controls.querySelector('[data-change="1"]');
-const chapters = ['ray','surface','spectrum'];
 const detailPanel = strip.querySelector('#optics');
+const studies = [...detailPanel.querySelectorAll('.story-step')];
+const transitionPanels = new Set(strip.querySelectorAll('[data-transition]'));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const scenes = panels.flatMap(panel => panel === detailPanel
-  ? chapters.map((id,index)=>({panel,index,anchor:id,title:panel.querySelector('#'+id+' h3').textContent}))
-  : [{panel,anchor:panel.id,title:panel.dataset.panel}]);
+  ? studies.map(({id},index)=>({panel,index,anchor:id}))
+  : [{panel,anchor:panel.id}]);
 
-const clamp = (x,min=0,max=1) => Math.min(max,Math.max(min,x));
-const ease = t => t*t*(3-2*t);
+const clamp = (n,min=0,max=1) => Math.min(max,Math.max(min,n));
+const ease = t => t*t*t*(10+t*(6*t-15));
+const lastScene = scenes.length-1;
+const settle = 0.00035;
 let step = 1;
 let frame = 0;
 let current = -1;
+let position = 0;
+let target = 0;
+let previousTime;
+let wasStudying = false;
 
-function show(panel,state,value=0) {
-  const styles = {
-    out:[-18*value,-14*value,-14*value,1-.20*value,1-value],
-    in:[17*(1-value),16*(1-value),14*(1-value),.80+.20*value,value],
-    center:[0,0,0,1,1]
-  };
-  const [x,y,angle,scale,opacity] = styles[state];
-  panel.dataset.position=state;
-  panel.style.setProperty('--pose',`translate3d(${x}vw,${y}vh,0) rotateY(${angle}deg) scale(${scale})`);
-  panel.style.setProperty('--fade',opacity);
+function show(panel,state,value) {
+  const entering = state==='in';
+  const amount = entering ? 1-value : value;
+  const offset = amount * (entering ? 1 : -1);
+  if (panel.dataset.position!==state) panel.dataset.position=state;
+  panel.style.setProperty('--pose',`translate3d(${offset*16}vw,${offset*13}vh,0) rotateY(${offset*13}deg) scale(${1-amount*.18})`);
+  panel.style.setProperty('--fade',1-amount);
 }
 
-function paint() {
-  frame=0;
-  const p=clamp(-strip.getBoundingClientRect().top/step,0,scenes.length-1);
-  const start=Math.floor(p),end=Math.min(scenes.length-1,start+1);
-  const fraction=p-start;
-  const cross=ease(clamp((fraction-.16)/.68));
-  const index=fraction<.5?start:end;
-  const selected=scenes[index];
-  const a=scenes[start].panel,b=scenes[end].panel;
+function scrub(panel,index) {
+  if (!transitionPanels.has(panel)) return;
+  const start = index-.70;
+  const end = Math.min(lastScene,index+.70);
+  panel.dispatchEvent(new CustomEvent('lensscrub',{detail:clamp((position-start)/(end-start))}));
+}
+
+function paint(now) {
+  frame = 0;
+  // Continue between wheel events, using elapsed time to keep the response consistent.
+  const elapsed = Math.max(0,now-(previousTime ?? now-16.7));
+  previousTime = now;
+  const remaining = target-position;
+  position = reduce.matches || Math.abs(remaining)<settle
+    ? target
+    : position+remaining*(1-Math.exp(-elapsed/78));
+
+  const start = Math.floor(position);
+  const end = Math.min(lastScene,start+1);
+  const fraction = position-start;
+  const cross = ease(clamp((fraction-.06)/.88));
+  const index = fraction<.5?start:end;
+  const selected = scenes[index];
+  const a = scenes[start].panel;
+  const b = scenes[end].panel;
+  const single = reduce.matches || a===b;
+
   for (const panel of panels) {
-    const enabled=panel===selected.panel;
+    const enabled = panel===selected.panel;
     if (panel.inert===enabled) panel.inert=!enabled;
-    if (reduce.matches || a===b) {
-      if (enabled) show(panel,'center');
-      else panel.dataset.position='hidden';
-    } else if (panel===a && cross<1) show(panel,'out',cross);
-    else if (panel===b && cross>0) show(panel,'in',cross);
-    else panel.dataset.position='hidden';
+    if (single && enabled) {
+      if (panel.dataset.position!=='center') show(panel,'center',0);
+      scrub(panel,index);
+    } else if (!single && panel===a && cross<1) {
+      show(panel,'out',cross);
+      scrub(panel,start);
+    } else if (!single && panel===b && cross>0) {
+      show(panel,'in',cross);
+      scrub(panel,end);
+    } else if (panel.dataset.position!=='hidden') {
+      panel.dataset.position='hidden';
+    }
   }
 
   if (index!==current) {
     current=index;
-    name.textContent=selected.title;
-    previous.disabled=index===0;
-    next.disabled=index===scenes.length-1;
-    for (const item of detailPanel.querySelectorAll('.story-step')) item.hidden=item.id!==selected.anchor;
+    for (const study of studies) study.hidden=study.id!==selected.anchor;
     document.dispatchEvent(new CustomEvent('lenschapter',{detail:{panel:selected.panel,study:selected.index??0}}));
   }
-  const studying=a===detailPanel && b===detailPanel && end!==start;
-  const sweep=studying && !reduce.matches?Math.sin(Math.PI*cross):0;
-  detailPanel.style.setProperty('--study-fade',1-.72*sweep);
-  detailPanel.style.setProperty('--study-shift',(index===start?-1:1)*sweep*26+'px');
 
-  const local=clamp((p-index+.44)/.88);
-  for (const panel of new Set([a,b])) {
-    if (!panel.matches('[data-transition]')) continue;
-    const at=panel===a?start:end;
-    panel.dispatchEvent(new CustomEvent('lensscrub',{detail:clamp((p-at+.48)/.96)}));
+  const studying = !reduce.matches && a===detailPanel && b===detailPanel && start!==end;
+  if (studying || wasStudying) {
+    const sweep = studying ? Math.sin(Math.PI*cross) : 0;
+    detailPanel.style.setProperty('--study-fade',1-sweep);
+    detailPanel.style.setProperty('--study-shift',(index===start?-1:1)*sweep*18+'px');
+    wasStudying=studying;
   }
-  indicator.value=p/(scenes.length-1);
-  screen.style.setProperty('--wash',reduce.matches ? 0 : Math.sin(Math.PI*cross)*.36);
-  document.dispatchEvent(new CustomEvent('lensprogress',{detail:local}));
+  screen.style.setProperty('--wash',single ? 0 : Math.sin(Math.PI*cross)*.26);
+
+  const hero = a===panels[0] && (single ? a===selected.panel : cross<1);
+  document.dispatchEvent(new CustomEvent('lensprogress',{detail:hero?clamp(position):null}));
+  if (position!==target) queue();
+  else previousTime=undefined;
 }
 
 function queue() {
   if (!frame) frame=requestAnimationFrame(paint);
 }
 
-function measure() {
-  const oldPosition=clamp(-strip.getBoundingClientRect().top/step,0,scenes.length-1);
-  step=Math.max(400,Math.min(830,screen.clientHeight*.82));
-  strip.style.setProperty('--track',step*(scenes.length-1)+'px');
-  if (oldPosition>.05) window.scrollTo({top:oldPosition*step,behavior:'instant'});
+function syncScroll() {
+  target=clamp(window.scrollY/step,0,lastScene);
   queue();
 }
 
+function measure() {
+  const oldPosition=target;
+  step=Math.round(Math.max(420,Math.min(960,screen.clientHeight*1.02)));
+  strip.style.setProperty('--track',step*lastScene+'px');
+  if (oldPosition>0) window.scrollTo({top:oldPosition*step,behavior:'instant'});
+  syncScroll();
+}
+
 function go(index,instant=false) {
-  window.scrollTo({top:clamp(index,0,scenes.length-1)*step,behavior:instant||reduce.matches?'instant':'smooth'});
+  const next=clamp(index,0,lastScene);
+  const jump=instant||reduce.matches;
+  window.scrollTo({top:next*step,behavior:jump?'instant':'smooth'});
+  if (jump) position=target=next;
+  queue();
 }
 
 function anchorIndex(hash) {
@@ -97,29 +127,24 @@ function anchorIndex(hash) {
   return scenes.findIndex(scene=>scene.anchor && '#'+scene.anchor===hash);
 }
 
-controls.addEventListener('click',event=>{
-  const button=event.target.closest('[data-change]');
-  if (button) go(current+Number(button.dataset.change));
-});
-
 strip.addEventListener('click',event=>{
   if (event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   const link=event.target.closest('a[href^="#"]');
   if (!link) return;
-  const index=anchorIndex(link.getAttribute('href'));
+  const hash=link.getAttribute('href');
+  const index=anchorIndex(hash);
   if (index<0) return;
   event.preventDefault();
-  history.replaceState(null,'',link.getAttribute('href'));
-  previous.disabled=false;
-  next.disabled=false;
-  (index===scenes.length-1?previous:next).focus({preventScroll:true});
+  history.replaceState(null,'',hash);
+  main.focus({preventScroll:true});
   go(index);
 });
 
 addEventListener('keydown',event=>{
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
-      event.target.closest('button,input,summary,.lab-stage,.scene-contents')) return;
-  const jump={PageDown:current+1,PageUp:current-1,Home:0,End:scenes.length-1}[event.key];
+      event.target.closest('button,input,summary,.lab-stage')) return;
+  const index=Math.round(target);
+  const jump={PageDown:index+1,PageUp:index-1,Home:0,End:lastScene}[event.key];
   if (jump===undefined) return;
   event.preventDefault();
   go(jump);
@@ -128,12 +153,13 @@ addEventListener('hashchange',()=>{
   const index=anchorIndex(location.hash);
   if (index>=0) go(index,true);
 });
-addEventListener('scroll',queue,{passive:true});
+addEventListener('scroll',syncScroll,{passive:true});
 addEventListener('resize',measure,{passive:true});
 reduce.addEventListener('change',queue);
 document.documentElement.classList.add('lens-pinned');
-controls.hidden=false;
 measure();
 const initial=anchorIndex(location.hash);
 if (initial>=0) go(initial,true);
-paint();
+else position=target;
+cancelAnimationFrame(frame);
+paint(performance.now());

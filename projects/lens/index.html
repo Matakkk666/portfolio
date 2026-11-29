@@ -8,10 +8,10 @@
   <title>Линза — свет в движении · Verloen</title>
   <link rel="stylesheet" href="lens.css?v=physics1">
   <link rel="stylesheet" href="transitions.css?v=sequence2">
-  <script type="module" src="transitions.js?v=stage1"></script>
-  <link rel="stylesheet" href="stage.css?v=1">
-  <script type="module" src="stage.js?v=1"></script>
-  <script src="lens.js?v=stage1" type="module"></script>
+  <script type="module" src="transitions.js?v=stage2"></script>
+  <link rel="stylesheet" href="stage.css?v=2">
+  <script type="module" src="stage.js?v=2"></script>
+  <script src="lens.js?v=stage2" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -20,7 +20,7 @@
   <a href="../../#project-lens" target="_top" class="brand">verloen<span>.</span></a>
   <nav aria-label="Разделы"><a href="#optics">Свет</a><a href="#lab">Лаборатория</a></nav>
 </header>
-<main id="main" class="lens-scenes">
+<main id="main" class="lens-scenes" tabindex="-1">
   <section class="hero" data-panel="Вход" aria-labelledby="title">
     <canvas class="optical-surface" id="hero-glass" aria-hidden="true"></canvas>
     <div class="orbital" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -156,14 +156,6 @@
   <a class="pill" href="../../view.html?site=litery" target="_top">Печатная мастерская «Литеры» <span aria-hidden="true">↗</span></a>
 </footer>
 </main>
-<nav class="scene-controls" aria-label="Управление сценой" hidden>
-  <button type="button" data-change="-1" aria-label="Предыдущая сцена">←</button>
-  <div class="scene-location">
-    <span id="scene-label" aria-live="polite">Вход</span>
-    <progress id="scene-progress" aria-label="Прогресс просмотра" max="1" value="0"></progress>
-  </div>
-  <button type="button" data-change="1" aria-label="Следующая сцена">→</button>
-</nav>
 </div></div>
 </body>
 </html>

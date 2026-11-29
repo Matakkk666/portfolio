@@ -1,5 +1,4 @@
 .scene-end {display:none}
-.scene-controls[hidden] {display:none}
 .lens-pinned {scroll-behavior:auto;scrollbar-width:none;overflow-anchor:none}
 .lens-pinned::-webkit-scrollbar {display:none}
 .lens-pinned body {margin:0;overscroll-behavior-y:contain}
@@ -7,9 +6,10 @@
 .lens-pinned .lens-screen {
   position:sticky;top:0;height:100svh;overflow:clip;
   isolation:isolate;background:radial-gradient(ellipse at 65% 45%,#191527,#0b0c12 70%);
-  --header:62px;--deck:62px;
+  --header:62px;--deck:24px;
 }
 .lens-pinned .lens-scenes {position:absolute;inset:0;perspective:1400px}
+.lens-pinned .lens-scenes:focus {outline:none}
 .lens-pinned [data-panel] {
   position:absolute;inset:0;width:auto;height:100%;min-height:0;margin:0;
   transform:var(--pose,none);opacity:var(--fade,0);transform-origin:50% 52%;
@@ -30,26 +30,7 @@
 .lens-pinned .lens-screen::after {
   content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
   opacity:var(--wash,0);background:linear-gradient(110deg,transparent 24%,#bc9ded29 44%,#e0d1ff69 51%,transparent 72%);
-  mix-blend-mode:screen;
 }
-.lens-pinned .scene-controls {
-  position:absolute;z-index:6;inset:auto var(--edge) 9px;
-  min-height:46px;display:flex;align-items:center;gap:8px;max-width:420px;margin-inline:auto;
-  padding:4px;border:1px solid #4a405b;border-radius:48px;
-  background:#171321ed;box-shadow:0 4px 22px #100c1bbb;
-}
-.scene-controls button {
-  width:44px;height:44px;flex:none;border:0;border-radius:50%;
-  color:#ead8ff;background:#2e2440;cursor:pointer;font-size:1.09rem;
-}
-.scene-controls button:hover:not(:disabled) {background:#4b3566}
-.scene-controls button:disabled {opacity:.35;cursor:default}
-.scene-location {min-width:0;flex:1;display:grid;gap:5px;justify-items:center}
-.scene-location span {font-size:.82rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:100%}
-.scene-location progress {width:100%;height:3px;border:0;appearance:none;accent-color:#d7a9ff;background:#493854;border-radius:10px;overflow:hidden}
-.scene-location progress::-webkit-progress-bar {background:#493854}
-.scene-location progress::-webkit-progress-value {background:#d7a9ff}
-.scene-location progress::-moz-progress-bar {background:#d7a9ff}
 .lens-pinned .optical-transition {padding-inline:clamp(12px,3vw,52px)}
 .lens-pinned .transition-stage {max-width:1550px;margin:auto;box-shadow:0 16px 50px #07050b80}
 .lens-pinned .scene-replay {display:none}
@@ -95,7 +76,7 @@
 .lens-pinned .preset-card i {max-height:30vh}
 .lens-pinned .model-notes {margin-top:1rem}
 @media(max-width:740px){
-  .lens-pinned .lens-screen {--header:53px;--deck:61px}
+  .lens-pinned .lens-screen {--header:53px;--deck:16px}
   .lens-pinned .site-head nav {gap:12px}
   .lens-pinned .site-head nav a {font-size:.83rem}
   .lens-pinned .hero {align-content:end;padding-bottom:calc(var(--deck) + 67px)}
