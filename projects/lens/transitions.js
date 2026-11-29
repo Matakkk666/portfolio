@@ -164,11 +164,10 @@ function makePanel(element) {
   const context=canvas.getContext('2d');
   const replay=element.querySelector('button');
   const kind=element.dataset.transition;
-  let width=1,height=1,ratio=1,start=null,last=-1;
+  let width=1,height=1,ratio=1,start=null,last=-1,scrub;
   function resize() {
-    const box=canvas.getBoundingClientRect();
-    width=box.width;
-    height=box.height;
+    width=Math.max(1,canvas.clientWidth);
+    height=Math.max(1,canvas.clientHeight);
     ratio=Math.min(devicePixelRatio||1,1.4,1400/Math.max(width,height));
     canvas.width=Math.max(1,Math.round(width*ratio));
     canvas.height=Math.max(1,Math.round(height*ratio));
@@ -176,7 +175,7 @@ function makePanel(element) {
   }
   function draw(now) {
     if (!context) return false;
-    const time=(reduced.matches||start===null)?1:clamp((now-start)/duration);
+    const time=reduced.matches?1:scrub??(start===null?1:clamp((now-start)/duration));
     if (time===last) return time<1;
     last=time;
     const [px,py,scale,pitch,yaw,roll,morph,spread,energy]=sample(tracks[kind],time);
@@ -239,6 +238,10 @@ function makePanel(element) {
     }
     queue();
   }
+  element.addEventListener('lensscrub',event=>{
+    scrub=event.detail;
+    draw(performance.now());
+  });
   replay.hidden=false;
   replay.addEventListener('click',()=>play(performance.now()));
   return {resize,draw,play,element};
@@ -258,6 +261,7 @@ function render(now) {
   if(running) queue();
 }
 const observer=new IntersectionObserver(entries=>{
+  if (document.documentElement.classList.contains('lens-pinned')) return;
   for (const {target,isIntersecting,intersectionRatio} of entries) {
     const panel=panels.get(target);
     if(!isIntersecting) {

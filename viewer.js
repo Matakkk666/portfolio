@@ -54,7 +54,7 @@
     frame.src=embedded.href;
     return;
   }
-  const version = slug === 'lens' ? '?edition=sequence2' : '';
+  const version = slug === 'lens' ? '?edition=stage1' : '';
   frame.src='projects/'+slug+'/'+page+version;
 })();
 window.addEventListener('popstate',()=>{

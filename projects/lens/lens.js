@@ -2,6 +2,7 @@ import {createRenderer} from './renderer.js?v=motion2';
 import {createBench,experiment} from './bench.js?v=physics1';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const pinned = document.documentElement.classList.contains('lens-pinned');
 const narrow = matchMedia('(max-width:740px)');
 const hero = document.querySelector('.hero');
 const heroLens = createRenderer(document.querySelector('#hero-glass'));
@@ -35,24 +36,41 @@ function schedule() {
   if (!webFrame && !document.hidden) webFrame=requestAnimationFrame(draw);
 }
 
+function activateStudy(index) {
+  if (index===active) return;
+  active=index;
+  const scene=study[active];
+  storyModel=experiment(scene);
+  story.setModel(storyModel);
+  storyStart=performance.now();
+  document.querySelector('#story-name').textContent=scene.name;
+  document.querySelector('.story-mark').style.setProperty('--story-progress',((index+1)/study.length).toString());
+  steps.forEach((node,i)=>node.classList.toggle('active',i===index));
+  nav.forEach((link,i)=>{
+    if (i===index) link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+  });
+}
+
 function updateLayout() {
+  if (pinned) return;
   heroProgress=clamp(-hero.getBoundingClientRect().top / hero.offsetHeight,0,1);
   const readingLine=innerHeight*(narrow.matches ? .68 : .51);
   const index=steps.reduce((value,node,i)=>node.getBoundingClientRect().top<=readingLine ? i : value,0);
-  if (index!==active) {
-    active=index;
-    const scene=study[active];
-    storyModel=experiment(scene);
-    story.setModel(storyModel);
-    storyStart=performance.now();
-    document.querySelector('#story-name').textContent=scene.name;
-    document.querySelector('.story-mark').style.setProperty('--story-progress',((index+1)/study.length).toString());
-    steps.forEach((node,i)=>node.classList.toggle('active',i===index));
-    nav.forEach((link,i)=>{
-      if (i===index) link.setAttribute('aria-current','step');
-      else link.removeAttribute('aria-current');
-    });
+  activateStudy(index);
+}
+
+function switchPanel(panel,studyIndex) {
+  const storyActive=visible.has(storyCanvas);
+  visible.clear();
+  if (panel===hero) visible.add(hero);
+  if (panel?.contains(storyCanvas)) {
+    visible.add(storyCanvas);
+    if (!storyActive) storyStart=performance.now();
+    activateStudy(studyIndex);
   }
+  if (panel?.contains(labCanvas)) visible.add(labCanvas);
+  schedule();
 }
 
 function drawHero(now,clock) {
@@ -109,7 +127,7 @@ const observer=new IntersectionObserver(entries=>{
 });
 for (const element of [hero,storyCanvas,labCanvas]) {
   resize.observe(element);
-  observer.observe(element);
+  if (!pinned) observer.observe(element);
 }
 hero.addEventListener('pointermove',event=>{
   if (event.pointerType!=='mouse' || reduce.matches) return;
@@ -122,7 +140,18 @@ function moved() {
   needsLayout=true;
   schedule();
 }
-addEventListener('scroll',moved,{passive:true});
+if (pinned) {
+  activateStudy(0);
+  switchPanel(document.querySelector('[data-panel]:not([inert])'),Math.max(0,steps.findIndex(step=>!step.hidden)));
+  document.addEventListener('lenschapter',event=>switchPanel(event.detail.panel,event.detail.study));
+  document.addEventListener('lensprogress',event=>{
+    if (!visible.has(hero)) return;
+    heroProgress=clamp((event.detail-.5)*2,0,.55);
+    schedule();
+  });
+} else {
+  addEventListener('scroll',moved,{passive:true});
+}
 addEventListener('resize',moved,{passive:true});
 reduce.addEventListener('change',moved);
 document.addEventListener('visibilitychange',moved);
