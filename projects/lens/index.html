@@ -7,6 +7,8 @@
   <meta name="description" content="Линза — интерактивный эксперимент Verloen со светом, стеклом и движением.">
   <title>Линза — свет в движении · Verloen</title>
   <link rel="stylesheet" href="lens.css?v=physics1">
+  <link rel="stylesheet" href="transitions.css">
+  <script type="module" src="transitions.js"></script>
   <script src="lens.js?v=physics1" type="module"></script>
 </head>
 <body>
@@ -27,6 +29,14 @@
     </div>
     <a class="hero-down" href="#optics">Откуда берётся фокус <span aria-hidden="true">↓</span></a>
   </section>
+
+  <div class="optical-transition" data-transition="surface" aria-hidden="true">
+    <div class="transition-stage">
+      <canvas></canvas>
+      <div class="transition-title"><span>Линза · Verloen</span><strong>Грань света</strong></div>
+      <span class="transition-index">01 / 04</span>
+    </div>
+  </div>
 
   <section id="optics" class="optics" aria-labelledby="optics-title">
     <div class="frame intro">
@@ -54,6 +64,14 @@
       </div>
     </div>
   </section>
+
+  <div class="optical-transition" data-transition="layers" aria-hidden="true">
+    <div class="transition-stage">
+      <canvas></canvas>
+      <div class="transition-title"><span>Линза · Verloen</span><strong>Стекло в разрезе</strong></div>
+      <span class="transition-index">02 / 04</span>
+    </div>
+  </div>
 
   <section id="lab" class="lab" aria-labelledby="lab-title">
     <div class="frame lab-head">
@@ -100,6 +118,14 @@
     </div>
   </section>
 
+  <div class="optical-transition" data-transition="prism" aria-hidden="true">
+    <div class="transition-stage">
+      <canvas></canvas>
+      <div class="transition-title"><span>Линза · Verloen</span><strong>Цвет внутри света</strong></div>
+      <span class="transition-index">03 / 04</span>
+    </div>
+  </div>
+
   <section class="frame presets" aria-labelledby="preset-title">
     <h2 id="preset-title">Поставьте опыт</h2>
     <div class="preset-grid">
@@ -109,6 +135,14 @@
     </div>
     <details class="model-notes"><summary>Как считается траектория</summary><p>Двумерная модель геометрической оптики. Пересечения со стеклом рассчитываются по форме элемента, направление луча — по закону Снеллиуса. В призме показаны три длины волны. При полном внутреннем отражении луч остаётся в стекле до следующей границы.</p><p>Показатели преломления по данным <a href="https://www.schott.com/en-gb/products/optical-glass/-/media/Project/OnEx/Products/O/optical-glass/Downloads/schott-optical-glass-collection-datasheets-english-may2019.pdf" rel="noopener">SCHOTT</a> для N-BK7 и <a href="https://opg.optica.org/josa/abstract.cfm?uri=josa-55-10-1205" rel="noopener">Malitson</a> для кварцевого стекла.</p></details>
   </section>
+  <div class="optical-transition" data-transition="spectrum" aria-hidden="true">
+    <div class="transition-stage">
+      <canvas></canvas>
+      <div class="transition-title"><span>Линза · Verloen</span><strong>После преломления</strong></div>
+      <span class="transition-index">04 / 04</span>
+    </div>
+  </div>
+
 </main>
 <footer class="frame site-footer">
   <div><a class="brand" href="../../#project-lens" target="_top">verloen<span>.</span></a><p>Дизайн, код и анимация</p></div>
