@@ -2,7 +2,6 @@
   const projects = window.VERLOEN_CONFIG.projects;
   const query = new URLSearchParams(location.search);
   const slug = query.get('site');
-  if (slug === 'smena') { location.replace('https://verloen-design-portfolio.rainycupcake16.chatgpt.site/view.html' + location.search + location.hash); return; }
   if (slug === 'takt') { location.replace('view.html?site=smena'); return; }
   const index = projects.findIndex(p => new URL(p.url,location.href).searchParams.get('site') === slug);
   if (index < 0) { location.replace('./#work'); return; }
@@ -55,7 +54,8 @@
     frame.src=embedded.href;
     return;
   }
-  frame.src='projects/'+slug+'/'+page;
+  const version = slug === 'lens' ? '?edition=transitions' : '';
+  frame.src='projects/'+slug+'/'+page+version;
 })();
 window.addEventListener('popstate',()=>{
   if(new URLSearchParams(location.search).get('site')==='forma') location.reload();
