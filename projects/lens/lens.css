@@ -138,11 +138,6 @@ h2{font-size:clamp(2.8rem,6.6vw,7.25rem)}
 .scene-nav a[aria-current="step"] {color:#ead9ff;border-color:#d6b5fa}
 .story-step {scroll-margin-top:18vh;transition:color .3s}
 .story-step h3 {transition:color .42s}
-.lab-flare {
-  position:absolute;inset:auto 5% 18%;height:1px;
-  background:linear-gradient(90deg,transparent,#c29ef4,transparent);box-shadow:0 0 9px #ac8feb;
-  opacity:.65;pointer-events:none;
-}
 .preset-card {background:radial-gradient(circle at var(--card-x,50%) var(--card-y,0%),#392a58,transparent 62%),#15131f}
 .preset-card i {transition:filter .35s,transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:50% 55%}
 .preset-card:hover i,.preset-card:focus-visible i {filter:brightness(1.25);transform:perspective(500px) rotateY(-11deg) translateY(-5px)}
@@ -162,7 +157,6 @@ h2{font-size:clamp(2.8rem,6.6vw,7.25rem)}
  .hero h1 .launch-letter:nth-child(5){animation-delay:240ms}
  .hero h1 .launch-letter:nth-child(6){animation-delay:310ms}
  .hero .orbital {animation:orbit-in 2s cubic-bezier(.08,.68,.19,1) backwards}
- .lab-flare {animation:scan 3.6s ease-in-out infinite alternate}
  @keyframes launch-letter {
    0% {opacity:0;transform:translate3d(0,1.2em,-180px) rotateX(77deg) rotateZ(-13deg) scale(.68);filter:blur(10px)}
    59% {opacity:1;filter:blur(0)}
@@ -171,9 +165,50 @@ h2{font-size:clamp(2.8rem,6.6vw,7.25rem)}
  }
  @keyframes launch-copy{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
  @keyframes orbit-in{from{opacity:0;scale:.52}to{opacity:1;scale:1}}
- @keyframes scan {from{translate:0 52px;opacity:.22}to{translate:0 -38px;opacity:.77}}
 }
 @media(prefers-reduced-motion:reduce) {
  .preset-card i,.story-step h3 {transition:none}
  .preset-card:hover i,.preset-card:focus-visible i {transform:none}
+}
+
+/* Diagram, measurements, and controls are grouped as one optical bench. */
+.story-stage {aspect-ratio:1.58;background:#121120}
+.story-mark {
+  padding:8px 11px;background:#111020ec;border:1px solid #4a405e;border-radius:5px;
+  font-size:.89rem;
+}
+.story .story-step {min-height:36vh}
+.experiment-view {min-width:0;background:#121120}
+.lab-stage {
+  min-height:0;aspect-ratio:1.47;background:#121120;
+  cursor:ns-resize;touch-action:none;
+}
+.lab-reticle {border-radius:6px}
+.lab-stage:focus-visible {outline-offset:-4px}
+.lab-grid {border-color:#433a54}
+.geometry-options {grid-template-columns:1fr 1fr}
+.control-panel fieldset {margin-bottom:1rem}
+.readings {
+  display:grid;grid-template-columns:.8fr .8fr 1.4fr;
+  gap:1px;margin:0;background:#40364f;border-top:1px solid #40364f;
+}
+.readings div {padding:clamp(10px,2vw,21px);background:#191625;min-width:0}
+.readings dt {font-size:clamp(.78rem,1.2vw,.95rem);color:#cfc0dd}
+.readings dd {margin:6px 0 0;font-size:clamp(1.12rem,2.05vw,2.1rem);line-height:1.1;color:#f6ecff;font-variant-numeric:tabular-nums}
+.bench-hint {min-height:4em;padding:clamp(12px,2vw,23px);color:#d1c4df;font-size:.92rem;line-height:1.45}
+.spectrum-legend:not([hidden]) {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.8rem;font-size:.82rem}
+.spectrum-legend span {display:flex;align-items:center;gap:.35rem}
+.spectrum-legend span::before {content:"";width:.55rem;height:.55rem;border-radius:50%;background:#8ab1ff}
+.spectrum-legend span:nth-child(2)::before {background:#89ffb4}
+.spectrum-legend span:nth-child(3)::before {background:#ff977f}
+.model-notes {margin-top:1.45rem;border-block:1px solid var(--line);padding:.65rem 0;color:var(--muted);line-height:1.5}
+.model-notes summary {min-height:44px;display:list-item;padding:.58rem 0;cursor:pointer;color:var(--paper)}
+.model-notes p {max-width:76ch;margin:0 0 .9rem}
+.model-notes a {color:var(--light);text-underline-offset:3px}
+@media(max-width:740px){
+ .story-stage {aspect-ratio:1.43}
+ .story .story-step {min-height:29vh}
+ .story-mark {bottom:8px;left:9px;right:9px;padding:5px 8px}
+ .lab-stage {aspect-ratio:1.23}
+ .lab-head {gap:12px}
 }
