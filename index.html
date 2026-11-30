@@ -29,64 +29,38 @@
 .ren-heading h2{margin:.25em 0 0;font:400 clamp(2.6rem,5.8vw,6rem)/1 Georgia,serif;letter-spacing:-.055em}.ren-heading em{color:#d8b996}
 #ren-switch,.ren-action{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;border-radius:4px;padding:.85rem 1.15rem;font-size:1rem;line-height:1.3;background:#ecd5b7;color:#241e19;min-height:48px}
 #ren-switch{font-family:inherit;font-weight:600;flex-shrink:0}#ren-switch[hidden]{display:none}#ren-switch b{font-size:1.2em}
-.ren-page{background:#f8f6f0;color:#242821;border:1px solid #bab5a7;border-radius:8px;overflow:hidden;font-family:Arial,sans-serif}
-.ren-nav,.ren-object,.ren-quote{padding-inline:clamp(1.2rem,4vw,4rem)}.ren-nav{padding-block:1rem;border-bottom:1px solid #ccc9be}.ren-nav b{font:700 1.75rem/1 Georgia,serif;letter-spacing:-.06em}.ren-nav b span{color:#94795c}.ren-nav small,.ren-object small{font-size:.875rem}.ren-nav a{margin-left:auto}
-.ren-page a:not(.ren-action){color:inherit;text-decoration:underline;text-underline-offset:.25em}
-.ren-hero{position:relative;isolation:isolate;min-height:clamp(22rem,34vw,34rem);display:grid;align-items:center}
-.ren-photo{position:absolute;inset:0;z-index:-1;overflow:hidden;clip-path:inset(12% 4% 12% 54%);background:#33372c}.ren-photo img{width:100%;height:100%;object-fit:cover;object-position:55% 60%;display:block}
-.ren-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#131810ec,#13181098 48%,#171a1108);opacity:0}
-.ren-copy{display:grid;padding:2rem clamp(1.2rem,4vw,4rem)}.ren-copy>div{grid-area:1/1;align-self:center}
-.ren-original{max-width:45%}.ren-original h3{margin:0;font:600 clamp(1.55rem,3vw,3rem)/1.07 Arial,sans-serif;letter-spacing:-.045em}.ren-copy p{margin:.85rem 0 1.4rem;max-width:38ch}.ren-plain-link{font-size:.95rem}
-.ren-improved{opacity:0;visibility:hidden;transform:translateY(12px);color:#fffaf0}.ren-improved h3{font:400 clamp(3rem,6.6vw,7rem)/.95 Georgia,serif;margin:0;letter-spacing:-.06em}.ren-improved h3 i{color:#edceb1}.ren-copy .ren-kicker{font-size:.88rem;margin:0 0 1.2rem}
-.ren-action{background:#faf1df;color:#242821;text-decoration:none}
-.ren-object{padding-block:1.15rem;border-top:1px solid #ccc9be}.ren-object img{width:70px;height:70px;object-fit:cover}.ren-object h4,.ren-quote h4{margin:.15rem 0;font:500 clamp(1.25rem,2.3vw,2rem)/1.15 Georgia,serif}.ren-object p,.ren-quote p{margin:.25rem 0;font-size:.95rem}.ren-object a{margin-left:auto}
-.ren-drawer{display:grid;grid-template-rows:0fr;visibility:hidden}.ren-drawer>div{overflow:hidden}.ren-quote{padding-block:1.5rem;background:#e6e8df;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 2rem;align-items:center}.ren-quote>div{grid-row:span 3}.ren-quote label{display:flex;justify-content:space-between}.ren-quote input{width:100%;accent-color:#53654c;min-height:28px}.ren-quote>output{font:500 1.6rem Georgia,serif}
-.ren-page.is-improved .ren-photo{clip-path:inset(0)}.ren-page.is-improved .ren-photo:after,.ren-page.is-improved .ren-improved{opacity:1}.ren-page.is-improved .ren-improved{visibility:visible;transform:none}.ren-page.is-improved .ren-original{opacity:0;visibility:hidden}.ren-page.is-improved .ren-drawer{grid-template-rows:1fr;visibility:visible}
-.ren-foot{padding-block:1rem;color:#cbc1b4;font-size:.95rem}.ren-foot a{text-decoration:underline;text-underline-offset:.25em}
-@media(max-width:670px){.ren-heading{align-items:flex-start;flex-direction:column}.ren-nav{gap:.65rem}.ren-original{max-width:52%}.ren-photo{clip-path:inset(12% 3% 12% 57%)}.ren-object{display:grid;grid-template-columns:56px 1fr}.ren-object img{width:56px;height:64px}.ren-object a{grid-column:2;margin:0}.ren-quote{grid-template-columns:1fr}.ren-quote>div{grid-row:auto;margin-bottom:.6rem}.ren-foot{align-items:flex-start;flex-wrap:wrap}}
-@media(prefers-reduced-motion:no-preference){.ren-photo{transition:clip-path .82s cubic-bezier(.22,.74,.18,1)}.ren-photo:after{transition:opacity .55s}.ren-improved,.ren-original{transition:opacity .32s,transform .52s,visibility .32s}.ren-page.is-improved .ren-improved{transition-delay:.18s}.ren-drawer{transition:grid-template-rows .65s,visibility .65s}}
 
-/* The studio's finished identity takes its cobalt from the apartment artwork. */
-.ren-page{--blue:#233cb6;--ink:#172654;--cream:#fff6e2;--citrus:#edfa88}
+.ren-page{background:#f8f6f0;color:#242821;border:1px solid #bcb8b0;border-radius:6px;overflow:hidden;font-family:Arial,sans-serif}
+.ren-nav,.ren-object,.ren-copy,.ren-drawer{padding-inline:clamp(1.05rem,3.8vw,3.5rem)}
+.ren-nav{padding-block:.95rem;border-bottom:1px solid #cbc6bd}.ren-nav b{font:700 1.65rem Georgia,serif;letter-spacing:-.06em}.ren-nav a,.ren-object a{margin-left:auto}
+.ren-page a{color:inherit;text-decoration:underline;text-underline-offset:.25em}
+.ren-hero{position:relative;min-height:20rem;display:grid;align-items:center}
+.ren-photo{position:absolute;inset:10% 4% 10% 55%;overflow:hidden}
+.ren-photo img,.room-sheet img{width:100%;height:100%;display:block;object-fit:cover}
 .ren-photo .ren-final-shot{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
-.ren-page.is-improved{background:var(--cream);border-color:#252e67}
-.ren-page.is-improved .ren-nav{background:var(--ink);color:var(--cream);border-color:transparent}
-.ren-page.is-improved .ren-nav b{font:800 1.8rem/1 Arial,sans-serif;letter-spacing:-.08em}
-.ren-page.is-improved .ren-nav b span{color:var(--citrus)}
-.ren-page.is-improved .ren-hero{background:var(--blue)}
-.ren-page.is-improved .ren-photo{left:45%;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);z-index:0}
-.ren-page.is-improved .ren-final-shot{clip-path:inset(0)}
-.ren-page.is-improved .ren-photo:after{display:none}
-.ren-copy{position:relative}
-.ren-improved{max-width:45%;color:var(--cream)}
-.ren-improved h3{font-size:clamp(3.1rem,6.6vw,7.7rem);line-height:.89}
-.ren-improved h3 i{color:var(--citrus)}
-.ren-copy .ren-kicker{font-weight:600;letter-spacing:.07em;color:#e4e6ff}
-.ren-page .ren-action{background:var(--citrus);color:var(--ink);border-radius:100px;font-weight:700}
-.ren-facts{display:none}
-.is-improved .ren-facts{display:grid;grid-template-columns:repeat(3,1fr);background:var(--citrus);color:var(--ink);padding:1.2rem clamp(1.2rem,4vw,4rem);gap:1rem}
-.ren-facts p{margin:0;display:grid;gap:.2rem;border-right:1px solid #17265444}
-.ren-facts p:last-child{border:0}.ren-facts b{font:700 clamp(2rem,4vw,4.2rem)/1 Arial,sans-serif;letter-spacing:-.08em}.ren-facts i{font:400 .48em Georgia,serif}.ren-facts span{font-size:.875rem}
-.is-improved .ren-object{color:var(--ink);border:0}.is-improved .ren-object img{width:clamp(5rem,10vw,10rem);height:6rem}
-.is-improved .ren-quote{background:var(--ink);color:#fff8e6}.ren-quote input{accent-color:var(--citrus)}
-.is-improved #ren-total{color:var(--citrus);font:600 clamp(1.7rem,3vw,3rem)/1.1 Arial,sans-serif;letter-spacing:-.05em}
-@media(max-width:670px){
- .ren-page.is-improved .ren-hero{display:flex;flex-direction:column;align-items:stretch}
- .ren-page.is-improved .ren-photo{position:relative;inset:auto;clip-path:none;aspect-ratio:1.85}
- .ren-page.is-improved .ren-copy{padding:1.4rem}
- .ren-improved{max-width:none}.ren-page:not(.is-improved) .ren-improved{position:absolute}
- .ren-improved h3{font-size:clamp(3rem,12vw,4.6rem)}
- .ren-improved h3 br{display:none}.ren-improved h3 i:before{content:' '}
- .is-improved .ren-facts{padding:1rem;gap:.55rem}.ren-facts span{font-size:.8rem}
- .is-improved .ren-object{grid-template-columns:68px 1fr}.is-improved .ren-object img{width:68px;height:76px}
-}
-@media(prefers-reduced-motion:no-preference){
- .is-improved .ren-final-shot{animation:ren-room-reveal 1.05s cubic-bezier(.2,.72,.18,1) both}
- .is-improved .ren-facts p{animation:ren-number-in .48s ease-out both}
- .is-improved .ren-facts p:nth-child(2){animation-delay:.1s}.is-improved .ren-facts p:nth-child(3){animation-delay:.2s}
- @keyframes ren-room-reveal{from{clip-path:inset(0 100% 0 0);transform:scale(1.045)}to{clip-path:inset(0);transform:scale(1)}}
- @keyframes ren-number-in{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
-}
+.ren-copy{position:relative;padding-block:2rem}.ren-original{max-width:45%}.ren-original h3{margin:0;font:600 clamp(1.7rem,3vw,3rem)/1.05 Arial,sans-serif}.ren-original p{margin:1rem 0}
+.ren-object{padding-block:1.2rem;border-top:1px solid #cbc6bd}.ren-object img{width:64px;height:68px;object-fit:cover}.ren-object h4,.ren-object p{margin:.2em 0}
+.ren-improved,.ren-drawer,.room-sheet[hidden]{display:none}
+.ren-page.is-improved{background:#fbf8ef;color:#202b39;border-color:#aaa89d}
+.is-improved .ren-nav{border-bottom:0}.is-improved .ren-nav b span,.ren-improved h3 i{color:#254bb2}
+.is-improved .ren-hero{display:flex;flex-direction:column-reverse;align-items:stretch}
+.is-improved .ren-photo{position:relative;inset:auto;height:clamp(17rem,34vw,34rem)}
+.is-improved .ren-final-shot{clip-path:inset(0)}
+.is-improved .ren-copy{padding-block:clamp(1.3rem,2.8vw,2.8rem)}
+.is-improved .ren-original,.is-improved .ren-object{display:none}
+.is-improved .ren-improved{display:flex;align-items:flex-end;justify-content:space-between;gap:1.4rem}
+.ren-improved h3,.room-head h4{margin:0;font:400 clamp(2.6rem,6vw,6.3rem)/1 Georgia,serif;letter-spacing:-.055em}
+.ren-improved p{font-size:.98rem;margin:0 0 .65rem}.ren-summary{max-width:26ch}.ren-summary a,.room-full{font-weight:600}
+.is-improved .ren-drawer{display:block;padding-block:clamp(1.4rem,3vw,3rem);scroll-margin-top:2rem}
+.room-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.room-head h4{font-size:clamp(1.75rem,3vw,3rem)}
+.room-head button{padding:.65rem .85rem;min-height:44px;color:#444b53;border-bottom:2px solid #cfcdc4}.room-head button[aria-pressed=true]{color:#173fa7;border-color:#173fa7;font-weight:700}
+.room-sheet{display:grid;grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1.3rem,4vw,4rem);align-items:start}
+.room-sheet figure{margin:0}.room-sheet img{aspect-ratio:1.95;height:auto}.room-sheet figcaption{font-size:.9rem;margin-top:.4rem}
+.room-sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.room-sheet caption,.room-sheet th{text-align:left}.room-sheet caption{font-weight:bold;padding-bottom:.65rem}.room-sheet th,.room-sheet td{padding:.6rem 0;border-top:1px solid #ccc9c0;font-weight:400}.room-sheet td{text-align:right;white-space:nowrap}.room-sheet tfoot :is(th,td){font-weight:700;color:#193e9e}
+.room-full{display:inline-block;margin-top:1.4rem}
+.ren-foot{justify-content:space-between;padding-block:1rem;color:#cbc1b4;font-size:.95rem}.ren-foot a{text-decoration:underline}
+@media(max-width:670px){.ren-heading,.room-head,.is-improved .ren-improved{align-items:flex-start;flex-direction:column}.ren-heading{gap:1rem}.ren-nav{gap:.65rem}.ren-summary{max-width:none}.ren-original{max-width:52%}.ren-object{display:grid;grid-template-columns:58px 1fr}.ren-object a{grid-column:2;margin:0}.ren-object img{width:56px}.room-sheet{grid-template-columns:minmax(0,1fr)}.ren-foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.is-improved .ren-final-shot{animation:ren-print .8s cubic-bezier(.22,.7,.2,1) both}.is-improved .ren-improved,.room-sheet:not([hidden]){animation:ren-rise .38s ease-out both}@keyframes ren-print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes ren-rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
 </style>
 </head><body id="top"><a class="skip" href="#main">К содержимому</a>
 
@@ -113,10 +87,16 @@
 <header class="ren-nav"><b>Площадь<span>.</span></b><small>Студия ремонта</small><a href="#ren-object">Проект</a></header>
 <div class="ren-hero"><div class="ren-photo"><img class="ren-shell-shot" loading="lazy" src="projects/ploshchad/living-before.webp" alt="Гостиная до ремонта"><img class="ren-final-shot" loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная проекта «Синее полотно» с дубовым полом и большим окном"></div>
 <div class="ren-copy"><div class="ren-original"><h3>Ремонт квартир</h3><p>Выполняем ремонт и отделку жилых помещений под ключ.</p><a class="ren-plain-link" href="#ren-object">Подробнее</a></div>
-<div class="ren-improved" inert aria-hidden="true"><p class="ren-kicker">Интерьеры под ключ</p><h3>Синее<br><i>полотно.</i></h3><p>Дуб под ногами, глубокий синий на стене. Из бетонной коробки — в квартиру для жизни.</p><a class="ren-action" href="#ren-quote">Рассчитать ремонт <span aria-hidden="true">↓</span></a></div></div></div>
-<div class="ren-facts"><p><b>64 <i>м²</i></b><span>площадь квартиры</span></p><p><b>14</b><span>недель ремонта</span></p><p><b>2</b><span>жилые комнаты</span></p></div>
-<section id="ren-object" class="ren-object"><img src="projects/ploshchad/living-before.webp" alt="Гостиная до начала отделки" loading="lazy"><div><small>Из портфолио</small><h4 class="ren-object-title">Наш проект</h4><p class="ren-object-description">Двухкомнатная квартира.</p></div><a href="view.html?site=ploshchad&amp;section=object">Смотреть проект ↗</a></section>
-<div class="ren-drawer" inert aria-hidden="true"><div><section id="ren-quote" class="ren-quote"><div><h4>Бюджет под ключ</h4><p>Работы и материалы · ориентир по этому проекту</p></div><label for="ren-area">Площадь <output for="ren-area" id="ren-size">60 м²</output></label><input id="ren-area" type="range" min="25" max="140" value="60"><output for="ren-area" id="ren-total">1 620 000 ₽</output></section></div></div></article>
+<div class="ren-improved" inert aria-hidden="true"><div><p>Двухкомнатная квартира · 64 м²</p><h3>Синее <i>полотно</i></h3></div><div class="ren-summary"><p>14 недель от демонтажа до чистовой отделки.</p><a href="#ren-quote">Посмотреть смету ↓</a></div></div></div></div>
+<div id="ren-object"><section class="ren-object"><img src="projects/ploshchad/living-before.webp" alt="Гостиная до начала отделки" loading="lazy"><div><small>Из портфолио</small><h4>Наш проект</h4><p>Двухкомнатная квартира.</p></div><a href="view.html?site=ploshchad&amp;section=object">Смотреть проект ↗</a></section>
+<section class="ren-drawer" id="ren-quote" inert aria-hidden="true"><div class="room-head"><h4>Смета по помещениям</h4><div role="group" aria-label="Выбрать помещение"><button type="button" aria-controls="sheet-living" aria-pressed="true" data-sheet-room="living">Гостиная</button><button type="button" aria-controls="sheet-kitchen" aria-pressed="false" data-sheet-room="kitchen">Кухня</button></div></div>
+<div class="room-sheet" id="sheet-living">
+<figure><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная после ремонта"><figcaption>Гостиная · 21 м²</figcaption></figure>
+<table><caption>Работы и материалы</caption><tbody><tr><th scope="row">Основание пола</th><td>61 950 ₽</td></tr><tr><th scope="row">Стены и потолок</th><td>120 750 ₽</td></tr><tr><th scope="row">Свет и розетки</th><td>47 900 ₽</td></tr><tr><th scope="row">Доска и плинтус</th><td>149 700 ₽</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>380 300 ₽</td></tr></tfoot></table></div>
+<div class="room-sheet" id="sheet-kitchen" hidden>
+<figure><img loading="lazy" src="projects/ploshchad/kitchen-after.webp" alt="Кухня после ремонта"><figcaption>Кухня · 13 м²</figcaption></figure>
+<table><caption>Работы и материалы</caption><tbody><tr><th scope="row">Пол и основание</th><td>65 050 ₽</td></tr><tr><th scope="row">Стены и потолок</th><td>75 400 ₽</td></tr><tr><th scope="row">Линии под технику</th><td>75 300 ₽</td></tr><tr><th scope="row">Вода и отведение</th><td>53 600 ₽</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>269 350 ₽</td></tr></tfoot></table></div>
+<a class="room-full" href="view.html?site=ploshchad&amp;section=object">Весь проект «Площадь» ↗</a></section></div></article>
 <footer class="ren-foot"><span role="status" id="ren-status">Исходная страница</span><a href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта">Разобрать мой сайт ↗</a></footer>
 </section>
 <section id="studio" class="commission bound" aria-labelledby="commission-title">
@@ -212,15 +192,15 @@
       element.setAttribute('aria-hidden', String(!active));
     }
     toggle.querySelector('span').textContent = active ? 'Вернуть исходный вид' : 'Улучшить страницу';
-    page.querySelector('.ren-object-title').textContent = active ? 'Синее полотно · 64 м²' : 'Наш проект';
-    page.querySelector('.ren-object-description').textContent = active ? '14 недель от демонтажа до чистовой отделки. На фото — гостиная до начала работ.' : 'Двухкомнатная квартира.';
-    document.getElementById('ren-status').textContent = active ? 'После · проект, сроки и расчёт бюджета' : 'Исходная страница';
+    document.getElementById('ren-status').textContent = active ? 'После · интерьер и смета проекта' : 'Исходная страница';
   });
-  const area = document.getElementById('ren-area');
-  const money = new Intl.NumberFormat('ru-RU');
-  area.addEventListener('input', () => {
-    document.getElementById('ren-size').value = area.value + ' м²';
-    document.getElementById('ren-total').value = money.format(area.valueAsNumber * 27000) + ' ₽';
-  });
+  const roomButtons = page.querySelectorAll('[data-sheet-room]');
+  roomButtons.forEach(button => button.addEventListener('click', () => {
+    for (const item of roomButtons) {
+      const selected = item === button;
+      item.setAttribute('aria-pressed', String(selected));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }));
 })();
 </script></body></html>
