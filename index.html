@@ -45,6 +45,48 @@
 .ren-foot{padding-block:1rem;color:#cbc1b4;font-size:.95rem}.ren-foot a{text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:670px){.ren-heading{align-items:flex-start;flex-direction:column}.ren-nav{gap:.65rem}.ren-original{max-width:52%}.ren-photo{clip-path:inset(12% 3% 12% 57%)}.ren-object{display:grid;grid-template-columns:56px 1fr}.ren-object img{width:56px;height:64px}.ren-object a{grid-column:2;margin:0}.ren-quote{grid-template-columns:1fr}.ren-quote>div{grid-row:auto;margin-bottom:.6rem}.ren-foot{align-items:flex-start;flex-wrap:wrap}}
 @media(prefers-reduced-motion:no-preference){.ren-photo{transition:clip-path .82s cubic-bezier(.22,.74,.18,1)}.ren-photo:after{transition:opacity .55s}.ren-improved,.ren-original{transition:opacity .32s,transform .52s,visibility .32s}.ren-page.is-improved .ren-improved{transition-delay:.18s}.ren-drawer{transition:grid-template-rows .65s,visibility .65s}}
+
+/* The studio's finished identity takes its cobalt from the apartment artwork. */
+.ren-page{--blue:#233cb6;--ink:#172654;--cream:#fff6e2;--citrus:#edfa88}
+.ren-photo .ren-final-shot{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.ren-page.is-improved{background:var(--cream);border-color:#252e67}
+.ren-page.is-improved .ren-nav{background:var(--ink);color:var(--cream);border-color:transparent}
+.ren-page.is-improved .ren-nav b{font:800 1.8rem/1 Arial,sans-serif;letter-spacing:-.08em}
+.ren-page.is-improved .ren-nav b span{color:var(--citrus)}
+.ren-page.is-improved .ren-hero{background:var(--blue)}
+.ren-page.is-improved .ren-photo{left:45%;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);z-index:0}
+.ren-page.is-improved .ren-final-shot{clip-path:inset(0)}
+.ren-page.is-improved .ren-photo:after{display:none}
+.ren-copy{position:relative}
+.ren-improved{max-width:45%;color:var(--cream)}
+.ren-improved h3{font-size:clamp(3.1rem,6.6vw,7.7rem);line-height:.89}
+.ren-improved h3 i{color:var(--citrus)}
+.ren-copy .ren-kicker{font-weight:600;letter-spacing:.07em;color:#e4e6ff}
+.ren-page .ren-action{background:var(--citrus);color:var(--ink);border-radius:100px;font-weight:700}
+.ren-facts{display:none}
+.is-improved .ren-facts{display:grid;grid-template-columns:repeat(3,1fr);background:var(--citrus);color:var(--ink);padding:1.2rem clamp(1.2rem,4vw,4rem);gap:1rem}
+.ren-facts p{margin:0;display:grid;gap:.2rem;border-right:1px solid #17265444}
+.ren-facts p:last-child{border:0}.ren-facts b{font:700 clamp(2rem,4vw,4.2rem)/1 Arial,sans-serif;letter-spacing:-.08em}.ren-facts i{font:400 .48em Georgia,serif}.ren-facts span{font-size:.875rem}
+.is-improved .ren-object{color:var(--ink);border:0}.is-improved .ren-object img{width:clamp(5rem,10vw,10rem);height:6rem}
+.is-improved .ren-quote{background:var(--ink);color:#fff8e6}.ren-quote input{accent-color:var(--citrus)}
+.is-improved #ren-total{color:var(--citrus);font:600 clamp(1.7rem,3vw,3rem)/1.1 Arial,sans-serif;letter-spacing:-.05em}
+@media(max-width:670px){
+ .ren-page.is-improved .ren-hero{display:flex;flex-direction:column;align-items:stretch}
+ .ren-page.is-improved .ren-photo{position:relative;inset:auto;clip-path:none;aspect-ratio:1.85}
+ .ren-page.is-improved .ren-copy{padding:1.4rem}
+ .ren-improved{max-width:none}.ren-page:not(.is-improved) .ren-improved{position:absolute}
+ .ren-improved h3{font-size:clamp(3rem,12vw,4.6rem)}
+ .ren-improved h3 br{display:none}.ren-improved h3 i:before{content:' '}
+ .is-improved .ren-facts{padding:1rem;gap:.55rem}.ren-facts span{font-size:.8rem}
+ .is-improved .ren-object{grid-template-columns:68px 1fr}.is-improved .ren-object img{width:68px;height:76px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .is-improved .ren-final-shot{animation:ren-room-reveal 1.05s cubic-bezier(.2,.72,.18,1) both}
+ .is-improved .ren-facts p{animation:ren-number-in .48s ease-out both}
+ .is-improved .ren-facts p:nth-child(2){animation-delay:.1s}.is-improved .ren-facts p:nth-child(3){animation-delay:.2s}
+ @keyframes ren-room-reveal{from{clip-path:inset(0 100% 0 0);transform:scale(1.045)}to{clip-path:inset(0);transform:scale(1)}}
+ @keyframes ren-number-in{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+}
 </style>
 </head><body id="top"><a class="skip" href="#main">К содержимому</a>
 
@@ -69,9 +111,10 @@
 <button id="ren-switch" type="button" aria-controls="ren-page" hidden><span>Улучшить страницу</span><b aria-hidden="true">↗</b></button></header>
 <article id="ren-page" class="ren-page" aria-label="Демонстрационная страница студии «Площадь»">
 <header class="ren-nav"><b>Площадь<span>.</span></b><small>Студия ремонта</small><a href="#ren-object">Проект</a></header>
-<div class="ren-hero"><div class="ren-photo"><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная проекта «Синее полотно» с дубовым полом и большим окном"></div>
+<div class="ren-hero"><div class="ren-photo"><img class="ren-shell-shot" loading="lazy" src="projects/ploshchad/living-before.webp" alt="Гостиная до ремонта"><img class="ren-final-shot" loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная проекта «Синее полотно» с дубовым полом и большим окном"></div>
 <div class="ren-copy"><div class="ren-original"><h3>Ремонт квартир</h3><p>Выполняем ремонт и отделку жилых помещений под ключ.</p><a class="ren-plain-link" href="#ren-object">Подробнее</a></div>
-<div class="ren-improved" inert aria-hidden="true"><p class="ren-kicker">Квартира 64 м² · проект «Синее полотно»</p><h3>От голых стен<br>до <i>новоселья.</i></h3><p>Посмотрите, как изменилась эта квартира, и прикиньте бюджет ремонта для своей.</p><a class="ren-action" href="#ren-quote">Рассчитать ремонт <span aria-hidden="true">↓</span></a></div></div></div>
+<div class="ren-improved" inert aria-hidden="true"><p class="ren-kicker">Интерьеры под ключ</p><h3>Синее<br><i>полотно.</i></h3><p>Дуб под ногами, глубокий синий на стене. Из бетонной коробки — в квартиру для жизни.</p><a class="ren-action" href="#ren-quote">Рассчитать ремонт <span aria-hidden="true">↓</span></a></div></div></div>
+<div class="ren-facts"><p><b>64 <i>м²</i></b><span>площадь квартиры</span></p><p><b>14</b><span>недель ремонта</span></p><p><b>2</b><span>жилые комнаты</span></p></div>
 <section id="ren-object" class="ren-object"><img src="projects/ploshchad/living-before.webp" alt="Гостиная до начала отделки" loading="lazy"><div><small>Из портфолио</small><h4 class="ren-object-title">Наш проект</h4><p class="ren-object-description">Двухкомнатная квартира.</p></div><a href="view.html?site=ploshchad&amp;section=object">Смотреть проект ↗</a></section>
 <div class="ren-drawer" inert aria-hidden="true"><div><section id="ren-quote" class="ren-quote"><div><h4>Бюджет под ключ</h4><p>Работы и материалы · ориентир по этому проекту</p></div><label for="ren-area">Площадь <output for="ren-area" id="ren-size">60 м²</output></label><input id="ren-area" type="range" min="25" max="140" value="60"><output for="ren-area" id="ren-total">1 620 000 ₽</output></section></div></div></article>
 <footer class="ren-foot"><span role="status" id="ren-status">Исходная страница</span><a href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта">Разобрать мой сайт ↗</a></footer>
