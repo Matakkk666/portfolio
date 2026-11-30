@@ -22,7 +22,38 @@
   .mast.bound {height:auto;flex-wrap:wrap;gap:.5rem;padding-block:.65rem}
   .mast nav {flex-wrap:wrap;gap:.3rem 1rem}
 }
-</style></head><body id="top"><a class="skip" href="#main">К содержимому</a>
+</style><style>
+.vr-review{background:#242824;color:#f2eee5;padding-block:clamp(3.5rem,7vw,7.5rem);scroll-margin-top:2rem}
+.vr-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:2rem clamp(2rem,6vw,7rem)}
+.vr-review [hidden]{display:none!important}.vr-intro .eyeline{color:#d4be9e}
+.vr-intro h2{font:400 clamp(2.6rem,5.1vw,5.75rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:.4em 0}
+.vr-intro h2 em{color:#ecd1aa}.vr-intro>p:not(.eyeline){max-width:38ch;color:#dbdcd4}
+.vr-options{display:grid;margin-top:1.75rem;border-top:1px solid #687066}
+.vr-options button{position:relative;text-align:left;min-height:48px;color:inherit;padding:.9rem 2rem .9rem .25rem;border-bottom:1px solid #687066;transition:background .24s,padding .24s}
+.vr-options button::after{content:'+';position:absolute;right:.65rem;color:#dec6a6}
+.vr-options button:hover,.vr-options button[aria-pressed=true]{background:#343c34;padding-left:.8rem}
+.vr-options button[aria-pressed=true]::after{content:'✓'}
+.vr-stage{background:#f4f0e7;color:#232920;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px #1116;scroll-margin-block:1rem}
+.vr-mast,.vr-caption,.vr-paper{padding-inline:clamp(1.1rem,3vw,2.4rem)}
+.vr-mast{display:flex;align-items:center;justify-content:space-between;padding-block:.85rem;border-bottom:1px solid #bdbcae}
+.vr-mast b{font:600 1.65rem Georgia,serif;letter-spacing:-.06em}.vr-mast b span{color:#997048}.vr-mast small{font-size:.875rem}
+.vr-cover,.vr-compare{position:relative;overflow:hidden}.vr-cover{aspect-ratio:1.55}.vr-cover img,.vr-compare img{width:100%;height:100%;object-fit:cover}
+.vr-cover>div{position:absolute;inset:0;display:grid;align-content:end;padding:6%;color:white;background:linear-gradient(transparent 25%,#10150ec9);font:400 clamp(2.1rem,4vw,4.4rem)/1 Georgia,serif;letter-spacing:-.04em}
+.vr-caption{font-size:.9rem;padding-block:1rem}.vr-paper{padding-block:clamp(1.25rem,3vw,2.3rem)}
+.vr-paper h3{font:400 clamp(1.7rem,3vw,3rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:0 0 .6rem}
+.vr-paper p{color:#4b5249}.vr-line,.vr-estimate div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.vr-paper label{display:block;margin:1.3rem 0 .45rem}.vr-paper label.vr-line{display:flex}
+.vr-paper input{width:100%;height:28px;accent-color:#435946;cursor:pointer}
+.vr-estimate{margin:1rem 0 0}.vr-estimate div{border-top:1px solid #c6c7bc;padding:.65rem 0}.vr-estimate dd{margin:0;font-variant-numeric:tabular-nums}.vr-estimate div:last-child{font-weight:bold;font-size:1.2rem}
+.vr-compare{height:clamp(160px,17vw,245px);--split:50%}.vr-before,.vr-divider{position:absolute;inset:0}.vr-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.vr-divider{left:var(--split);width:2px;background:white}
+.vr-paper select{width:100%;padding:.7rem;border:1px solid #969e90;background:#fffdf6;color:#242920;border-radius:5px;font:inherit}.vr-scope-result{padding:1.2rem 0}.vr-paper a{text-decoration:underline}
+.vr-outcome{grid-column:1/-1;border-top:1px solid #687066;padding-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.vr-note{max-width:52ch}.vr-contact{padding:.75rem 1.1rem;border-radius:4px;background:#edd4b3;color:#202720;white-space:nowrap}.vr-contact span{margin-left:.6em}
+@media(min-width:761px){.vr-pane{min-height:clamp(340px,31vw,470px)}}
+@media(max-width:760px){.vr-layout{grid-template-columns:minmax(0,1fr);gap:1.25rem}.vr-outcome{align-items:flex-start;flex-direction:column}.vr-cover{aspect-ratio:1.6}}
+@media(prefers-reduced-motion:no-preference){.vr-pane:not([hidden]),.vr-outcome:not([hidden]){animation:vr-unfold .46s cubic-bezier(.2,.7,.25,1) both}@keyframes vr-unfold{from{opacity:0;transform:translateY(9px);clip-path:inset(0 0 7% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}}
+@media(prefers-reduced-motion:reduce){.vr-options button{transition:none}}
+</style>
+</head><body id="top"><a class="skip" href="#main">К содержимому</a>
 
 <main id="main">
 <section class="opening" aria-label="Verloen">
@@ -40,6 +71,24 @@
 <div class="finish-study"><div><h4>Поверхность вблизи</h4><p>Подвиньте границу по блику на кузове. В отражённом свете особенно хорошо видна разница до и после полировки.</p></div><div class="demo"><div class="paint"><img src="projects/lak/panel-worn.webp" alt="Лак со следами износа" loading="lazy"><img src="projects/lak/panel-polished.webp" alt="Поверхность после полировки" loading="lazy"></div><label class="sliderbar"><span>После</span><input id="paint-range" aria-label="Доля отполированной поверхности" type="range" min="0" max="100" value="50"><span>До</span></label></div></div>
 <div class="folio-foot"><a href="view.html?site=lak">Смотреть сайт LAK / LAB</a></div></article></section>
 <script defer src="showcase.js"></script>
+<section id="site-review" class="vr-review" aria-labelledby="vr-title">
+<div class="bound vr-layout"><header class="vr-intro"><p class="eyeline">Взгляд заказчика</p>
+<h2 id="vr-title">Вы бы оставили<br>здесь <em>заявку?</em></h2>
+<p>Представьте, что ищете подрядчика для ремонта квартиры 60 м². Вы открыли его сайт. Чего вам не хватает, чтобы написать?</p>
+<div class="vr-options" role="group" aria-label="Что мешает оставить заявку">
+<button type="button" aria-pressed="false" data-vr="budget">Хочу понять стоимость</button>
+<button type="button" aria-pressed="false" data-vr="case">Хочу увидеть похожую квартиру</button>
+<button type="button" aria-pressed="false" data-vr="scope">Пока не хочу оставлять телефон</button>
+</div></header>
+<div class="vr-stage" tabindex="-1" aria-label="Пример сайта ремонтной студии">
+<div class="vr-mast"><b>Площадь<span>.</span></b><small>Студия ремонта</small></div>
+<div class="vr-pane" data-pane="start"><div class="vr-cover"><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная с дубовым полом и синим полотном"><div>Ремонт квартир<br><i>под ключ.</i></div></div><p class="vr-caption">Исходная страница · выберите ответ, чтобы изменить её.</p></div>
+<div class="vr-pane" data-pane="budget" hidden><div class="vr-paper"><h3>Во сколько обойдётся ремонт?</h3><p>Под ключ · пример расчёта по тарифам «Площади»</p><label class="vr-line" for="vr-area">Площадь квартиры <output id="vr-size" for="vr-area">60 м²</output></label><input id="vr-area" type="range" min="25" max="140" value="60"><dl class="vr-estimate"><div><dt>Работы</dt><dd id="vr-work">990 000 ₽</dd></div><div><dt>Материалы</dt><dd id="vr-material">630 000 ₽</dd></div><div><dt>Ориентир</dt><dd id="vr-total">1 620 000 ₽</dd></div></dl></div></div>
+<div class="vr-pane" data-pane="case" hidden><div class="vr-compare"><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная после отделки"><img class="vr-before" loading="lazy" src="projects/ploshchad/living-before.webp" alt="Та же гостиная до ремонта"><span class="vr-divider"></span></div><div class="vr-paper"><h3>Синее полотно · 64 м²</h3><label class="vr-line" for="vr-photo">До ремонта <span>После</span></label><input id="vr-photo" type="range" min="0" max="100" value="50" aria-label="Сравнить гостиную до и после ремонта"><p>14 недель от обмера и демонтажа до укладки дубового пола, покраски и монтажа света.</p></div></div>
+<div class="vr-pane" data-pane="scope" hidden><div class="vr-paper"><h3>Что войдёт в ремонт?</h3><p>Выберите, сколько хотите изменить в квартире.</p><label for="vr-scope">Формат работ</label><select id="vr-scope"><option>Освежить отделку</option><option>Ремонт под ключ</option><option>Капитальный ремонт</option></select><p class="vr-scope-result" aria-live="polite">Обновляем поверхности и финишную отделку. Работы — от 6 500 ₽/м².</p><a href="view.html?site=ploshchad">Посмотреть проект «Площадь»</a></div></div>
+</div>
+<div class="vr-outcome" hidden><p aria-live="polite" class="vr-note"></p><a class="vr-contact" href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта&amp;body=Здравствуйте!%20Вот%20мой%20сайт:%20">Разобрать мой сайт <span aria-hidden="true">↗</span></a></div>
+</div></section>
 <section id="studio" class="commission bound" aria-labelledby="commission-title">
 <div class="commission-title"><p>Дизайн и разработка сайтов</p><h2 id="commission-title">От идеи<br>до <em>запуска.</em></h2><figure class="studio-specimen"><img src="projects/sloy/plans/edge.svg" alt="План одноэтажного дома с кухней-гостиной" loading="lazy"><figcaption>Слой · план дома, 94 м²</figcaption></figure></div>
 <div class="commission-body"><p class="commission-lead">В Verloen мы проектируем и разрабатываем сайты для бизнеса. Начинаем с задачи посетителя: что ему нужно выбрать, узнать или заказать.</p>
@@ -117,4 +166,41 @@
 <div><p class="eyeline">Связь со студией</p><h2 id="start-title">Напишите <em>нам.</em></h2></div>
 <div class="studio-contact"><p>По всем вопросам пишите на почту студии.</p><div class="contact-tools"><a class="contact-mail" href="mailto:info@verloen.ru">info@verloen.ru</a><button type="button" id="copy-mail" hidden>Скопировать адрес</button></div><span class="copy-result" role="status"></span><p>Для первого письма достаточно пары строк: чем вы занимаетесь, какой сайт нужен и когда хотите его запустить.</p><a href="verloen-brief.txt" download>Скачать короткий бриф <small>TXT</small></a></div></section></main>
 <footer class="bound"><span>Verloen Design &amp; Development</span><a href="mailto:info@verloen.ru">info@verloen.ru</a><a href="#top">Наверх</a></footer>
-<script defer src="work-reel.js?v=idle4"></script><script defer src="edition.js"></script></body></html>
+<script defer src="work-reel.js?v=idle4"></script><script defer src="edition.js"></script><script>
+(() => {
+  const section = document.getElementById('site-review');
+  const buttons = section.querySelectorAll('[data-vr]');
+  const stage = section.querySelector('.vr-stage');
+  const outcome = section.querySelector('.vr-outcome');
+  const notes = {
+    budget: 'Смета меняется вместе с площадью. Посетитель видит порядок суммы до первого звонка.',
+    case: 'Один объект в двух состояниях показывает объём работ и помогает оценить результат.',
+    scope: 'Посетитель может разобраться в услуге в своём темпе и написать, когда появится конкретный вопрос.'
+  };
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const choice = button.dataset.vr;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    section.querySelectorAll('[data-pane]').forEach(pane => { pane.hidden = pane.dataset.pane !== choice; });
+    outcome.hidden = false;
+    section.querySelector('.vr-note').textContent = notes[choice];
+    if (matchMedia('(max-width:760px)').matches) {
+      stage.focus({preventScroll:true});
+      stage.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+    }
+  }));
+  const money = new Intl.NumberFormat('ru-RU');
+  const area = section.querySelector('#vr-area');
+  area.addEventListener('input', () => {
+    const size = area.valueAsNumber;
+    section.querySelector('#vr-size').value = size + ' м²';
+    for (const [id, rate] of [['vr-work',16500],['vr-material',10500],['vr-total',27000]]) {
+      document.getElementById(id).textContent = money.format(size * rate) + ' ₽';
+    }
+  });
+  const photo = section.querySelector('#vr-photo');
+  photo.addEventListener('input', () => section.querySelector('.vr-compare').style.setProperty('--split',photo.value + '%'));
+  const scope = section.querySelector('#vr-scope');
+  const scopes = ['Обновляем поверхности и финишную отделку. Работы — от 6 500 ₽/м².', 'Готовим основания, укладываем пол, красим стены и монтируем свет. Работы — от 16 500 ₽/м².', 'Переделываем основания и инженерные системы, затем выполняем чистовую отделку. Работы — от 20 500 ₽/м².'];
+  scope.addEventListener('change', () => { section.querySelector('.vr-scope-result').textContent = scopes[scope.selectedIndex]; });
+})();
+</script></body></html>
