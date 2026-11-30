@@ -23,35 +23,28 @@
   .mast nav {flex-wrap:wrap;gap:.3rem 1rem}
 }
 </style><style>
-.vr-review{background:#242824;color:#f2eee5;padding-block:clamp(3.5rem,7vw,7.5rem);scroll-margin-top:2rem}
-.vr-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:2rem clamp(2rem,6vw,7rem)}
-.vr-review [hidden]{display:none!important}.vr-intro .eyeline{color:#d4be9e}
-.vr-intro h2{font:400 clamp(2.6rem,5.1vw,5.75rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:.4em 0}
-.vr-intro h2 em{color:#ecd1aa}.vr-intro>p:not(.eyeline){max-width:38ch;color:#dbdcd4}
-.vr-options{display:grid;margin-top:1.75rem;border-top:1px solid #687066}
-.vr-options button{position:relative;text-align:left;min-height:48px;color:inherit;padding:.9rem 2rem .9rem .25rem;border-bottom:1px solid #687066;transition:background .24s,padding .24s}
-.vr-options button::after{content:'+';position:absolute;right:.65rem;color:#dec6a6}
-.vr-options button:hover,.vr-options button[aria-pressed=true]{background:#343c34;padding-left:.8rem}
-.vr-options button[aria-pressed=true]::after{content:'✓'}
-.vr-stage{background:#f4f0e7;color:#232920;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px #1116;scroll-margin-block:1rem}
-.vr-mast,.vr-caption,.vr-paper{padding-inline:clamp(1.1rem,3vw,2.4rem)}
-.vr-mast{display:flex;align-items:center;justify-content:space-between;padding-block:.85rem;border-bottom:1px solid #bdbcae}
-.vr-mast b{font:600 1.65rem Georgia,serif;letter-spacing:-.06em}.vr-mast b span{color:#997048}.vr-mast small{font-size:.875rem}
-.vr-cover,.vr-compare{position:relative;overflow:hidden}.vr-cover{aspect-ratio:1.55}.vr-cover img,.vr-compare img{width:100%;height:100%;object-fit:cover}
-.vr-cover>div{position:absolute;inset:0;display:grid;align-content:end;padding:6%;color:white;background:linear-gradient(transparent 25%,#10150ec9);font:400 clamp(2.1rem,4vw,4.4rem)/1 Georgia,serif;letter-spacing:-.04em}
-.vr-caption{font-size:.9rem;padding-block:1rem}.vr-paper{padding-block:clamp(1.25rem,3vw,2.3rem)}
-.vr-paper h3{font:400 clamp(1.7rem,3vw,3rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:0 0 .6rem}
-.vr-paper p{color:#4b5249}.vr-line,.vr-estimate div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-.vr-paper label{display:block;margin:1.3rem 0 .45rem}.vr-paper label.vr-line{display:flex}
-.vr-paper input{width:100%;height:28px;accent-color:#435946;cursor:pointer}
-.vr-estimate{margin:1rem 0 0}.vr-estimate div{border-top:1px solid #c6c7bc;padding:.65rem 0}.vr-estimate dd{margin:0;font-variant-numeric:tabular-nums}.vr-estimate div:last-child{font-weight:bold;font-size:1.2rem}
-.vr-compare{height:clamp(160px,17vw,245px);--split:50%}.vr-before,.vr-divider{position:absolute;inset:0}.vr-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.vr-divider{left:var(--split);width:2px;background:white}
-.vr-paper select{width:100%;padding:.7rem;border:1px solid #969e90;background:#fffdf6;color:#242920;border-radius:5px;font:inherit}.vr-scope-result{padding:1.2rem 0}.vr-paper a{text-decoration:underline}
-.vr-outcome{grid-column:1/-1;border-top:1px solid #687066;padding-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.vr-note{max-width:52ch}.vr-contact{padding:.75rem 1.1rem;border-radius:4px;background:#edd4b3;color:#202720;white-space:nowrap}.vr-contact span{margin-left:.6em}
-@media(min-width:761px){.vr-pane{min-height:clamp(340px,31vw,470px)}}
-@media(max-width:760px){.vr-layout{grid-template-columns:minmax(0,1fr);gap:1.25rem}.vr-outcome{align-items:flex-start;flex-direction:column}.vr-cover{aspect-ratio:1.6}}
-@media(prefers-reduced-motion:no-preference){.vr-pane:not([hidden]),.vr-outcome:not([hidden]){animation:vr-unfold .46s cubic-bezier(.2,.7,.25,1) both}@keyframes vr-unfold{from{opacity:0;transform:translateY(9px);clip-path:inset(0 0 7% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}}
-@media(prefers-reduced-motion:reduce){.vr-options button{transition:none}}
+.ren-demo{padding-block:clamp(3rem,7vw,7.5rem);scroll-margin-top:2rem;color:#efece4}
+.ren-heading,.ren-foot,.ren-nav,.ren-object{display:flex;align-items:center;gap:1rem}
+.ren-heading,.ren-foot{justify-content:space-between}.ren-heading{align-items:flex-end;margin-bottom:clamp(1.3rem,3vw,2.7rem)}
+.ren-heading h2{margin:.25em 0 0;font:400 clamp(2.6rem,5.8vw,6rem)/1 Georgia,serif;letter-spacing:-.055em}.ren-heading em{color:#d8b996}
+#ren-switch,.ren-action{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;border-radius:4px;padding:.85rem 1.15rem;font-size:1rem;line-height:1.3;background:#ecd5b7;color:#241e19;min-height:48px}
+#ren-switch{font-family:inherit;font-weight:600;flex-shrink:0}#ren-switch[hidden]{display:none}#ren-switch b{font-size:1.2em}
+.ren-page{background:#f8f6f0;color:#242821;border:1px solid #bab5a7;border-radius:8px;overflow:hidden;font-family:Arial,sans-serif}
+.ren-nav,.ren-object,.ren-quote{padding-inline:clamp(1.2rem,4vw,4rem)}.ren-nav{padding-block:1rem;border-bottom:1px solid #ccc9be}.ren-nav b{font:700 1.75rem/1 Georgia,serif;letter-spacing:-.06em}.ren-nav b span{color:#94795c}.ren-nav small,.ren-object small{font-size:.875rem}.ren-nav a{margin-left:auto}
+.ren-page a:not(.ren-action){color:inherit;text-decoration:underline;text-underline-offset:.25em}
+.ren-hero{position:relative;isolation:isolate;min-height:clamp(22rem,34vw,34rem);display:grid;align-items:center}
+.ren-photo{position:absolute;inset:0;z-index:-1;overflow:hidden;clip-path:inset(12% 4% 12% 54%);background:#33372c}.ren-photo img{width:100%;height:100%;object-fit:cover;object-position:55% 60%;display:block}
+.ren-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#131810ec,#13181098 48%,#171a1108);opacity:0}
+.ren-copy{display:grid;padding:2rem clamp(1.2rem,4vw,4rem)}.ren-copy>div{grid-area:1/1;align-self:center}
+.ren-original{max-width:45%}.ren-original h3{margin:0;font:600 clamp(1.55rem,3vw,3rem)/1.07 Arial,sans-serif;letter-spacing:-.045em}.ren-copy p{margin:.85rem 0 1.4rem;max-width:38ch}.ren-plain-link{font-size:.95rem}
+.ren-improved{opacity:0;visibility:hidden;transform:translateY(12px);color:#fffaf0}.ren-improved h3{font:400 clamp(3rem,6.6vw,7rem)/.95 Georgia,serif;margin:0;letter-spacing:-.06em}.ren-improved h3 i{color:#edceb1}.ren-copy .ren-kicker{font-size:.88rem;margin:0 0 1.2rem}
+.ren-action{background:#faf1df;color:#242821;text-decoration:none}
+.ren-object{padding-block:1.15rem;border-top:1px solid #ccc9be}.ren-object img{width:70px;height:70px;object-fit:cover}.ren-object h4,.ren-quote h4{margin:.15rem 0;font:500 clamp(1.25rem,2.3vw,2rem)/1.15 Georgia,serif}.ren-object p,.ren-quote p{margin:.25rem 0;font-size:.95rem}.ren-object a{margin-left:auto}
+.ren-drawer{display:grid;grid-template-rows:0fr;visibility:hidden}.ren-drawer>div{overflow:hidden}.ren-quote{padding-block:1.5rem;background:#e6e8df;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 2rem;align-items:center}.ren-quote>div{grid-row:span 3}.ren-quote label{display:flex;justify-content:space-between}.ren-quote input{width:100%;accent-color:#53654c;min-height:28px}.ren-quote>output{font:500 1.6rem Georgia,serif}
+.ren-page.is-improved .ren-photo{clip-path:inset(0)}.ren-page.is-improved .ren-photo:after,.ren-page.is-improved .ren-improved{opacity:1}.ren-page.is-improved .ren-improved{visibility:visible;transform:none}.ren-page.is-improved .ren-original{opacity:0;visibility:hidden}.ren-page.is-improved .ren-drawer{grid-template-rows:1fr;visibility:visible}
+.ren-foot{padding-block:1rem;color:#cbc1b4;font-size:.95rem}.ren-foot a{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:670px){.ren-heading{align-items:flex-start;flex-direction:column}.ren-nav{gap:.65rem}.ren-original{max-width:52%}.ren-photo{clip-path:inset(12% 3% 12% 57%)}.ren-object{display:grid;grid-template-columns:56px 1fr}.ren-object img{width:56px;height:64px}.ren-object a{grid-column:2;margin:0}.ren-quote{grid-template-columns:1fr}.ren-quote>div{grid-row:auto;margin-bottom:.6rem}.ren-foot{align-items:flex-start;flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.ren-photo{transition:clip-path .82s cubic-bezier(.22,.74,.18,1)}.ren-photo:after{transition:opacity .55s}.ren-improved,.ren-original{transition:opacity .32s,transform .52s,visibility .32s}.ren-page.is-improved .ren-improved{transition-delay:.18s}.ren-drawer{transition:grid-template-rows .65s,visibility .65s}}
 </style>
 </head><body id="top"><a class="skip" href="#main">К содержимому</a>
 
@@ -71,24 +64,18 @@
 <div class="finish-study"><div><h4>Поверхность вблизи</h4><p>Подвиньте границу по блику на кузове. В отражённом свете особенно хорошо видна разница до и после полировки.</p></div><div class="demo"><div class="paint"><img src="projects/lak/panel-worn.webp" alt="Лак со следами износа" loading="lazy"><img src="projects/lak/panel-polished.webp" alt="Поверхность после полировки" loading="lazy"></div><label class="sliderbar"><span>После</span><input id="paint-range" aria-label="Доля отполированной поверхности" type="range" min="0" max="100" value="50"><span>До</span></label></div></div>
 <div class="folio-foot"><a href="view.html?site=lak">Смотреть сайт LAK / LAB</a></div></article></section>
 <script defer src="showcase.js"></script>
-<section id="site-review" class="vr-review" aria-labelledby="vr-title">
-<div class="bound vr-layout"><header class="vr-intro"><p class="eyeline">Взгляд заказчика</p>
-<h2 id="vr-title">Вы бы оставили<br>здесь <em>заявку?</em></h2>
-<p>Представьте, что ищете подрядчика для ремонта квартиры 60 м². Вы открыли его сайт. Чего вам не хватает, чтобы написать?</p>
-<div class="vr-options" role="group" aria-label="Что мешает оставить заявку">
-<button type="button" aria-pressed="false" data-vr="budget">Хочу понять стоимость</button>
-<button type="button" aria-pressed="false" data-vr="case">Хочу увидеть похожую квартиру</button>
-<button type="button" aria-pressed="false" data-vr="scope">Пока не хочу оставлять телефон</button>
-</div></header>
-<div class="vr-stage" tabindex="-1" aria-label="Пример сайта ремонтной студии">
-<div class="vr-mast"><b>Площадь<span>.</span></b><small>Студия ремонта</small></div>
-<div class="vr-pane" data-pane="start"><div class="vr-cover"><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная с дубовым полом и синим полотном"><div>Ремонт квартир<br><i>под ключ.</i></div></div><p class="vr-caption">Исходная страница · выберите ответ, чтобы изменить её.</p></div>
-<div class="vr-pane" data-pane="budget" hidden><div class="vr-paper"><h3>Во сколько обойдётся ремонт?</h3><p>Под ключ · пример расчёта по тарифам «Площади»</p><label class="vr-line" for="vr-area">Площадь квартиры <output id="vr-size" for="vr-area">60 м²</output></label><input id="vr-area" type="range" min="25" max="140" value="60"><dl class="vr-estimate"><div><dt>Работы</dt><dd id="vr-work">990 000 ₽</dd></div><div><dt>Материалы</dt><dd id="vr-material">630 000 ₽</dd></div><div><dt>Ориентир</dt><dd id="vr-total">1 620 000 ₽</dd></div></dl></div></div>
-<div class="vr-pane" data-pane="case" hidden><div class="vr-compare"><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная после отделки"><img class="vr-before" loading="lazy" src="projects/ploshchad/living-before.webp" alt="Та же гостиная до ремонта"><span class="vr-divider"></span></div><div class="vr-paper"><h3>Синее полотно · 64 м²</h3><label class="vr-line" for="vr-photo">До ремонта <span>После</span></label><input id="vr-photo" type="range" min="0" max="100" value="50" aria-label="Сравнить гостиную до и после ремонта"><p>14 недель от обмера и демонтажа до укладки дубового пола, покраски и монтажа света.</p></div></div>
-<div class="vr-pane" data-pane="scope" hidden><div class="vr-paper"><h3>Что войдёт в ремонт?</h3><p>Выберите, сколько хотите изменить в квартире.</p><label for="vr-scope">Формат работ</label><select id="vr-scope"><option>Освежить отделку</option><option>Ремонт под ключ</option><option>Капитальный ремонт</option></select><p class="vr-scope-result" aria-live="polite">Обновляем поверхности и финишную отделку. Работы — от 6 500 ₽/м².</p><a href="view.html?site=ploshchad">Посмотреть проект «Площадь»</a></div></div>
-</div>
-<div class="vr-outcome" hidden><p aria-live="polite" class="vr-note"></p><a class="vr-contact" href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта&amp;body=Здравствуйте!%20Вот%20мой%20сайт:%20">Разобрать мой сайт <span aria-hidden="true">↗</span></a></div>
-</div></section>
+<section id="site-review" class="ren-demo bound" aria-labelledby="ren-title">
+<header class="ren-heading"><div><p class="eyeline">Дизайн в действии</p><h2 id="ren-title">Как улучшить <em>страницу?</em></h2></div>
+<button id="ren-switch" type="button" aria-controls="ren-page" hidden><span>Улучшить страницу</span><b aria-hidden="true">↗</b></button></header>
+<article id="ren-page" class="ren-page" aria-label="Демонстрационная страница студии «Площадь»">
+<header class="ren-nav"><b>Площадь<span>.</span></b><small>Студия ремонта</small><a href="#ren-object">Проект</a></header>
+<div class="ren-hero"><div class="ren-photo"><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная проекта «Синее полотно» с дубовым полом и большим окном"></div>
+<div class="ren-copy"><div class="ren-original"><h3>Ремонт квартир</h3><p>Выполняем ремонт и отделку жилых помещений под ключ.</p><a class="ren-plain-link" href="#ren-object">Подробнее</a></div>
+<div class="ren-improved" inert aria-hidden="true"><p class="ren-kicker">Квартира 64 м² · проект «Синее полотно»</p><h3>От голых стен<br>до <i>новоселья.</i></h3><p>Посмотрите, как изменилась эта квартира, и прикиньте бюджет ремонта для своей.</p><a class="ren-action" href="#ren-quote">Рассчитать ремонт <span aria-hidden="true">↓</span></a></div></div></div>
+<section id="ren-object" class="ren-object"><img src="projects/ploshchad/living-before.webp" alt="Гостиная до начала отделки" loading="lazy"><div><small>Из портфолио</small><h4 class="ren-object-title">Наш проект</h4><p class="ren-object-description">Двухкомнатная квартира.</p></div><a href="view.html?site=ploshchad&amp;section=object">Смотреть проект ↗</a></section>
+<div class="ren-drawer" inert aria-hidden="true"><div><section id="ren-quote" class="ren-quote"><div><h4>Бюджет под ключ</h4><p>Работы и материалы · ориентир по этому проекту</p></div><label for="ren-area">Площадь <output for="ren-area" id="ren-size">60 м²</output></label><input id="ren-area" type="range" min="25" max="140" value="60"><output for="ren-area" id="ren-total">1 620 000 ₽</output></section></div></div></article>
+<footer class="ren-foot"><span role="status" id="ren-status">Исходная страница</span><a href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта">Разобрать мой сайт ↗</a></footer>
+</section>
 <section id="studio" class="commission bound" aria-labelledby="commission-title">
 <div class="commission-title"><p>Дизайн и разработка сайтов</p><h2 id="commission-title">От идеи<br>до <em>запуска.</em></h2><figure class="studio-specimen"><img src="projects/sloy/plans/edge.svg" alt="План одноэтажного дома с кухней-гостиной" loading="lazy"><figcaption>Слой · план дома, 94 м²</figcaption></figure></div>
 <div class="commission-body"><p class="commission-lead">В Verloen мы проектируем и разрабатываем сайты для бизнеса. Начинаем с задачи посетителя: что ему нужно выбрать, узнать или заказать.</p>
@@ -168,39 +155,29 @@
 <footer class="bound"><span>Verloen Design &amp; Development</span><a href="mailto:info@verloen.ru">info@verloen.ru</a><a href="#top">Наверх</a></footer>
 <script defer src="work-reel.js?v=idle4"></script><script defer src="edition.js"></script><script>
 (() => {
-  const section = document.getElementById('site-review');
-  const buttons = section.querySelectorAll('[data-vr]');
-  const stage = section.querySelector('.vr-stage');
-  const outcome = section.querySelector('.vr-outcome');
-  const notes = {
-    budget: 'Смета меняется вместе с площадью. Посетитель видит порядок суммы до первого звонка.',
-    case: 'Один объект в двух состояниях показывает объём работ и помогает оценить результат.',
-    scope: 'Посетитель может разобраться в услуге в своём темпе и написать, когда появится конкретный вопрос.'
-  };
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const choice = button.dataset.vr;
-    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    section.querySelectorAll('[data-pane]').forEach(pane => { pane.hidden = pane.dataset.pane !== choice; });
-    outcome.hidden = false;
-    section.querySelector('.vr-note').textContent = notes[choice];
-    if (matchMedia('(max-width:760px)').matches) {
-      stage.focus({preventScroll:true});
-      stage.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+  const page = document.getElementById('ren-page');
+  const toggle = document.getElementById('ren-switch');
+  const original = page.querySelector('.ren-original');
+  const upgraded = [page.querySelector('.ren-improved'), page.querySelector('.ren-drawer')];
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const active = page.classList.toggle('is-improved');
+    original.inert = active;
+    original.setAttribute('aria-hidden', String(active));
+    for (const element of upgraded) {
+      element.inert = !active;
+      element.setAttribute('aria-hidden', String(!active));
     }
-  }));
-  const money = new Intl.NumberFormat('ru-RU');
-  const area = section.querySelector('#vr-area');
-  area.addEventListener('input', () => {
-    const size = area.valueAsNumber;
-    section.querySelector('#vr-size').value = size + ' м²';
-    for (const [id, rate] of [['vr-work',16500],['vr-material',10500],['vr-total',27000]]) {
-      document.getElementById(id).textContent = money.format(size * rate) + ' ₽';
-    }
+    toggle.querySelector('span').textContent = active ? 'Вернуть исходный вид' : 'Улучшить страницу';
+    page.querySelector('.ren-object-title').textContent = active ? 'Синее полотно · 64 м²' : 'Наш проект';
+    page.querySelector('.ren-object-description').textContent = active ? '14 недель от демонтажа до чистовой отделки. На фото — гостиная до начала работ.' : 'Двухкомнатная квартира.';
+    document.getElementById('ren-status').textContent = active ? 'После · проект, сроки и расчёт бюджета' : 'Исходная страница';
   });
-  const photo = section.querySelector('#vr-photo');
-  photo.addEventListener('input', () => section.querySelector('.vr-compare').style.setProperty('--split',photo.value + '%'));
-  const scope = section.querySelector('#vr-scope');
-  const scopes = ['Обновляем поверхности и финишную отделку. Работы — от 6 500 ₽/м².', 'Готовим основания, укладываем пол, красим стены и монтируем свет. Работы — от 16 500 ₽/м².', 'Переделываем основания и инженерные системы, затем выполняем чистовую отделку. Работы — от 20 500 ₽/м².'];
-  scope.addEventListener('change', () => { section.querySelector('.vr-scope-result').textContent = scopes[scope.selectedIndex]; });
+  const area = document.getElementById('ren-area');
+  const money = new Intl.NumberFormat('ru-RU');
+  area.addEventListener('input', () => {
+    document.getElementById('ren-size').value = area.value + ' м²';
+    document.getElementById('ren-total').value = money.format(area.valueAsNumber * 27000) + ' ₽';
+  });
 })();
 </script></body></html>
