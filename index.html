@@ -61,6 +61,43 @@
 .ren-foot{justify-content:space-between;padding-block:1rem;color:#cbc1b4;font-size:.95rem}.ren-foot a{text-decoration:underline}
 @media(max-width:670px){.ren-heading,.room-head,.is-improved .ren-improved{align-items:flex-start;flex-direction:column}.ren-heading{gap:1rem}.ren-nav{gap:.65rem}.ren-summary{max-width:none}.ren-original{max-width:52%}.ren-object{display:grid;grid-template-columns:58px 1fr}.ren-object a{grid-column:2;margin:0}.ren-object img{width:56px}.room-sheet{grid-template-columns:minmax(0,1fr)}.ren-foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:no-preference){.is-improved .ren-final-shot{animation:ren-print .8s cubic-bezier(.22,.7,.2,1) both}.is-improved .ren-improved,.room-sheet:not([hidden]){animation:ren-rise .38s ease-out both}@keyframes ren-print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes ren-rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
+
+/* The original contractor page uses a compact catalogue layout. */
+.ren-page:not(.is-improved){background:#f3f2eb;border:4px solid #d2d1c7;border-radius:2px;color:#303632}
+.ren-page:not(.is-improved) .ren-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;padding:1rem 1rem 0;background:linear-gradient(#fff,#e4e6df)}
+.ren-page:not(.is-improved) .ren-nav b{font:bold italic 1.9rem Georgia,serif;color:#3c513c}
+.ren-nav nav{display:flex;gap:1.15rem;align-items:center;margin-left:auto;flex-wrap:wrap}
+.ren-page:not(.is-improved) .ren-nav nav{width:calc(100% + 2rem);margin:.35rem -1rem 0;padding:.6rem 1rem;background:#505c4b;color:white;gap:.55rem 1.3rem}
+.ren-page:not(.is-improved) .ren-nav nav a{margin:0;font:700 .88rem Arial,sans-serif}
+.ren-page:not(.is-improved) .ren-photo{border:5px solid white;box-shadow:0 0 0 1px #b7b9ac}
+.ren-original .legacy-trail{font-size:.82rem;color:#596357;margin:0 0 .85rem}
+.ren-original h3{font:bold clamp(1.5rem,2.4vw,2.35rem)/1.12 Georgia,serif}
+.ren-page .ren-plain-link{display:inline-block;background:linear-gradient(#ffeeae,#e6be65);border:1px solid #a69266;border-radius:3px;padding:.48rem .8rem;text-decoration:none;color:#3c3323}
+.legacy-services{padding:.75rem 1.1rem;background:#e1e3d8;display:flex;gap:.6rem 1.5rem;flex-wrap:wrap;font-size:.94rem}
+.is-improved .legacy-services{display:none}
+.ren-page.is-improved{background:#f6f4ec;border-radius:0;color:#25332d;border:1px solid #cecec4}
+.is-improved .ren-nav{padding-block:1.1rem;background:#24382e;color:#f8f6e9}
+.is-improved .ren-nav b{font:700 clamp(1.45rem,2.8vw,2.4rem)/1 Arial,sans-serif;letter-spacing:-.08em}
+.is-improved .ren-nav b span{color:#e8bc78}.is-improved .ren-nav a{margin:0;font-size:.94rem;text-decoration:none}
+.is-improved .ren-nav nav a:last-child{border-bottom:1px solid #d3b68c}
+.is-improved .ren-hero{display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);align-items:stretch}
+.is-improved .ren-photo{grid-area:1/2;height:auto;min-height:clamp(22rem,35vw,32rem)}
+.is-improved .ren-copy{grid-area:1/1;align-content:center;padding:clamp(1.5rem,3.8vw,3.75rem)}
+.is-improved .ren-improved{display:block}
+.ren-improved h3{font:600 clamp(2.1rem,3.85vw,4.35rem)/1.02 Arial,sans-serif;letter-spacing:-.065em}
+.ren-improved h3 i{font:italic 400 1em/1.05 Georgia,serif;color:#526845}
+.ren-page .firm-label{font-size:.86rem;letter-spacing:.04em;margin:0 0 1rem;color:#52604f}
+.ren-summary{max-width:37ch;margin-top:1.4rem}
+.ren-page .ren-summary a,.firm-process>a{display:inline-block;background:#293f32;color:#fff9e8;padding:.83rem 1rem;text-decoration:none;font-weight:600}
+.ren-summary p{margin:0 0 1.4rem}
+.firm-case{border-top:1px solid #b2b9a9;padding-top:1.75rem;display:flex;align-items:end;justify-content:space-between;gap:1.4rem;margin-bottom:2rem}
+.firm-case h4,.firm-process h4{font:400 clamp(2rem,4vw,4rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0}
+.firm-case>p{margin:0}.firm-case .firm-label{margin-bottom:.5rem}
+.firm-process{margin-top:2.5rem;border-top:1px solid #b2b9a9;padding-top:2rem}.firm-process h4{font-size:clamp(1.8rem,3vw,2.9rem)}
+.firm-process ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;list-style:none;padding:0;margin:1.5rem 0}
+.firm-process li{border-top:2px solid #59725f;padding:.85rem 0}.firm-process li p{margin:.5rem 0 0}
+.ren-page .firm-process>a{color:#fff9e8;text-decoration:none}
+@media(max-width:720px){.is-improved .ren-nav{flex-wrap:wrap}.is-improved .ren-nav nav{margin-left:0;width:100%;gap:.6rem 1rem}.is-improved .ren-hero{display:flex;flex-direction:column-reverse}.is-improved .ren-photo{height:clamp(14rem,59vw,22rem);min-height:0}.is-improved .ren-copy{padding:1.4rem}.firm-case{align-items:flex-start;flex-direction:column}.firm-process ol{grid-template-columns:1fr;gap:.3rem}.ren-page:not(.is-improved) .ren-hero{display:flex;flex-direction:column-reverse}.ren-page:not(.is-improved) .ren-photo{position:relative;inset:auto;margin:0 1rem 1rem;height:9rem}.ren-original{max-width:none}.ren-original p{margin:.7rem 0}.ren-page:not(.is-improved) .ren-copy{padding:1.1rem}.legacy-services{gap:.4rem 1rem}}
 </style>
 </head><body id="top"><a class="skip" href="#main">К содержимому</a>
 
@@ -84,19 +121,20 @@
 <header class="ren-heading"><div><p class="eyeline">Дизайн в действии</p><h2 id="ren-title">Как улучшить <em>страницу?</em></h2></div>
 <button id="ren-switch" type="button" aria-controls="ren-page" hidden><span>Улучшить страницу</span><b aria-hidden="true">↗</b></button></header>
 <article id="ren-page" class="ren-page" aria-label="Демонстрационная страница студии «Площадь»">
-<header class="ren-nav"><b>Площадь<span>.</span></b><small>Студия ремонта</small><a href="#ren-object">Проект</a></header>
+<header class="ren-nav"><b>Площадь<span>.</span></b><small>Ремонт и отделка квартир</small><nav aria-label="Разделы сайта Площадь"><a href="#ren-object">Наши работы</a><a href="projects/ploshchad/index.html#repair-scope">Услуги</a><a href="projects/ploshchad/index.html#brief">Расчёт стоимости</a></nav></header>
 <div class="ren-hero"><div class="ren-photo"><img class="ren-shell-shot" loading="lazy" src="projects/ploshchad/living-before.webp" alt="Гостиная до ремонта"><img class="ren-final-shot" loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная проекта «Синее полотно» с дубовым полом и большим окном"></div>
-<div class="ren-copy"><div class="ren-original"><h3>Ремонт квартир</h3><p>Выполняем ремонт и отделку жилых помещений под ключ.</p><a class="ren-plain-link" href="#ren-object">Подробнее</a></div>
-<div class="ren-improved" inert aria-hidden="true"><div><p>Двухкомнатная квартира · 64 м²</p><h3>Синее <i>полотно</i></h3></div><div class="ren-summary"><p>14 недель от демонтажа до чистовой отделки.</p><a href="#ren-quote">Посмотреть смету ↓</a></div></div></div></div>
-<div id="ren-object"><section class="ren-object"><img src="projects/ploshchad/living-before.webp" alt="Гостиная до начала отделки" loading="lazy"><div><small>Из портфолио</small><h4>Наш проект</h4><p>Двухкомнатная квартира.</p></div><a href="view.html?site=ploshchad&amp;section=object">Смотреть проект ↗</a></section>
-<section class="ren-drawer" id="ren-quote" inert aria-hidden="true"><div class="room-head"><h4>Смета по помещениям</h4><div role="group" aria-label="Выбрать помещение"><button type="button" aria-controls="sheet-living" aria-pressed="true" data-sheet-room="living">Гостиная</button><button type="button" aria-controls="sheet-kitchen" aria-pressed="false" data-sheet-room="kitchen">Кухня</button></div></div>
+<div class="ren-copy"><div class="ren-original"><p class="legacy-trail">Главная / Ремонт квартир</p><h3>Ремонт и отделка квартир под ключ</h3><p>Косметический и капитальный ремонт. Выполняем черновые и чистовые работы, монтаж электрики и сантехники.</p><a class="ren-plain-link" href="projects/ploshchad/index.html#brief">Рассчитать стоимость</a></div>
+<div class="ren-improved" inert aria-hidden="true"><div><p class="firm-label">Площадь / Ремонт под ключ</p><h3>Ремонт квартиры<br><i>от обмера до отделки.</i></h3></div><div class="ren-summary"><p>Соберём смету по комнатам, проложим инженерные сети и выполним чистовую отделку.</p><a href="projects/ploshchad/index.html#brief">Оценить мой ремонт</a></div></div></div></div>
+<div class="legacy-services"><strong>Виды работ</strong><a href="projects/ploshchad/index.html#repair-scope">Косметический ремонт</a><a href="projects/ploshchad/index.html#work-catalogue">Отделочные работы</a><a href="projects/ploshchad/index.html#estimate">Прайс-лист</a></div><div id="ren-object"><section class="ren-object"><img src="projects/ploshchad/living-before.webp" alt="Гостиная до начала отделки" loading="lazy"><div><small>Из портфолио</small><h4>Ремонт двухкомнатной квартиры</h4><p>64 м². Демонтаж, подготовка основания и чистовая отделка.</p></div><a href="view.html?site=ploshchad&amp;section=object">Смотреть проект ↗</a></section>
+<section class="ren-drawer" id="ren-quote" inert aria-hidden="true"><header class="firm-case"><div><p class="firm-label">Выполненный проект</p><h4>«Синее полотно»</h4></div><p>Двухкомнатная квартира, 64 м²<br>14 недель от демонтажа до отделки</p></header><div class="room-head"><h4>Смета по помещениям</h4><div role="group" aria-label="Выбрать помещение"><button type="button" aria-controls="sheet-living" aria-pressed="true" data-sheet-room="living">Гостиная</button><button type="button" aria-controls="sheet-kitchen" aria-pressed="false" data-sheet-room="kitchen">Кухня</button></div></div>
 <div class="room-sheet" id="sheet-living">
 <figure><img loading="lazy" src="projects/ploshchad/living-after.webp" alt="Гостиная после ремонта"><figcaption>Гостиная · 21 м²</figcaption></figure>
 <table><caption>Работы и материалы</caption><tbody><tr><th scope="row">Основание пола</th><td>61 950 ₽</td></tr><tr><th scope="row">Стены и потолок</th><td>120 750 ₽</td></tr><tr><th scope="row">Свет и розетки</th><td>47 900 ₽</td></tr><tr><th scope="row">Доска и плинтус</th><td>149 700 ₽</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>380 300 ₽</td></tr></tfoot></table></div>
 <div class="room-sheet" id="sheet-kitchen" hidden>
 <figure><img loading="lazy" src="projects/ploshchad/kitchen-after.webp" alt="Кухня после ремонта"><figcaption>Кухня · 13 м²</figcaption></figure>
 <table><caption>Работы и материалы</caption><tbody><tr><th scope="row">Пол и основание</th><td>65 050 ₽</td></tr><tr><th scope="row">Стены и потолок</th><td>75 400 ₽</td></tr><tr><th scope="row">Линии под технику</th><td>75 300 ₽</td></tr><tr><th scope="row">Вода и отведение</th><td>53 600 ₽</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>269 350 ₽</td></tr></tfoot></table></div>
-<a class="room-full" href="view.html?site=ploshchad&amp;section=object">Весь проект «Площадь» ↗</a></section></div></article>
+<a class="room-full" href="view.html?site=ploshchad&amp;section=object">Фотографии до и после ремонта ↗</a>
+<div class="firm-process"><h4>Как пройдёт ремонт</h4><ol><li><b>Обмер и смета</b><p>Уточняем размеры и состояние квартиры. Согласуем перечень работ по каждой комнате.</p></li><li><b>Черновые работы</b><p>Готовим основания, прокладываем трубы и электрику. Проверяем сети до закрытия стен.</p></li><li><b>Отделка и приёмка</b><p>Укладываем пол, красим стены и ставим свет. Проходим по смете вместе с заказчиком.</p></li></ol><a href="projects/ploshchad/index.html#brief">Подготовить предварительную смету</a></div></section></div></article>
 <footer class="ren-foot"><span role="status" id="ren-status">Исходная страница</span><a href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта">Разобрать мой сайт ↗</a></footer>
 </section>
 <section id="studio" class="commission bound" aria-labelledby="commission-title">
