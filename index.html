@@ -104,26 +104,40 @@
 .ren-project-caption strong{font-weight:500;text-decoration:underline;text-underline-offset:.25em}
 .ren-project-caption:focus-visible{outline-offset:-4px}
 </style>
-</head><body id="top"><a class="skip" href="#main">К содержимому</a>
+<style>
+main>.series,main>.ren-demo,main>.portfolio-directory,main>.reading,main>.commission,main>.project-start{padding-block:clamp(44px,6vw,94px);margin-block:0}
+main>.ren-demo,main>.portfolio-directory,main>.reading,main>.commission,main>.project-start{border-top:1px solid var(--rule)}
+.portfolio-directory>h2{font:500 clamp(2.4rem,5.4vw,5.4rem)/1.04 Golos,sans-serif;letter-spacing:-.055em;margin:0 0 .55em}
+.portfolio-directory h2 em{font-family:Georgia,serif;font-weight:400}
+.portfolio-fold{border-block-start:1px solid var(--rule)}
+.portfolio-fold>summary{display:grid;grid-template-columns:clamp(4rem,8vw,7rem) minmax(0,1fr) 2rem;align-items:center;gap:clamp(.8rem,2vw,2rem);padding:1rem 0;cursor:pointer;list-style:none}
+.portfolio-fold>summary::-webkit-details-marker{display:none}
+.portfolio-fold>summary img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover}
+.portfolio-fold>summary strong{display:block;font:500 clamp(1.2rem,2.3vw,2.15rem)/1.15 Golos,sans-serif}
+.portfolio-fold>summary small{display:block;font-size:.92rem;color:var(--muted);margin-top:.35rem}
+.portfolio-fold>summary::after{content:"+";justify-self:end;font:300 1.7rem/1 sans-serif;color:var(--accent)}
+.portfolio-fold[open]>summary::after{content:"−"}
+.portfolio-fold>summary:hover strong,.portfolio-fold>summary:focus-visible strong{color:var(--accent)}
+.fold-body .bound{width:100%;max-width:none}.fold-body .casebook,.fold-body .work,.fold-body .forma-spread{padding-block:1rem;margin-block:0}
+.fold-body .flagship>.bound,.fold-body .studies>.bound{padding-inline:clamp(1rem,2vw,2rem)}
+.fold-body>.press-exhibit{margin-block:1rem}.fold-body{padding-block:0 1.2rem;min-width:0}
+main>.reading{padding-bottom:1.2rem}.device-example{margin-bottom:clamp(36px,5vw,72px)}
+@media(prefers-reduced-motion:no-preference){.portfolio-fold[open]>.fold-body{animation:portfolio-unfold .35s ease-out}@keyframes portfolio-unfold{from{opacity:.65;transform:translateY(-5px)}to{opacity:1;transform:none}}}
+</style></head><body id="top"><a class="skip" href="#main">К содержимому</a>
 
 <main id="main">
 <section class="opening" aria-label="Verloen">
 <div class="signature"><h1><img src="assets/verloen-opening.svg" alt="verloen." width="1071" height="248"></h1>
 <p class="signature-line">Дизайн и разработка сайтов для бизнеса</p></div></section>
-<header class="mast bound"><a class="studio-id" href="#top" aria-label="Verloen, в начало"><i class="vmark" aria-hidden="true"></i> Design &amp; Development</a><nav aria-label="Основные разделы"><a href="#selected">Проекты</a><a href="#notes">Разборы</a><a href="#landing-price">Услуги и цены</a><a href="#contacts">Контакты</a></nav></header>
-<section class="casebook bound" id="selected"><p class="eyeline">Из портфолио · авторские концепты</p><h2>Работы <em>в действии.</em></h2>
-<article class="sample" id="project-mora"><div class="sample-cover">
-<img id="collection-shot" src="projects/mora/lino.webp" alt="Оливковая кухня Lino" loading="lazy">
-<div class="cover-name"><span class="eyeline">Кухонная студия</span><h3>Mora</h3></div>
-<div class="controlbar" role="group" aria-label="Выбор коллекции"><button type="button" data-collection="lino" aria-pressed="true">Lino · олива</button><button type="button" data-collection="argilla" aria-pressed="false">Argilla · глина</button></div></div>
-<div class="folio-foot"><p>Переключите фасады, чтобы сравнить две коллекции. На сайте Mora покупатель выбирает материалы и собирает бриф для кухонной студии.</p>
-<div class="mora-links"><a href="view.html?site=mora">Смотреть сайт Mora</a><a href="#mora-budget">Сколько стоит похожий сайт</a></div></div></article>
-<article class="sample lacquer" id="project-lak"><div class="sample-cover"><img src="projects/lak/coupe.webp" alt="Бордовое купе в студийном свете" loading="lazy"><div class="cover-name"><span class="eyeline">Студия детейлинга</span><h3>LAK / LAB</h3></div></div>
-<div class="finish-study"><div><h4>Поверхность вблизи</h4><p>Подвиньте границу по блику на кузове. В отражённом свете особенно хорошо видна разница до и после полировки.</p></div><div class="demo"><div class="paint"><img src="projects/lak/panel-worn.webp" alt="Лак со следами износа" loading="lazy"><img src="projects/lak/panel-polished.webp" alt="Поверхность после полировки" loading="lazy"></div><label class="sliderbar"><span>После</span><input id="paint-range" aria-label="Доля отполированной поверхности" type="range" min="0" max="100" value="50"><span>До</span></label></div></div>
-<div class="folio-foot"><a href="view.html?site=lak">Смотреть сайт LAK / LAB</a></div></article></section>
-<script defer src="showcase.js"></script>
+<header class="mast bound"><a class="studio-id" href="#top" aria-label="Verloen, в начало"><i class="vmark" aria-hidden="true"></i> Design &amp; Development</a><nav aria-label="Основные разделы"><a href="#work">Проекты</a><a href="#site-review">До и после</a><a href="#landing-price">Услуги и цены</a><a href="#contacts">Контакты</a></nav></header>
+<section class="series bound" id="work" aria-labelledby="series-title"><div class="section-label"><h2 id="series-title">Избранные <em>проекты</em></h2><span>Авторские концепты · дизайн и разработка</span></div>
+<a class="lead-project" id="project-sloy" href="view.html?site=sloy"><img src="projects/sloy/media/hero.webp" alt="Светлый деревянный дом с панорамным окном на границе леса" fetchpriority="high"><div class="lead-copy"><span class="series-type">Загородные дома</span><strong>Слой</strong><p class="case-purpose">Семья сравнивает планировки и рассчитывает цену дома в нужной комплектации.</p><span class="lead-action">Выбрать дом</span></div></a>
+<div class="project-pair">
+<article id="project-kroshka" class="series-tile split-tile"><div class="tile-photo"><img src="projects/kroshka/assets/brioche.webp" alt="Бриошь на синей тарелке" loading="lazy"></div><div class="tile-text"><div><span class="series-type">Городское кафе</span><h3><a class="tile-home" href="view.html?site=kroshka">Крошка</a></h3><p class="case-purpose">Гость выбирает время, число гостей и столик в зале или на террасе.</p></div><a class="tile-action" href="view.html?site=kroshka&amp;section=table">Выбрать столик</a></div></article>
+<article id="project-ploshchad" class="series-tile split-tile"><div class="tile-photo"><img src="projects/ploshchad/living-after.webp" alt="Гостиная после ремонта" loading="lazy"></div><div class="tile-text"><div><span class="series-type">Ремонт квартир</span><h3><a class="tile-home" href="view.html?site=ploshchad">Площадь</a></h3><p class="case-purpose">Заказчик сравнивает квартиру до и после ремонта и оценивает бюджет по метражу.</p></div><a class="tile-action" href="#site-review">Посмотреть редизайн страницы</a></div></article></div></section>
+
 <section id="site-review" class="ren-demo bound" aria-labelledby="ren-title">
-<header class="ren-heading"><div><p class="eyeline">Дизайн в действии</p><h2 id="ren-title">Как улучшить <em>страницу?</em></h2></div>
+<header class="ren-heading"><div><p class="eyeline">Редизайн сайта «Площадь»</p><h2 id="ren-title">Как улучшить <em>страницу?</em></h2></div>
 <button id="ren-switch" type="button" aria-controls="ren-page" hidden><span>Улучшить страницу</span><b aria-hidden="true">↗</b></button></header>
 <article id="ren-page" class="ren-page" aria-label="Демонстрационная страница студии «Площадь»">
 <header class="ren-nav"><b>Площадь<span>.</span></b><small>Ремонт и отделка квартир</small><nav aria-label="Разделы сайта Площадь"><a href="#ren-object">Наши работы</a><a href="projects/ploshchad/index.html#repair-scope">Услуги</a><a href="projects/ploshchad/index.html#brief">Расчёт стоимости</a></nav></header>
@@ -142,20 +156,41 @@
 <div class="firm-process"><h4>Как пройдёт ремонт</h4><ol><li><b>Обмер и смета</b><p>Уточняем размеры и состояние квартиры. Согласуем перечень работ по каждой комнате.</p></li><li><b>Черновые работы</b><p>Готовим основания, прокладываем трубы и электрику. Проверяем сети до закрытия стен.</p></li><li><b>Отделка и приёмка</b><p>Укладываем пол, красим стены и ставим свет. Проходим по смете вместе с заказчиком.</p></li></ol><a href="projects/ploshchad/index.html#brief">Подготовить предварительную смету</a></div></section></div></article>
 <footer class="ren-foot"><span role="status" id="ren-status">Исходная страница</span><a href="mailto:info@verloen.ru?subject=Разбор%20моего%20сайта">Разобрать мой сайт ↗</a></footer>
 </section>
-<section id="studio" class="commission bound" aria-labelledby="commission-title">
-<div class="commission-title"><p>Дизайн и разработка сайтов</p><h2 id="commission-title">От идеи<br>до <em>запуска.</em></h2><figure class="studio-specimen"><img src="projects/sloy/plans/edge.svg" alt="План одноэтажного дома с кухней-гостиной" loading="lazy"><figcaption>Слой · план дома, 94 м²</figcaption></figure></div>
-<div class="commission-body"><p class="commission-lead">В Verloen мы проектируем и разрабатываем сайты для бизнеса. Начинаем с задачи посетителя: что ему нужно выбрать, узнать или заказать.</p>
-<section class="landing-price" id="landing-price" aria-labelledby="price-title">
-<h3 id="price-title">Услуги и цены</h3>
-<ul class="price-options">
-<li><div><strong>Лендинг одной услуги</strong><p>4–6 блоков, мобильная версия, контакты и форма заявки.</p></div><b>7 200–10 800 ₽</b></li>
-<li id="mora-budget"><div><strong>Подробный лендинг</strong><p>7–10 блоков, примеры работ, ответы на вопросы и формы.</p></div><b>10 800–16 200 ₽</b></li>
-<li><div><strong>Небольшой многостраничный сайт</strong><p>4–7 страниц в едином оформлении.</p></div><b>16 200–27 000 ₽</b></li>
-</ul>
-<p class="price-range">Для кухонной студии можно начать с подробного лендинга. Интерактивный подбор материалов, как в Mora, оцениваем отдельно. <a href="mailto:info@verloen.ru?subject=Mora">Узнать стоимость своего проекта</a></p>
-</section><dl>
-<div><dt>Сроки</dt><dd>Дату запуска согласуем до старта, когда определим объём работ и какие материалы уже готовы.</dd></div></dl><details class="rate-sheet"><summary>Все цены и условия</summary><div><p>Это ориентиры. Точную стоимость и состав работ согласуем после обсуждения задачи.</p><h3>Создание сайтов</h3><ul><li><div><b>Простой лендинг</b><p>Одна услуга, 4–6 блоков, мобильная версия, контакты и форма заявки.</p></div><span>7 200–10 800 ₽</span></li><li><div><b>Подробный лендинг</b><p>7–10 блоков с индивидуальной структурой, примерами работ, ответами на вопросы и формами.</p></div><span>10 800–16 200 ₽</span></li><li><div><b>Небольшой многостраничный сайт</b><p>4–7 страниц в едином оформлении.</p></div><span>16 200–27 000 ₽</span></li><li><div><b>Сайт-каталог без онлайн-оплаты</b><p>Категории, карточки, простые фильтры, запрос стоимости и наполнение до 20 позиций.</p></div><span>18 000–31 500 ₽</span></li><li><div><b>Небольшой интернет-магазин</b><p>Каталог, корзина, оформление заказа и стандартное подключение оплаты на готовой платформе.</p></div><span>31 500–54 000 ₽</span></li></ul><h3>Доработки и интеграции</h3><ul><li><div><b>Небольшие правки на сайте</b></div><span>2 500–5 000 ₽</span></li><li><div><b>Новый блок</b></div><span>4 000–7 000 ₽</span></li><li><div><b>Отдельная страница на существующем сайте</b></div><span>5 000–9 000 ₽</span></li><li><div><b>Подключение готового сервиса записи</b></div><span>3 000–6 000 ₽</span></li><li><div><b>Форма с загрузкой фото или документов</b></div><span>4 000–8 000 ₽</span></li><li><div><b>Простой квиз или калькулятор</b></div><span>6 000–12 000 ₽</span></li><li><div><b>Стандартная передача заявок в CRM</b></div><span>5 000–10 000 ₽</span></li><li><div><b>Личные кабинеты и нестандартные интеграции</b></div><span>Индивидуальная оценка</span></li></ul><h3>Оплата и поддержка</h3><p>Минимальный заказ — 2 500 ₽. Оплата — 100% до старта или четыре платежа по 25% по этапам. Домен, хостинг и платные сторонние сервисы оплачиваются отдельно. Эти расходы обсуждаем до заказа.</p><p>В стоимость входят два раунда правок до сдачи и 30 дней поддержки после сдачи для правок и исправлений в рамках согласованного задания.</p><p>Обслуживание после сдачи — 2 000 ₽ в месяц. Проверяем страницы, кнопки и формы, вносим небольшие изменения в пределах одного часа в месяц и делаем резервные копии, если платформа это позволяет. Для сложных сайтов и магазинов объём обслуживания оцениваем отдельно.</p></div></details>
+
+<section class="portfolio-directory bound" aria-labelledby="directory-title"><h2 id="directory-title">Ещё из <em>портфолио.</em></h2>
+<details class="portfolio-fold"><summary><img src="projects/mora/lino.webp" alt="" width="128" height="80" loading="lazy"><span><strong>Сайты для бизнеса</strong><small>Кухни Mora, детейлинг LAK / LAB, магазин Objet и бюро «Повод»</small></span></summary>
+<div class="fold-body"><section class="casebook bound" id="selected">
+<article class="sample" id="project-mora"><div class="sample-cover">
+<img id="collection-shot" src="projects/mora/lino.webp" alt="Оливковая кухня Lino" loading="lazy">
+<div class="cover-name"><span class="eyeline">Кухонная студия</span><h3>Mora</h3></div>
+<div class="controlbar" role="group" aria-label="Выбор коллекции"><button type="button" data-collection="lino" aria-pressed="true">Lino · олива</button><button type="button" data-collection="argilla" aria-pressed="false">Argilla · глина</button></div></div>
+<div class="folio-foot"><p>Переключите фасады, чтобы сравнить две коллекции. На сайте Mora покупатель выбирает материалы и собирает бриф для кухонной студии.</p>
+<div class="mora-links"><a href="view.html?site=mora">Смотреть сайт Mora</a><a href="#mora-budget">Сколько стоит похожий сайт</a></div></div></article>
+<article class="sample lacquer" id="project-lak"><div class="sample-cover"><img src="projects/lak/coupe.webp" alt="Бордовое купе в студийном свете" loading="lazy"><div class="cover-name"><span class="eyeline">Студия детейлинга</span><h3>LAK / LAB</h3></div></div>
+<div class="finish-study"><div><h4>Поверхность вблизи</h4><p>Подвиньте границу по блику на кузове. В отражённом свете особенно хорошо видна разница до и после полировки.</p></div><div class="demo"><div class="paint"><img src="projects/lak/panel-worn.webp" alt="Лак со следами износа" loading="lazy"><img src="projects/lak/panel-polished.webp" alt="Поверхность после полировки" loading="lazy"></div><label class="sliderbar"><span>После</span><input id="paint-range" aria-label="Доля отполированной поверхности" type="range" min="0" max="100" value="50"><span>До</span></label></div></div>
+<div class="folio-foot"><a href="view.html?site=lak">Смотреть сайт LAK / LAB</a></div></article></section>
+<script defer src="showcase.js"></script>
+<section id="archive" class="work bound"><div class="reel-shell"><div class="reel-track" aria-label="Галерея проектов" tabindex="0"><article class="reel-slide" aria-label="1 из 2" id="project-objet"><div class="reel-photo"><img src="assets/objet-vase.webp" alt="" loading="lazy"><div class="reel-caption"><span>Предметы для дома</span><h3><a href="view.html?site=objet">Objet</a></h3><p class="case-purpose">Покупатель рассматривает предметы в интерьере и переходит к нужной модели.</p><a class="reel-link" href="view.html?site=objet">Открыть каталог ↗</a></div></div><details class="archive-demo" data-page="projects/objet/room.html"><summary>Рассмотреть предметы в комнате здесь</summary></details></article><article class="reel-slide" aria-label="2 из 2" id="project-povod"><div class="reel-photo"><img src="projects/povod/cover.webp" alt="Площадка для вечернего события" loading="lazy"><div class="reel-caption"><span>Бюро событий</span><h3><a href="view.html?site=povod">Повод</a></h3><p class="case-purpose">Организатор выбирает формат, площадку и число гостей, чтобы собрать бриф.</p><a class="reel-link" href="view.html?site=povod&amp;section=brief">Собрать бриф ↗</a></div></div></article></div><div class="reel-nav" hidden><button type="button" data-reel="prev" aria-label="Предыдущая работа">←</button><button type="button" data-reel="play">Пауза</button><button type="button" data-reel="next" aria-label="Следующая работа">→</button></div></div></section></div></details>
+<details class="portfolio-fold"><summary><img src="assets/film-ferry.webp" alt="" width="128" height="80" loading="lazy"><span><strong>Разборы решений</strong><small>Выбор места в «Смене» и план дома в Forma</small></span></summary>
+<div class="fold-body"><section class="flagship" id="notes"><div class="bound"><div class="section-label"><span class="label">Избранный разбор</span><span>Кинотеатр «Смена»</span></div>
+<div id="project-smena" class="feature-head" tabindex="-1"><h2>От афиши<br><em>до кресла</em><span>.</span></h2><div><p>Как провести зрителя от кадра, который его зацепил, до свободного места в зале?</p><a class="under" href="case-smena.html">Читать разбор «Смены»</a></div></div>
+<div class="box-study"><div class="film-frame"><img id="case-frame" src="assets/film-ferry.webp" alt="Кадр фильма «Последний паром»" loading="lazy"><div><span class="micro">Из программы «Смены»</span><strong id="film-caption">Последний паром</strong></div></div>
+<div class="cash-study"><span class="label">Демонстрационная касса</span><label for="case-film">Фильм</label><select id="case-film"><option value="ferry">Последний паром</option><option value="water">После воды</option><option value="race">На круге</option></select><p class="cash-label">Расписание и билеты</p><div id="live-shows" aria-live="polite"><a href="view.html?site=smena&amp;section=schedule">Открыть расписание</a></div><p class="cash-hint">Откройте страницу фильма, чтобы выбрать время и место в зале.</p></div></div><section id="inline-hall" hidden aria-label="Схема выбранного зала"></section>
 </div></section>
+<section class="forma-spread bound" aria-label="Разбор архитектурного атласа"><figure class="hero-study" id="project-forma" tabindex="-1">
+<div class="hero-plate" id="hero-plate"><img class="court" src="assets/courtyard.webp" alt="Олива в открытом дворе известнякового дома Forma." loading="lazy">
+<div class="plan-mask"><canvas id="hero-plan" width="640" height="370" aria-label="План дома с маршрутом через двор"></canvas></div>
+<div class="hero-legend"><span class="micro"><i></i> Forma / Архитектурный атлас</span><h2>Дом <em>с оливой</em></h2><a class="plate-case" href="studio-notes.html#forma">Почему дом показан в двух проекциях</a></div>
+<div class="plate-tools" role="group" aria-label="Проекция дома" hidden><button data-projection="photo" aria-pressed="false">Фото</button><button data-projection="plan" aria-pressed="false">План</button></div></div>
+<figcaption><span>Фото и план одного дома</span><span>Forma · рабочий разбор</span></figcaption></figure></section></div></details>
+<details class="portfolio-fold"><summary><img src="projects/litery/roller.webp" alt="" width="128" height="80" loading="lazy"><span><strong>3D и анимация</strong><small>Печатная мастерская «Литеры» и оптическая «Линза»</small></span></summary>
+<div class="fold-body"><a id="project-litery" class="press-exhibit" href="view.html?site=litery"><div><span class="series-type">Авторский 3D-проект</span><h3 id="finale-title">Литеры.</h3><p>Соберите печатную форму, прокатите валик и заберите свой оттиск.</p><span class="press-link">Войти в мастерскую</span></div><img src="projects/litery/cover.webp" alt="Объёмная печатная форма с зеркальными литерами" loading="lazy"></a>
+<a id="project-lens" class="press-exhibit lens-exhibit" href="view.html?site=lens">
+  <div><span class="series-type">Интерактивный эксперимент Verloen</span><h3>Линза.</h3><p>Направьте свет, поверните стекло и сохраните собственный кадр.</p><span class="press-link">Открыть лабораторию</span></div>
+  <img src="projects/lens/cover.webp" alt="Оптическая линза с цветными бликами на тёмном фоне" width="1120" height="720" loading="lazy">
+</a></div></details>
+</section>
+
 <section class="reading bound" aria-labelledby="process-title">
   <div class="process-panel">
     <h2 id="process-title">Как строится работа</h2>
@@ -175,50 +210,48 @@
     </div>
   </div>
 </section>
-<section id="lab" class="studies tish-spread" aria-labelledby="tish-spread-title"><div class="bound">
+
+<div class="device-example bound"><details class="portfolio-fold"><summary><img src="projects/tish/assets/arrival.webp" alt="" width="128" height="80" loading="lazy"><span><strong>Как выглядит сайт на телефоне</strong><small>«Тишь» · один раздел на двух экранах</small></span></summary>
+<div class="fold-body"><section id="lab" class="studies tish-spread" aria-labelledby="tish-spread-title"><div class="bound">
 <header class="tish-intro"><div><p class="eyeline">Лесной отель · адаптивный дизайн</p><h2 id="tish-spread-title">Тишь<span>.</span></h2></div><div><p><span class="tish-wide-tip">Прокрутите страницу в любом из экранов — второй покажет тот же раздел.</span><span class="tish-phone-tip">Переключайте телефон и компьютер, чтобы сравнить один раздел отеля на разных экранах.</span></p><a href="view.html?site=tish">Открыть сайт отеля ↗</a></div></header>
 <div class="tish-board" id="project-tish"><div class="tish-pages" role="group" aria-label="Страница отеля"><button type="button" data-sheet="index" aria-pressed="true">Главная</button><button type="button" data-sheet="inside" aria-pressed="false">Жизнь в доме</button></div>
 <div class="tish-devices" role="group" aria-label="Формат экрана"><button type="button" data-format="mobile" aria-pressed="true">Телефон</button><button type="button" data-format="desktop" aria-pressed="false">Компьютер</button></div>
 <div class="tish-screens" data-selected="mobile">
 <figure data-device="desktop"><div class="tish-bezel"><div class="tish-window" data-width="1280"><iframe title="Тишь — версия для компьютера" width="1280" height="800" loading="lazy" src="projects/tish/index.html"></iframe></div></div><figcaption>Компьютер <span>1280 × 800</span></figcaption></figure>
 <figure data-device="mobile"><div class="tish-bezel"><div class="tish-window" data-width="390"><iframe title="Тишь — версия для смартфона" width="390" height="780" loading="lazy" src="projects/tish/index.html"></iframe></div></div><figcaption>Смартфон <span>390 × 780</span></figcaption></figure>
-</div></div></div></section>
-<section class="forma-spread bound" aria-label="Разбор архитектурного атласа"><figure class="hero-study" id="project-forma" tabindex="-1">
-<div class="hero-plate" id="hero-plate"><img class="court" src="assets/courtyard.webp" alt="Олива в открытом дворе известнякового дома Forma." fetchpriority="high">
-<div class="plan-mask"><canvas id="hero-plan" width="640" height="370" aria-label="План дома с маршрутом через двор"></canvas></div>
-<div class="hero-legend"><span class="micro"><i></i> Forma / Архитектурный атлас</span><h2>Дом <em>с оливой</em></h2><a class="plate-case" href="studio-notes.html#forma">Почему дом показан в двух проекциях</a></div>
-<div class="plate-tools" role="group" aria-label="Проекция дома" hidden><button data-projection="photo" aria-pressed="false">Фото</button><button data-projection="plan" aria-pressed="false">План</button></div></div>
-<figcaption><span>Фото и план одного дома</span><span>Forma · рабочий разбор</span></figcaption></figure></section><section class="flagship" id="notes"><div class="bound"><div class="section-label"><span class="label">Избранный разбор</span><span>Кинотеатр «Смена»</span></div>
-<div id="project-smena" class="feature-head" tabindex="-1"><h2>От афиши<br><em>до кресла</em><span>.</span></h2><div><p>Как провести зрителя от кадра, который его зацепил, до свободного места в зале?</p><a class="under" href="case-smena.html">Читать разбор «Смены»</a></div></div>
-<div class="box-study"><div class="film-frame"><img id="case-frame" src="assets/film-ferry.webp" alt="Кадр фильма «Последний паром»" loading="lazy"><div><span class="micro">Из программы «Смены»</span><strong id="film-caption">Последний паром</strong></div></div>
-<div class="cash-study"><span class="label">Демонстрационная касса</span><label for="case-film">Фильм</label><select id="case-film"><option value="ferry">Последний паром</option><option value="water">После воды</option><option value="race">На круге</option></select><p class="cash-label">Расписание и билеты</p><div id="live-shows" aria-live="polite"><a href="view.html?site=smena&amp;section=schedule">Открыть расписание</a></div><p class="cash-hint">Откройте страницу фильма, чтобы выбрать время и место в зале.</p></div></div><section id="inline-hall" hidden aria-label="Схема выбранного зала"></section>
+</div></div></div></section></div></details></div>
+
+<section id="studio" class="commission bound" aria-labelledby="commission-title">
+<div class="commission-title"><p>Дизайн и разработка сайтов</p><h2 id="commission-title">Форматы<br>и <em>стоимость.</em></h2></div>
+<div class="commission-body"><p class="commission-lead">Для одной услуги подойдёт лендинг. Если посетителю нужно сравнивать товары или направления, заложим отдельные страницы.</p>
+<section class="landing-price" id="landing-price" aria-labelledby="price-title">
+<h3 id="price-title">Услуги и цены</h3>
+<ul class="price-options">
+<li><div><strong>Лендинг одной услуги</strong><p>4–6 блоков, мобильная версия, контакты и форма заявки.</p></div><b>7 200–10 800 ₽</b></li>
+<li id="mora-budget"><div><strong>Подробный лендинг</strong><p>7–10 блоков, примеры работ, ответы на вопросы и формы.</p></div><b>10 800–16 200 ₽</b></li>
+<li><div><strong>Небольшой многостраничный сайт</strong><p>4–7 страниц в едином оформлении.</p></div><b>16 200–27 000 ₽</b></li>
+</ul>
+<p class="price-range">Для кухонной студии можно начать с подробного лендинга. Интерактивный подбор материалов, как в Mora, оцениваем отдельно. <a href="mailto:info@verloen.ru?subject=Mora">Узнать стоимость своего проекта</a></p>
+</section><dl>
+<div><dt>Сроки</dt><dd>Дату запуска согласуем до старта, когда определим объём работ и какие материалы уже готовы.</dd></div></dl><details class="rate-sheet"><summary>Все цены и условия</summary><div><p>Это ориентиры. Точную стоимость и состав работ согласуем после обсуждения задачи.</p><h3>Создание сайтов</h3><ul><li><div><b>Простой лендинг</b><p>Одна услуга, 4–6 блоков, мобильная версия, контакты и форма заявки.</p></div><span>7 200–10 800 ₽</span></li><li><div><b>Подробный лендинг</b><p>7–10 блоков с индивидуальной структурой, примерами работ, ответами на вопросы и формами.</p></div><span>10 800–16 200 ₽</span></li><li><div><b>Небольшой многостраничный сайт</b><p>4–7 страниц в едином оформлении.</p></div><span>16 200–27 000 ₽</span></li><li><div><b>Сайт-каталог без онлайн-оплаты</b><p>Категории, карточки, простые фильтры, запрос стоимости и наполнение до 20 позиций.</p></div><span>18 000–31 500 ₽</span></li><li><div><b>Небольшой интернет-магазин</b><p>Каталог, корзина, оформление заказа и стандартное подключение оплаты на готовой платформе.</p></div><span>31 500–54 000 ₽</span></li></ul><h3>Доработки и интеграции</h3><ul><li><div><b>Небольшие правки на сайте</b></div><span>2 500–5 000 ₽</span></li><li><div><b>Новый блок</b></div><span>4 000–7 000 ₽</span></li><li><div><b>Отдельная страница на существующем сайте</b></div><span>5 000–9 000 ₽</span></li><li><div><b>Подключение готового сервиса записи</b></div><span>3 000–6 000 ₽</span></li><li><div><b>Форма с загрузкой фото или документов</b></div><span>4 000–8 000 ₽</span></li><li><div><b>Простой квиз или калькулятор</b></div><span>6 000–12 000 ₽</span></li><li><div><b>Стандартная передача заявок в CRM</b></div><span>5 000–10 000 ₽</span></li><li><div><b>Личные кабинеты и нестандартные интеграции</b></div><span>Индивидуальная оценка</span></li></ul><h3>Оплата и поддержка</h3><p>Минимальный заказ — 2 500 ₽. Оплата — 100% до старта или четыре платежа по 25% по этапам. Домен, хостинг и платные сторонние сервисы оплачиваются отдельно. Эти расходы обсуждаем до заказа.</p><p>В стоимость входят два раунда правок до сдачи и 30 дней поддержки после сдачи для правок и исправлений в рамках согласованного задания.</p><p>Обслуживание после сдачи — 2 000 ₽ в месяц. Проверяем страницы, кнопки и формы, вносим небольшие изменения в пределах одного часа в месяц и делаем резервные копии, если платформа это позволяет. Для сложных сайтов и магазинов объём обслуживания оцениваем отдельно.</p></div></details>
 </div></section>
-<section class="series bound" id="work" aria-labelledby="series-title"><div class="section-label"><h2 id="series-title">Избранные <em>проекты</em></h2><span>Авторские концепты · дизайн и разработка</span></div>
-<a class="lead-project" id="project-sloy" href="view.html?site=sloy"><img src="projects/sloy/media/hero.webp" alt="Светлый деревянный дом с панорамным окном на границе леса" fetchpriority="high"><div class="lead-copy"><span class="series-type">Загородные дома</span><strong>Слой</strong><p class="case-purpose">Семья сравнивает планировки и рассчитывает цену дома в нужной комплектации.</p><span class="lead-action">Выбрать дом</span></div></a>
-<div class="project-pair">
-<article id="project-kroshka" class="series-tile split-tile"><div class="tile-photo"><img src="projects/kroshka/assets/brioche.webp" alt="Бриошь на синей тарелке" loading="lazy"></div><div class="tile-text"><div><span class="series-type">Городское кафе</span><h3><a class="tile-home" href="view.html?site=kroshka">Крошка</a></h3><p class="case-purpose">Гость выбирает время, число гостей и столик в зале или на террасе.</p></div><a class="tile-action" href="view.html?site=kroshka&amp;section=table">Выбрать столик</a></div></article>
-<article id="project-ploshchad" class="series-tile split-tile"><div class="tile-photo"><img src="projects/ploshchad/living-after.webp" alt="Гостиная после ремонта" loading="lazy"></div><div class="tile-text"><div><span class="series-type">Ремонт квартир</span><h3><a class="tile-home" href="view.html?site=ploshchad">Площадь</a></h3><p class="case-purpose">Заказчик сравнивает квартиру до и после ремонта и оценивает бюджет по метражу.</p></div><a class="tile-action" href="view.html?site=ploshchad&amp;section=object">Сравнить до и после</a></div></article></div>
-<a id="project-litery" class="press-exhibit" href="view.html?site=litery"><div><span class="series-type">Авторский 3D-проект</span><h3>Литеры.</h3><p>Соберите печатную форму, прокатите валик и заберите свой оттиск.</p><span class="press-link">Войти в мастерскую</span></div><img src="projects/litery/cover.webp" alt="Объёмная печатная форма с зеркальными литерами" loading="lazy"></a>
-<a id="project-lens" class="press-exhibit lens-exhibit" href="view.html?site=lens">
-  <div><span class="series-type">Интерактивный эксперимент Verloen</span><h3>Линза.</h3><p>Направьте свет, поверните стекло и сохраните собственный кадр.</p><span class="press-link">Открыть лабораторию</span></div>
-  <img src="projects/lens/cover.webp" alt="Оптическая линза с цветными бликами на тёмном фоне" width="1120" height="720" loading="lazy">
-</a>
-
-
-<a class="series-archive" href="#archive">Ещё работы</a></section>
-<section id="archive" class="work bound"><div class="section-label"><span class="label">Портфолио</span><span>Архив концептов</span></div><div class="index-heading"><h2>Ещё работы<span>.</span></h2><p>Дизайн и разработка студии Verloen.</p></div>
-<div class="reel-shell"><div class="reel-track" aria-label="Галерея проектов" tabindex="0"><article class="reel-slide" aria-label="1 из 2" id="project-objet"><div class="reel-photo"><img src="assets/objet-vase.webp" alt="" loading="lazy"><div class="reel-caption"><span>Предметы для дома</span><h3><a href="view.html?site=objet">Objet</a></h3><p class="case-purpose">Покупатель рассматривает предметы в интерьере и переходит к нужной модели.</p><a class="reel-link" href="view.html?site=objet">Открыть каталог ↗</a></div></div><details class="archive-demo" data-page="projects/objet/room.html"><summary>Рассмотреть предметы в комнате здесь</summary></details></article><article class="reel-slide" aria-label="2 из 2" id="project-povod"><div class="reel-photo"><img src="projects/povod/cover.webp" alt="Площадка для вечернего события" loading="lazy"><div class="reel-caption"><span>Бюро событий</span><h3><a href="view.html?site=povod">Повод</a></h3><p class="case-purpose">Организатор выбирает формат, площадку и число гостей, чтобы собрать бриф.</p><a class="reel-link" href="view.html?site=povod&amp;section=brief">Собрать бриф ↗</a></div></div></article></div><div class="reel-nav" hidden><button type="button" data-reel="prev" aria-label="Предыдущая работа">←</button><button type="button" data-reel="play">Пауза</button><button type="button" data-reel="next" aria-label="Следующая работа">→</button></div></div></section>
-
-
-
-<section class="press-finale bound" aria-labelledby="finale-title">
-<div class="finale-photo"><img src="projects/litery/roller.webp" loading="lazy" alt="Печатный валик из мастерской «Литеры»"></div>
-<div class="finale-story"><p class="finale-credit">Из мастерской Verloen</p><h2 id="finale-title">Последний<br><em>оттиск.</em></h2>
-<p>В проекте «Литеры» мы перенесли ручную печать в браузер. Вы набираете слово, прокатываете валик по форме и забираете собственный оттиск.</p>
-<a href="view.html?site=litery">Сделать свой оттиск</a></div></section><section id="contacts" class="project-start bound" aria-labelledby="start-title">
+<section id="contacts" class="project-start bound" aria-labelledby="start-title">
 <div><p class="eyeline">Связь со студией</p><h2 id="start-title">Напишите <em>нам.</em></h2></div>
 <div class="studio-contact"><p>По всем вопросам пишите на почту студии.</p><div class="contact-tools"><a class="contact-mail" href="mailto:info@verloen.ru">info@verloen.ru</a><button type="button" id="copy-mail" hidden>Скопировать адрес</button></div><span class="copy-result" role="status"></span><p>Для первого письма достаточно пары строк: чем вы занимаетесь, какой сайт нужен и когда хотите его запустить.</p><a href="verloen-brief.txt" download>Скачать короткий бриф <small>TXT</small></a></div></section></main>
 <footer class="bound"><span>Verloen Design &amp; Development</span><a href="mailto:info@verloen.ru">info@verloen.ru</a><a href="#top">Наверх</a></footer>
+<script>
+function openPortfolioDestination() {
+  const target = document.getElementById(location.hash.slice(1));
+  const fold = target?.closest('.portfolio-fold');
+  if (fold && !fold.open) {
+    fold.open = true;
+    target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+}
+openPortfolioDestination();
+window.addEventListener('hashchange',openPortfolioDestination);
+window.addEventListener('pageshow',openPortfolioDestination);
+</script>
 <script defer src="work-reel.js?v=idle4"></script><script defer src="edition.js"></script><script>
 (() => {
   const page = document.getElementById('ren-page');
