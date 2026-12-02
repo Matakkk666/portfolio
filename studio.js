@@ -81,9 +81,11 @@ document.querySelector('#case-film').addEventListener('change', e => {
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href*="view.html?site="]');
   if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const keyboard = event.detail === 0;
+  if (!keyboard) link.classList.add('return-focus');
   const slug = new URL(link.href).searchParams.get('site');
   const section = link.closest('[id]')?.id;
-  try { sessionStorage.setItem('verloen-return',JSON.stringify({slug,section,offset:scrollY,href:link.getAttribute('href')})); } catch {}
+  try { sessionStorage.setItem('verloen-return',JSON.stringify({slug,section,keyboard,offset:scrollY,href:link.getAttribute('href')})); } catch {}
 });
 function restoreProject() {
   if (!location.hash.startsWith('#project-')) return;
@@ -97,9 +99,14 @@ function restoreProject() {
   requestAnimationFrame(() => {
     if (target && Number.isFinite(saved.offset)) window.scrollTo(0,saved.offset);
     else focus.scrollIntoView({block:'center'});
+    focus.classList.toggle('return-focus', !(target && saved.keyboard));
     focus.focus({preventScroll:true});
   });
 }
+// Keyboard interaction restores the normal focus indicator immediately.
+document.addEventListener('keydown', () => {
+  document.querySelectorAll('.return-focus').forEach(el => el.classList.remove('return-focus'));
+}, true);
 window.addEventListener('pageshow',restoreProject);
 window.addEventListener('hashchange',restoreProject);
 
